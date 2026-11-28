@@ -141,11 +141,11 @@ test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
   assert.equal(recipeSupplied.length, 0);
   assert.equal(MENU_PLACEHOLDERS.length, 0);
 
-  // Gammon is priced at Spar.
+  // Gammon is priced at both PnP and Spar (same price R89.99/kg).
   const gammon = SHOPPING_LINES.find((l) => l.matchKey === 'gammon');
   assert.ok(gammon && gammon.qty === 2);
   const gr = compareLine(gammon, PRICE_ENTRIES, ctx);
-  assert.equal(gr.status, 'single');
+  assert.equal(gr.status, 'compared');
   assert.equal(gr.selected.costCents, 17998); // 2 kg × R89.99/kg
 
   // Ice-cream bombe ingredients are priced.
