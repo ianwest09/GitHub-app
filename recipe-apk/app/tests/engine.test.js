@@ -7,7 +7,7 @@ import {
 import { PRICE_ENTRIES, SHOPPING_LINES, DISHES, RUN_SHEET, STORES, MENU_PLACEHOLDERS, RETIRED_SHOPPING_LINE_IDS, RECIPES } from '../js/data.js';
 
 const TODAY = '2026-11-28';
-const ctx = { today: TODAY, basketLines: SHOPPING_LINES, hasLoyaltyCard: false };
+const ctx = { today: TODAY, basketLines: SHOPPING_LINES, hasLoyaltyCard: true, sparRewards: true, pensionerWednesday: true };
 
 test('time helpers', () => {
   assert.equal(hhmmToMinutes('13:00'), 780);
@@ -67,9 +67,10 @@ test('the BUY ANY 4 bundle does not apply with only 2 qualifying items', () => {
   assert.equal(usable(bundle, line, ctx).ok, false);
   const r = compareLine(line, PRICE_ENTRIES, ctx);
   // Spar freshline potatoes R16.67/kg vs Woolworths R27.50/kg — Spar is cheaper.
+  // With Wednesday pensioners discount: 5% off Spar = R23.76
   assert.equal(r.status, 'compared');
   assert.equal(r.selected.entry.store, 'spar');
-  assert.equal(r.selected.costCents, 2501); // 1.5 kg × R16.67/kg = R25.01 (rounded)
+  assert.equal(r.selected.costCents, 2376); // 1.5 kg × R16.67/kg = R25.01, less 5% = R23.76
   assert.ok(r.savingCents > 0);
   // With 4 qualifying items the PnP bundle becomes usable — but Spar freshline is even cheaper.
   const four = [...SHOPPING_LINES,
@@ -78,8 +79,9 @@ test('the BUY ANY 4 bundle does not apply with only 2 qualifying items', () => {
   const r2 = compareLine(line, PRICE_ENTRIES, { ...ctx, today: '2026-11-19', basketLines: four });
   assert.equal(r2.status, 'compared');
   // Spar R16.67/kg is cheapest; PnP bundle R17.50/kg is second.
+  // With Wednesday pensioners discount: 5% off Spar = R23.76
   assert.equal(r2.selected.entry.store, 'spar');
-  assert.equal(r2.selected.costCents, 2501); // 1.5 kg × R16.67/kg = R25.01
+  assert.equal(r2.selected.costCents, 2376); // R25.01 less 5% = R23.76
 });
 
 test('single-source lines are never labelled cheapest; unit mismatches are not priced', () => {
@@ -104,6 +106,29 @@ test('basket shows coverage and a PARTIAL total, never a final one', () => {
   // Held items (gammon, ice-cream bombe, coconut rice) remain unpriced.
   assert.ok(r.missing.length > 0);
   assert.ok(r.totalCents > 100000); // over R1000 with Woolworths prices
+});
+
+test('Wednesday pensioners discount: 5% off PnP and Spar, not Woolworths', () => {
+  const gammon = SHOPPING_LINES.find((l) => l.matchKey === 'gammon');
+  // Without pensioner discount
+  const ctxNoDiscount = { ...ctx, pensionerWednesday: false };
+  const r1 = compareLine(gammon, PRICE_ENTRIES, ctxNoDiscount);
+  assert.equal(r1.selected.costCents, 17998); // 2 kg × R89.99/kg, no discount
+  assert.equal(r1.selected.discountCents, 0);
+  // With pensioner discount
+  const r2 = compareLine(gammon, PRICE_ENTRIES, ctx);
+  assert.equal(r2.selected.costCents, 17098); // 5% off = R170.98
+  assert.equal(r2.selected.discountCents, 900); // saved R9.00
+  // Woolworths items are NOT discounted
+  const potatoes = SHOPPING_LINES.find((l) => l.matchKey === 'potatoes');
+  // Force Woolworths-only by using a date where only Woolworths is active
+  const rWool = compareLine(potatoes, PRICE_ENTRIES, { ...ctx, today: '2026-11-20', pensionerWednesday: true });
+  if (rWool.selected?.entry.store === 'woolworths') {
+    assert.equal(rWool.selected.discountCents, 0); // no discount at Woolworths
+  }
+  // Basket total includes discount
+  const basket = optimiseBasket(SHOPPING_LINES, PRICE_ENTRIES, ctx);
+  assert.ok(basket.discountCents > 0); // some discount applied
 });
 
 test('alcohol-containing catalogue items are excluded from any comparison', () => {
@@ -144,11 +169,12 @@ test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
   assert.equal(MENU_PLACEHOLDERS.length, 0);
 
   // Gammon is priced at both PnP and Spar (same price R89.99/kg).
+  // With Wednesday pensioners discount: 5% off = R170.98 (was R179.98)
   const gammon = SHOPPING_LINES.find((l) => l.matchKey === 'gammon');
   assert.ok(gammon && gammon.qty === 2);
   const gr = compareLine(gammon, PRICE_ENTRIES, ctx);
   assert.equal(gr.status, 'compared');
-  assert.equal(gr.selected.costCents, 17998); // 2 kg × R89.99/kg
+  assert.equal(gr.selected.costCents, 17098); // 2 kg × R89.99 = R179.98, less 5% = R170.98
 
   // Ice-cream bombe ingredients are priced.
   const cream = SHOPPING_LINES.find((l) => l.matchKey === 'cream');

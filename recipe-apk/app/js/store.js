@@ -44,7 +44,9 @@ export function freshState(lines) {
     version: 1,
     today: DEFAULT_TODAY,
     guestCount: 10,
-    hasLoyaltyCard: false,
+    hasLoyaltyCard: true, // user has a Smart Shopper card
+    sparRewards: true,    // user has a SPAR Rewards card
+    pensionerWednesday: true, // user gets Wednesday pensioners discount
     travelCostCents: 0,
     theme: 'auto',
     textScale: 100,

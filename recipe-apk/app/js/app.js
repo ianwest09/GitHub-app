@@ -61,7 +61,7 @@ const placeholdersHtml = () => D.MENU_PLACEHOLDERS.map((x) => `<li><strong>${esc
 // Basket lines carry the scaled quantity so costs follow the portion count.
 const basketLines = () => state.lines.map((l) => ({ ...l, qty: scaledQty(l) }));
 function ctx() {
-  return { today: state.today, basketLines: basketLines(), hasLoyaltyCard: state.hasLoyaltyCard };
+  return { today: state.today, basketLines: basketLines(), hasLoyaltyCard: state.hasLoyaltyCard, sparRewards: state.sparRewards, pensionerWednesday: state.pensionerWednesday };
 }
 const allPrices = () => [...D.PRICE_ENTRIES, ...state.customPrices];
 const basket = () => E.optimiseBasket(basketLines(), allPrices(), ctx());
@@ -463,10 +463,11 @@ function renderCost() {
       No full-basket total is available. The figure below is a <strong>partial subtotal</strong> of priced lines only, valid until the catalogue dates shown.
     </div>
     <div class="grid3" style="margin-bottom:14px">
-      <div class="stat"><div class="v">${E.formatZAR(b.totalCents)}</div><div class="k">partial subtotal</div></div>
+      <div class="stat"><div class="v">${E.formatZAR(b.totalCents)}</div><div class="k">partial subtotal${b.discountCents > 0 ? ' (after Wed discount)' : ''}</div></div>
       <div class="stat"><div class="v">${compared.length}</div><div class="k">lines comparable</div></div>
       <div class="stat"><div class="v">${single.length}</div><div class="k">single-source lines</div></div>
     </div>
+    ${b.discountCents > 0 ? `<div class="banner info"><strong>Wednesday pensioners discount applied</strong> — saved ${E.formatZAR(b.discountCents)} (5% off Pick n Pay &amp; Spar lines). Toggle in the More tab.</div>` : ''}
     <div class="btn-row">
       <button class="btn small ${costView === 'split' ? 'primary' : ''}" data-act="cost-view" data-v="split">Cheapest split basket</button>
       <button class="btn small ${costView === 'single' ? 'primary' : ''}" data-act="cost-view" data-v="single">Single shop</button>
@@ -546,7 +547,13 @@ function renderMore() {
       </div>
       <label class="row" style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;flex:0 0 auto">
         <input type="checkbox" data-set="hasLoyaltyCard" ${state.hasLoyaltyCard ? 'checked' : ''} style="flex:0 0 auto">
-        <span>I have a Smart Shopper card (loyalty prices apply)</span></label>
+        <span>I have a Smart Shopper card (PnP loyalty prices)</span></label>
+      <label class="row" style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;flex:0 0 auto">
+        <input type="checkbox" data-set="sparRewards" ${state.sparRewards ? 'checked' : ''} style="flex:0 0 auto">
+        <span>I have a SPAR Rewards card</span></label>
+      <label class="row" style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;flex:0 0 auto">
+        <input type="checkbox" data-set="pensionerWednesday" ${state.pensionerWednesday ? 'checked' : ''} style="flex:0 0 auto">
+        <span>Wednesday pensioners discount (5% off at PnP &amp; Spar)</span></label>
       <label class="row" style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;flex:0 0 auto">
         <input type="checkbox" data-set="highContrast" ${state.highContrast ? 'checked' : ''} style="flex:0 0 auto">
         <span>High-contrast mode</span></label>
@@ -866,6 +873,8 @@ document.addEventListener('change', (e) => {
     if (k === 'shopGroup') { shopGroup = el.value; render(); return; }
     if (k === 'singleShop') { singleShop = el.value; render(); return; }
     if (k === 'hasLoyaltyCard') state.hasLoyaltyCard = el.checked;
+    else if (k === 'sparRewards') state.sparRewards = el.checked;
+    else if (k === 'pensionerWednesday') state.pensionerWednesday = el.checked;
     else if (k === 'highContrast') state.highContrast = el.checked;
     else if (k === 'travelCostCents') state.travelCostCents = Math.round((Number(el.value) || 0) * 100);
     else if (k === 'guestCount') state.guestCount = Math.max(1, Number(el.value) || 10);
