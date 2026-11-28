@@ -7,13 +7,54 @@ using the warm palette from the user's PDF template.
 Usage: python3 build-pdf.py
 Output: christmas-lunch-buffet.pdf
 """
-import os, sys, textwrap
+import os, sys, textwrap, tempfile
 
 from fpdf import FPDF
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "img")
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
+
+# Temp directory for ratio-cropped image copies (set in main())
+TMP_DIR = None
+
+
+def ensure_cropped(img_name, ratio):
+    """Return path to a center-cropped copy of img_name at the given w/h ratio.
+
+    Source dish photos are 1376×768 (16:9).  Placing them in boxes whose
+    aspect ratio differs (square thumbnails, wide bands, …) distorts the
+    image.  This pre-crops with PIL so every placement is filled exactly
+    with no stretching.
+    """
+    global TMP_DIR
+    src = os.path.join(IMG, img_name)
+    if not os.path.exists(src):
+        return src
+    tag = f"r{ratio:.3f}".replace(".", "_")
+    out = os.path.join(TMP_DIR, img_name.replace(".jpg", f"_{tag}.jpg"))
+    if os.path.exists(out):
+        return out
+    img = Image.open(src)
+    w, h = img.size
+    current = w / h
+    if abs(current - ratio) < 0.01:
+        # already the right ratio — just re-save into tmp
+        img.save(out, quality=92)
+        return out
+    if current > ratio:
+        # too wide → trim sides
+        new_w = int(round(h * ratio))
+        left = (w - new_w) // 2
+        img = img.crop((left, 0, left + new_w, h))
+    else:
+        # too tall → trim top & bottom
+        new_h = int(round(w / ratio))
+        top = (h - new_h) // 2
+        img = img.crop((0, top, w, top + new_h))
+    img.save(out, quality=92)
+    return out
 
 # ── warm palette (extracted from the user's PDF template) ──────────────────
 CREAM      = (235, 229, 220)   # #ebe5dc  background
@@ -461,11 +502,11 @@ def cover_page(pdf):
             else:
                 if y > 272:
                     return y
-                # thumbnail
+                # thumbnail — square crop so the 16:9 photo isn't distorted
                 thumb = 11
-                if img and os.path.exists(os.path.join(IMG, img)):
+                if img:
                     try:
-                        pdf.image(os.path.join(IMG, img), x=x, y=y, w=thumb, h=thumb)
+                        pdf.image(ensure_cropped(img, 1.0), x=x, y=y, w=thumb, h=thumb)
                     except Exception:
                         pass
                 # title
@@ -531,9 +572,9 @@ def menu_page(pdf):
                 pdf.rect(0, 0, 210, 16, style="F")
                 y = 24
             thumb = 14
-            if img and os.path.exists(os.path.join(IMG, img)):
+            if img:
                 try:
-                    pdf.image(os.path.join(IMG, img), x=12, y=y, w=thumb, h=thumb)
+                    pdf.image(ensure_cropped(img, 1.0), x=12, y=y, w=thumb, h=thumb)
                 except Exception:
                     pass
             pdf.set_font("Serif", "", 10)
@@ -562,42 +603,42 @@ def recipe_pages(pdf):
         for rid, title, img in dishes:
             order.append(rid)
 
-    per_page = 2
-    for idx in range(0, len(order), per_page):
-        batch = order[idx:idx + per_page]
+    for rid in order:
+        r = RECIPES[rid]
         pdf.add_page()
         pdf.paint_bg(CREAM)
-        for ri, rid in enumerate(batch):
-            r = RECIPES[rid]
-            top = 14 + ri * 142
-            draw_recipe(pdf, r, top)
+        draw_recipe(pdf, r)
 
 
-def draw_recipe(pdf, r, y0):
+def draw_recipe(pdf, r):
     margin = 12
     inner_w = 186
-    # image band
-    img_h = 32
-    img_path = os.path.join(IMG, r["img"])
+
+    # ── full-width 16:9 photo (no distortion) ───────────────────────────
+    img_h = 104                      # 186 / 104 ≈ 1.79 ≈ source 16:9
+    img_ratio = inner_w / img_h
+    img_path = ensure_cropped(r["img"], img_ratio)
+    y = 14
     if os.path.exists(img_path):
         try:
-            pdf.image(img_path, x=margin, y=y0, w=inner_w, h=img_h)
+            pdf.image(img_path, x=margin, y=y, w=inner_w, h=img_h)
         except Exception:
             pdf.set_fill_color(*BROWN_MD)
-            pdf.rect(margin, y0, inner_w, img_h, style="F")
+            pdf.rect(margin, y, inner_w, img_h, style="F")
     else:
         pdf.set_fill_color(*BROWN_MD)
-        pdf.rect(margin, y0, inner_w, img_h, style="F")
+        pdf.rect(margin, y, inner_w, img_h, style="F")
 
-    # name + course over a burgundy strip at bottom of image
+    # ── burgundy title strip below the photo ───────────────────────────
+    strip_y = y + img_h + 2
+    strip_h = 15
     pdf.set_fill_color(*BURGUNDY)
-    strip_h = 12
-    pdf.rect(margin, y0 + img_h - strip_h, inner_w, strip_h, style="F")
-    # auto-shrink font so the full name fits on one line
+    pdf.rect(margin, strip_y, inner_w, strip_h, style="F")
+    # recipe name (auto-shrink so it fits on one line)
     name = r["name"]
-    name_w = inner_w - 92
-    ts = 11.5
-    for try_sz in (11.5, 10.5, 9.5, 8.5):
+    name_w = inner_w - 105
+    ts = 15
+    for try_sz in (15, 13, 12, 11, 10):
         pdf.set_font("Serif", "B", try_sz)
         if pdf.get_string_width(name) <= name_w:
             ts = try_sz
@@ -605,73 +646,74 @@ def draw_recipe(pdf, r, y0):
         ts = try_sz
     pdf.set_font("Serif", "B", ts)
     pdf.set_text_color(*CREAM)
-    pdf.set_xy(margin + 4, y0 + img_h - strip_h + (strip_h - ts * 0.35) / 2)
+    pdf.set_xy(margin + 6, strip_y + (strip_h - ts * 0.4) / 2)
     pdf.cell(name_w, strip_h, name)
-    # serves + time on right
-    pdf.set_font("Sans", "", 7)
-    pdf.set_text_color(*CREAM)
-    pdf.set_xy(margin + inner_w - 88, y0 + img_h - strip_h + 3)
+    # serves + time on the right of the strip
+    pdf.set_font("Sans", "", 9)
+    pdf.set_xy(margin + inner_w - 100, strip_y + 4)
     meta = f"Serves {r['serves']}   {fmt_time(r['prep'], r['cook'])}"
-    meta_lines = pdf.wrap_text(meta, ("Sans", ""), 7, 84)
-    for j, ml in enumerate(meta_lines[:2]):
-        pdf.set_xy(margin + inner_w - 88, y0 + img_h - strip_h + 1.5 + j * 4.5)
-        pdf.cell(84, 4.5, ml, align="R")
+    pdf.cell(94, 7, meta, align="R")
 
-    # body
-    by = y0 + img_h + 4
-    col_gap = 6
+    # ── two-column body: ingredients | method ──────────────────────────
+    by = strip_y + strip_h + 8
+    col_gap = 8
     ing_w = 92
     met_w = inner_w - ing_w - col_gap
-    # ingredients column
-    pdf.set_font("Sans", "B", 8)
+    bottom_limit = 262
+
+    # ingredients
+    pdf.set_font("Sans", "B", 9.5)
     pdf.set_text_color(*BURGUNDY)
     pdf.set_xy(margin, by)
-    pdf.cell(ing_w, 5, "INGREDIENTS")
-    iy = by + 6
-    pdf.set_font("Serif", "", 8.5)
-    pdf.set_text_color(*INK)
+    pdf.cell(ing_w, 6, "INGREDIENTS")
+    pdf.set_draw_color(*GOLD)
+    pdf.set_line_width(0.3)
+    pdf.line(margin, by + 6.5, margin + ing_w, by + 6.5)
+    iy = by + 9
     for ing in r["ingredients"]:
-        wrapped = pdf.wrap_text(f"•  {ing}", ("Serif", ""), 8.5, ing_w)
+        wrapped = pdf.wrap_text(f"•  {ing}", ("Serif", ""), 10, ing_w)
         for wl in wrapped:
-            if iy > y0 + 140:
+            if iy > bottom_limit:
                 break
             pdf.set_xy(margin, iy)
-            pdf.cell(ing_w, 4, wl)
-            iy += 4
+            pdf.cell(ing_w, 5, wl)
+            iy += 5
+        iy += 1
 
-    # method column
-    pdf.set_font("Sans", "B", 8)
-    pdf.set_text_color(*BURGUNDY)
+    # method
     mx = margin + ing_w + col_gap
+    pdf.set_font("Sans", "B", 9.5)
+    pdf.set_text_color(*BURGUNDY)
     pdf.set_xy(mx, by)
-    pdf.cell(met_w, 5, "METHOD")
-    my = by + 6
-    pdf.set_font("Serif", "", 8.5)
-    pdf.set_text_color(*INK)
-    for step in r["method"]:
-        wrapped = pdf.wrap_text(f"{step}", ("Serif", ""), 8.5, met_w)
+    pdf.cell(met_w, 6, "METHOD")
+    pdf.set_draw_color(*GOLD)
+    pdf.set_line_width(0.3)
+    pdf.line(mx, by + 6.5, mx + met_w, by + 6.5)
+    my = by + 9
+    for i, step in enumerate(r["method"], 1):
+        wrapped = pdf.wrap_text(f"{i}. {step}", ("Serif", ""), 10, met_w)
         for wl in wrapped:
-            if my > y0 + 128:
+            if my > bottom_limit:
                 break
             pdf.set_xy(mx, my)
-            pdf.cell(met_w, 4, wl)
-            my += 4
-        my += 1.5
+            pdf.cell(met_w, 5, wl)
+            my += 5
+        my += 2.5
 
-    # notes line
+    # ── notes at the bottom ────────────────────────────────────────────
     if r.get("notes"):
-        ny = y0 + 134
+        ny = 266
         pdf.set_draw_color(*GOLD)
-        pdf.set_line_width(0.3)
+        pdf.set_line_width(0.4)
         pdf.line(margin, ny, margin + inner_w, ny)
-        pdf.set_font("Sans", "I" if False else "", 7.5)
+        pdf.set_font("Sans", "", 9)
         pdf.set_text_color(*OLIVE)
-        pdf.set_xy(margin, ny + 1.5)
-        note_lines = pdf.wrap_text(f"Note: {r['notes']}", ("Sans", ""), 7.5, inner_w)
-        for nl in note_lines[:2]:
-            pdf.set_xy(margin, ny + 1.5)
-            pdf.cell(inner_w, 3.8, nl)
-            ny += 3.8
+        ny += 3
+        note_lines = pdf.wrap_text(f"Note: {r['notes']}", ("Sans", ""), 9, inner_w)
+        for nl in note_lines[:3]:
+            pdf.set_xy(margin, ny)
+            pdf.cell(inner_w, 4.5, nl)
+            ny += 4.5
 
 
 # ── shopping list page ───────────────────────────────────────────────────────
@@ -769,6 +811,9 @@ def runsheet_page(pdf):
 
 
 def main():
+    global TMP_DIR
+    TMP_DIR = tempfile.mkdtemp(prefix="pdfimg_")
+
     pdf = AppPDF()
     pdf.set_title("Christmas Lunch Buffet — Port Alfred")
     pdf.set_author("Christmas Lunch Buffet App")
