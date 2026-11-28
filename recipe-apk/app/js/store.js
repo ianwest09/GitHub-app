@@ -8,7 +8,7 @@ const retiredLineIds = new Set(RETIRED_SHOPPING_LINE_IDS);
 const retiredMatchKeys = new Set(RETIRED_PRICE_MATCH_KEYS);
 const retiredStepIds = new Set(RETIRED_STEP_IDS);
 
-export const DEFAULT_TODAY = '2026-11-19'; // date the verified prices were captured
+export const DEFAULT_TODAY = '2026-11-28'; // date the Woolworths store-listing prices were captured
 
 /**
  * Reconcile saved shopping lines with the current seed data.

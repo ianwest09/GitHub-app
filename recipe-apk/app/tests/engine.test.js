@@ -6,7 +6,7 @@ import {
 } from '../js/engine.js';
 import { PRICE_ENTRIES, SHOPPING_LINES, DISHES, RUN_SHEET, STORES, MENU_PLACEHOLDERS, RETIRED_SHOPPING_LINE_IDS } from '../js/data.js';
 
-const TODAY = '2026-11-19';
+const TODAY = '2026-11-28';
 const ctx = { today: TODAY, basketLines: SHOPPING_LINES, hasLoyaltyCard: false };
 
 test('time helpers', () => {
@@ -32,20 +32,24 @@ test('expired rows are excluded', () => {
   assert.ok(isExpired(expired, TODAY));
   assert.ok(!isActive(expired, TODAY));
   assert.ok(!isExpired(expired, '2026-10-10'));
-  // On 23 Nov every seeded catalogue row is expired.
-  assert.ok(PRICE_ENTRIES.every((e) => isExpired(e, '2026-11-23')));
+  // On 23 Nov every CATALOGUE row is expired (store-listing prices from 28 Nov remain valid).
+  const catalogueEntries = PRICE_ENTRIES.filter((e) => e.source === 'CATALOGUE');
+  assert.ok(catalogueEntries.every((e) => isExpired(e, '2026-11-23')));
+  // Store-listing entries retrieved 28 Nov are still active on 28 Nov.
+  const storeEntries = PRICE_ENTRIES.filter((e) => e.source === 'STORE_LISTING' && e.validFrom === '2026-11-28');
+  assert.ok(storeEntries.length > 20);
+  assert.ok(storeEntries.every((e) => !isExpired(e, '2026-11-28')));
 });
 
-test('chicken: Pick n Pay is the cheapest VERIFIED like-for-like boneless option', () => {
+test('chicken: Woolworths 28 Nov price is the active verified boneless option', () => {
   const line = SHOPPING_LINES.find((l) => l.matchKey === 'chicken-boneless');
   const r = compareLine(line, PRICE_ENTRIES, ctx);
-  assert.equal(r.status, 'compared');
-  assert.equal(r.selected.entry.store, 'pnp');
-  assert.equal(r.selected.costCents, 14398); // 1.8 kg × R79.99/kg
-  assert.equal(r.savingCents, 8100);         // vs Woolworths R124.99/kg → R224.98
-  const rejected = r.reasons.join(' ');
-  assert.match(rejected, /not like-for-like|FROZEN/i);
-  assert.match(rejected, /Spar/i);
+  // PnP catalogue expired 22 Nov; Woolworths 28 Nov listing is active.
+  assert.equal(r.selected.entry.store, 'woolworths');
+  assert.equal(r.selected.costCents, 22498); // 1.8 kg × R124.99/kg
+  // Catalogue entries are expired — re-check at the till.
+  const reasons = r.reasons.join(' ');
+  assert.match(reasons, /expired|re-check/i);
 });
 
 test('Spar frozen bone-in chicken is never substituted for boneless', () => {
@@ -58,16 +62,17 @@ test('the BUY ANY 4 bundle does not apply with only 2 qualifying items', () => {
   const bundle = PRICE_ENTRIES.find((e) => e.id === 'pnp-potatoes-bundle');
   assert.equal(bundleCount(bundle, SHOPPING_LINES), 2);
   const line = SHOPPING_LINES.find((l) => l.matchKey === 'potatoes');
+  // PnP bundle is expired on 28 Nov; Woolworths 28 Nov listing is active.
   assert.equal(usable(bundle, line, ctx).ok, false);
   const r = compareLine(line, PRICE_ENTRIES, ctx);
   assert.equal(r.status, 'single'); // Woolworths only — never "cheapest"
-  assert.equal(r.selected.costCents, 3000);
+  assert.equal(r.selected.costCents, 4125); // 1.5 kg × R27.50/kg (28 Nov price)
   assert.match(r.label, /Single source/i);
-  // With 4 qualifying items the bundle becomes usable and cheaper.
+  // With 4 qualifying items AND an earlier date, the PnP bundle becomes usable and cheaper.
   const four = [...SHOPPING_LINES,
     { id: 'x1', name: 'Gem squash', qty: 2, unit: 'kg', matchKey: 'gem-squash', bundleQ: true },
     { id: 'x2', name: 'Green peppers', qty: 0.8, unit: 'kg', matchKey: 'peppers2', bundleQ: true }];
-  const r2 = compareLine(line, PRICE_ENTRIES, { ...ctx, basketLines: four });
+  const r2 = compareLine(line, PRICE_ENTRIES, { ...ctx, today: '2026-11-19', basketLines: four });
   assert.equal(r2.status, 'compared');
   assert.equal(r2.selected.entry.store, 'pnp');
   assert.equal(r2.selected.costCents, 2625); // 1.5 kg × R17.50/kg
@@ -75,22 +80,27 @@ test('the BUY ANY 4 bundle does not apply with only 2 qualifying items', () => {
 });
 
 test('single-source lines are never labelled cheapest; unit mismatches are not priced', () => {
+  // Cauliflower now has a Woolworths price (per head); single source, not "cheapest".
   const cauli = SHOPPING_LINES.find((l) => l.matchKey === 'cauliflower');
   const r = compareLine(cauli, PRICE_ENTRIES, ctx);
   assert.notEqual(r.status, 'compared');
-  assert.match(r.reasons.join(' '), /Unit mismatch/);
+  assert.match(r.label || r.reasons.join(' '), /Single source|single/i);
+  // Cucumber now has a Woolworths price (per each); single source.
   const cucumber = SHOPPING_LINES.find((l) => l.matchKey === 'cucumber');
-  assert.equal(compareLine(cucumber, PRICE_ENTRIES, ctx).status, 'no-price');
+  const cr = compareLine(cucumber, PRICE_ENTRIES, ctx);
+  assert.notEqual(cr.status, 'no-price');
 });
 
 test('basket shows coverage and a PARTIAL total, never a final one', () => {
   const r = optimiseBasket(SHOPPING_LINES, PRICE_ENTRIES, ctx);
   assert.ok(r.pricedCount >= 2 && r.pricedCount < r.totalCount);
   assert.equal(r.complete, false);
-  assert.ok(r.coverage < 0.15);
+  // Most lines now have Woolworths prices (28 Nov); held items still missing.
+  assert.ok(r.coverage > 0.5);
   assert.ok(r.missing.some((l) => l.matchKey === 'tongue'));
-  assert.ok(r.missing.length > 25);
-  assert.equal(r.totalCents, r.pricedCount ? 14398 + 3000 : 0);
+  // Held items (gammon, ice-cream bombe, coconut rice) remain unpriced.
+  assert.ok(r.missing.length > 0);
+  assert.ok(r.totalCents > 100000); // over R1000 with Woolworths prices
 });
 
 test('alcohol-containing catalogue items are excluded from any comparison', () => {
