@@ -4,7 +4,7 @@ import * as S from './store.js';
 import * as R from './repository.js';
 
 let state = S.load(D.SHOPPING_LINES);
-let tab = 'run';
+let tab = 'home';
 let cookIndex = 0;
 let costView = 'split';
 let singleShop = 'pnp';
@@ -93,6 +93,89 @@ function renderHeader() {
   const sub = document.querySelector('.topbar .sub');
   if (sub) sub.textContent = `Port Alfred · ${state.guestCount} at the table · alcohol-free`;
   $('#foot-meta').textContent = `Prices captured 28 Nov 2026 · viewing as ${state.today}`;
+}
+
+/* ---------------- HOME ---------------- */
+function renderHome() {
+  const b = basket();
+  const g = state.guestCount;
+  const dishes = D.RECIPES;
+  const courses = {};
+  for (const r of dishes) {
+    const c = r.course.split(/[—(]/)[0].trim();
+    (courses[c] ||= []).push(r);
+  }
+
+  const courseOrder = ['On arrival', 'First course', 'Main', 'Separate platter', 'Dessert', 'Extras sideboard'];
+
+  const courseHtml = courseOrder.filter(c => courses[c]).map(course => {
+    const items = courses[course];
+    return `<div class="home-course">
+      <div class="home-course-title">${esc(course)}</div>
+      ${items.map(r => `
+        <div class="home-dish" data-act="recipe-open" data-recipe="${esc(r.id)}">
+          ${r.img ? `<img class="home-dish-img" src="img/${esc(r.img)}" alt="${esc(r.name)}" loading="lazy">` : ''}
+          <div class="home-dish-name">${esc(r.name)}</div>
+        </div>`).join('')}
+    </div>`;
+  }).join('');
+
+  $('#view').innerHTML = `
+    <div class="home-hero">
+      <div class="home-hero-overlay">
+        <div class="home-hero-star">✦</div>
+        <h1 class="home-hero-title">Christmas Lunch</h1>
+        <div class="home-hero-sub">Port Alfred · ${g} at the table</div>
+        <div class="home-hero-tag">Alcohol-free grazing table</div>
+      </div>
+    </div>
+
+    <div class="home-stats">
+      <div class="home-stat" data-act="go-tab" data-tab="recipes">
+        <div class="home-stat-num">${dishes.length}</div>
+        <div class="home-stat-label">Recipes</div>
+      </div>
+      <div class="home-stat" data-act="go-tab" data-tab="shop">
+        <div class="home-stat-num">${b.totalCount}</div>
+        <div class="home-stat-label">Shopping items</div>
+      </div>
+      <div class="home-stat" data-act="go-tab" data-tab="cost">
+        <div class="home-stat-num">${E.formatZAR(b.totalCents)}</div>
+        <div class="home-stat-label">Estimated cost${b.discountCents > 0 ? ' (Wed)' : ''}</div>
+      </div>
+    </div>
+
+    <div class="home-menu">
+      <div class="home-menu-header">
+        <div class="home-menu-line"></div>
+        <span>The Menu</span>
+        <div class="home-menu-line"></div>
+      </div>
+      ${courseHtml}
+    </div>
+
+    <div class="home-actions">
+      <button class="home-action-btn" data-act="go-tab" data-tab="run">
+        <span class="home-action-icon">⏰</span>
+        <span>Run sheet</span>
+      </button>
+      <button class="home-action-btn" data-act="go-tab" data-tab="cook">
+        <span class="home-action-icon">🍳</span>
+        <span>Cook mode</span>
+      </button>
+      <button class="home-action-btn" data-act="go-tab" data-tab="shop">
+        <span class="home-action-icon">🛒</span>
+        <span>Shopping</span>
+      </button>
+      <button class="home-action-btn" data-act="go-tab" data-tab="cost">
+        <span class="home-action-icon">💰</span>
+        <span>Cost &amp; route</span>
+      </button>
+    </div>
+
+    <div class="home-footer-note">
+      ${g !== 10 ? `Scaled to ${g} ${g === 1 ? 'guest' : 'guests'} · ` : ''}Alcohol-free · 10 place settings · Spar closed Christmas Day
+    </div>`;
 }
 
 /* ---------------- RUN SHEET ---------------- */
@@ -786,7 +869,7 @@ function savePrice(lineId) {
 function render() {
   applyTheme();
   renderHeader();
-  ({ run: renderRun, cook: renderCook, recipes: renderRecipes, shop: renderShop, agenda: renderAgenda, cost: renderCost, more: renderMore })[tab]();
+  ({ home: renderHome, run: renderRun, cook: renderCook, recipes: renderRecipes, shop: renderShop, agenda: renderAgenda, cost: renderCost, more: renderMore })[tab]();
   $$('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -810,6 +893,7 @@ document.addEventListener('click', (e) => {
   const { act, id } = t.dataset;
   switch (act) {
     case 'close-modal': closeModal(); break;
+    case 'go-tab': tab = t.dataset.tab; render(); break;
     case 'recipe-open': openRecipe(t.dataset.recipe); break;
     case 'add-price': addPriceModal(id); break;
     case 'save-price': savePrice(id); break;

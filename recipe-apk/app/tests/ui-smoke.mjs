@@ -55,6 +55,18 @@ const change = (sel, prop, value) => {
   el.dispatchEvent(new window.Event('change', { bubbles: true }));
 };
 
+// Home tab is now the first tab — verify it renders the menu.
+assert.match(view(), /Christmas Lunch/i);
+assert.match(view(), /The Menu/i);
+assert.match(view(), /Roast chicken/i);
+console.log('✓ home tab renders');
+
+// Guest count selector is in the top bar.
+assert.ok(document.querySelector('#guest-display'), 'guest display missing');
+assert.match(document.querySelector('#guest-display').textContent, /10 guests/);
+
+// Switch to Run sheet tab.
+click('#tabs button[data-tab="run"]');
 assert.match(view(), /Run sheet &amp; timeline|Run sheet/);
 assert.match(view(), /09:30/);
 assert.match(view(), /Set time/);
