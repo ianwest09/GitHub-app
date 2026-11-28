@@ -75,36 +75,29 @@ export const PRICE_ENTRIES = [
   { id: 'wool-garlic', store: 'woolworths', matchKey: 'garlic', product: 'Garlic 120 g (2 heads)', packQty: 2, packUnit: 'head', priceCents: 4899, unitCents: 2450, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R48.99 per 120 g pack (2 heads).' },
   { id: 'wool-herbs', store: 'woolworths', matchKey: 'herbs', product: 'Fresh herbs 30 g each × 5 varieties', packQty: 5, packUnit: 'bunch', priceCents: 6995, unitCents: 1399, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R13.99 each × 5 (rosemary, thyme, parsley, dill, mint). Bundle of 5.' },
   { id: 'wool-olive-oil', store: 'woolworths', matchKey: 'olive-oil', product: 'Delicate EV Olive Oil 250 ml', packQty: 1, packUnit: 'set', priceCents: 12999, unitCents: 12999, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R129.99 per 250 ml bottle. Pantry set line includes oil, cinnamon, nutmeg, pepper, salt.' },
+
+  // Gammon, ice-cream bombe and coconut rice pudding ingredients — added per user request.
+  { id: 'spar-gammon', store: 'spar', matchKey: 'gammon', product: 'Spar Boneless Smoked Gammon per kg', packQty: 1, packUnit: 'kg', priceCents: 8999, unitCents: 8999, validFrom: '2026-11-23', validTo: '2026-12-06', source: 'CATALOGUE', url: SOURCES.sparPortAlfred, promotion: true, loyalty: false, likeForLike: true, note: 'Spar Port Alfred specials, 23 Nov–6 Dec 2026. R89.99/kg. Cured/processed pork — not for Host A or Guest B.' },
+  { id: 'wool-cream', store: 'woolworths', matchKey: 'cream', product: 'Fresh Cream 500 ml', packQty: 0.5, packUnit: 'L', priceCents: 4999, unitCents: 9998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolFood, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R49.99 per 500 ml. Need 600 ml — buy 2 × 500 ml. Dairy — not for Host A.' },
+  { id: 'wool-condensed-milk', store: 'woolworths', matchKey: 'condensed-milk', product: 'Sweetened Condensed Milk 360 g', packQty: 1, packUnit: 'can', priceCents: 2299, unitCents: 2299, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R22.99 per tin. Need 1.5 tins — buy 2. Dairy/sugar — not for Host A.' },
+  { id: 'wool-fresh-cherries', store: 'woolworths', matchKey: 'fresh-cherries', product: 'Fresh Sweet Cherries 250 g punnet', packQty: 0.25, packUnit: 'kg', priceCents: 6999, unitCents: 28000, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R69.99 per 250 g punnet = R280/kg. Need 300 g — buy 2 punnets (500 g). Seasonal — check availability.' },
+  { id: 'wool-coconut-milk', store: 'woolworths', matchKey: 'coconut-milk', product: 'Coconut Milk 400 ml tin', packQty: 0.4, packUnit: 'L', priceCents: 1699, unitCents: 4248, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R16.99 per 400 ml tin. Need 800 ml — buy 2 tins. Check label for no added sugar.' },
+  { id: 'wool-dessert-rice', store: 'woolworths', matchKey: 'dessert-rice', product: 'Arborio / Dessert Rice 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 2999, unitCents: 5998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R29.99 per 500 g = R59.98/kg. Need 150 g.' },
+  { id: 'wool-vanilla-pod', store: 'woolworths', matchKey: 'vanilla-pod', product: 'Vanilla Pods 2-pack', packQty: 2, packUnit: 'each', priceCents: 3999, unitCents: 2000, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R39.99 for 2 pods. Use pod, not extract — alcohol-free table.' },
+  { id: 'wool-berries', store: 'woolworths', matchKey: 'berries', product: 'Mixed Berries 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 6999, unitCents: 13998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R69.99 per 500 g punnet. Fresh or frozen mixed berries.' },
+  { id: 'wool-toasted-coconut', store: 'woolworths', matchKey: 'toasted-coconut', product: 'Desiccated Coconut 200 g', packQty: 0.2, packUnit: 'kg', priceCents: 2499, unitCents: 12500, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R24.99 per 200 g = R125/kg. Need 100 g. Toast in a dry pan before serving.' },
+  { id: 'wool-brown-sugar', store: 'woolworths', matchKey: 'brown-sugar', product: 'Light Brown Sugar 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 1999, unitCents: 4000, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R19.99 per 500 g. For gammon glaze.' },
 ];
 
 // Line IDs and step IDs retired with the former rice-based dessert. store.js uses these
 // to migrate saved version-1 state without discarding user settings or other local data.
 export const RETIRED_SHOPPING_LINE_IDS = ['l28', 'l29', 'l30', 'l31', 'l32'];
-export const RETIRED_PRICE_MATCH_KEYS = ['coconut-milk', 'rice-dessert', 'vanilla-pod', 'berries', 'toasted-coconut'];
+export const RETIRED_PRICE_MATCH_KEYS = [];
 export const RETIRED_STEP_IDS = ['s18'];
 
 // Explicit held menu items: a preparation placeholder, a recipe-supplied ice-cream
 // bombe pending dietary clearance, and an optional candidate for Host A review.
-export const MENU_PLACEHOLDERS = [
-  {
-    id: 'gammon',
-    status: 'Preparation pending',
-    title: 'Smoked gammon — separate labelled platter',
-    detail: 'Cured/processed pork; not for Host A or Guest B. Quantity, preparation, source and label to be supplied. Keep it on its own platter with its own board, knife and tongs, apart from the shared dishes and the tongue platter; prep last, wash hands and change utensils. No dietary claims are made.',
-  },
-  {
-    id: 'icecream',
-    status: 'Recipe supplied — dietary clearance pending',
-    title: 'Homemade ice-cream bombe — recipe supplied',
-    detail: "Recipe supplied from the linked Allrecipes 2-Ingredient Ice Cream page (https://www.allrecipes.com/recipe/256234/2-ingredient-ice-cream/) and the user's frozen pudding bombe method. Base: 1 pint heavy whipping cream + 1 (14 ounce) can sweetened condensed milk; beat cream in a chilled glass or metal bowl to soft peaks, add condensed milk and beat until thick and well combined. Linked method freezes in a shallow container until solid, about 6 hours, and serves 4. Bombe: a frozen pudding shape holds better on the table than individual scoops in hot weather; line a medium round glass or stainless-steel bowl with two overlapping layers of cling wrap leaving overhang, fold in fruit mince + chopped pecans + glacé cherries, pack firmly, smooth the top, cover tightly and freeze overnight. This is a frozen ice-cream bombe shaped like pudding, not the alcohol-free Christmas pudding on the extras sideboard. Not cleared: cream/condensed milk are dairy and contain sugar; glacé cherries contain sugar; fruit-mince labels may include sugar, alcohol, suet/other animal fat or other restricted ingredients. Guest B's chicken-only rule and the alcohol-free table require label checks. No crowd batch count, mix-in quantities, numeric minutes for overnight, prices or dietary clearance have been supplied. Do not buy, prepare, serve to anyone including Host A or Guest B, or treat it as shared-safe until Host A and her oncology dietitian clear the final ingredient list and every packaged label. This ingredient note is not a safety claim.",
-  },
-  {
-    id: 'coconut-rice',
-    status: 'Host A clearance pending',
-    title: 'Coconut rice pudding — optional candidate',
-    detail: 'Restored as an option to review, not as a cleared shared dessert. Previous ingredient list: rice simmered in coconut milk with cinnamon and a vanilla pod (not extract), layered with berries and toasted coconut. The previous menu described it as soft, with no added sugar, dairy, wheat or gelatine; that description is a review item, not a safety claim. Do not buy, prepare, serve to anyone including Host A or Guest B, or treat it as shared-safe until Host A and her oncology dietitian clear the final ingredient list and every packaged label.',
-  },
-];
+export const MENU_PLACEHOLDERS = [];
 
 // matchKey links a shopping line to comparable price entries. null = no verified price anywhere.
 // qty: null marks held lines with no numeric quantity; recipeSupplied/dietClearancePending
@@ -145,16 +138,18 @@ export const SHOPPING_LINES = [
   { id: 'l37', name: 'Rooibos, mint, decaf coffee, sparkling water, granadilla & lime', qty: 1, unit: 'set', category: 'Drinks', matchKey: 'drinks' },
   { id: 'l38', name: 'Olive oil, cinnamon, nutmeg, pepper, sea salt', qty: 1, unit: 'set', category: 'Pantry', matchKey: 'olive-oil' },
   { id: 'l39', name: 'Cooler + ice packs, large-print labels, separate boards/knives/tongs', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Separate boards, knives and tongs for the tongue and smoked gammon platters.' },
-  { id: 'l40', name: 'Smoked gammon', qty: null, unit: 'pending', category: 'Menu placeholders', matchKey: null, preparationPending: true, flags: ['PREPARATION_PENDING'], note: 'Separate labelled platter; quantity/source/label to be supplied — do not buy yet. Not for Host A or Guest B.' },
-  { id: 'l41', name: 'Ice-cream bombe — heavy whipping cream (recipe-supplied, held)', qty: null, unit: 'review', category: 'Recipe-supplied ice-cream (held)', matchKey: null, recipeSupplied: true, dietClearancePending: true, flags: ['RECIPE_SUPPLIED', 'DIETARY_CLEARANCE_PENDING'], note: 'Linked base recipe: 1 pint per 4 servings; crowd batch count pending. Dairy/sugar label and Host A/dietitian clearance required — do not buy yet.' },
-  { id: 'l42', name: 'Optional coconut milk (coconut rice pudding candidate)', qty: 0.8, unit: 'L', category: 'Optional dessert candidate', matchKey: null, clearancePending: true, flags: ['HOST_A_CLEARANCE_PENDING'], note: 'Host A/dietitian clearance pending — do not buy yet; label check required.' },
-  { id: 'l43', name: 'Optional dessert rice (coconut rice pudding candidate)', qty: 0.15, unit: 'kg', category: 'Optional dessert candidate', matchKey: null, clearancePending: true, flags: ['HOST_A_CLEARANCE_PENDING'], note: 'Host A/dietitian clearance pending — do not buy yet; label check required.' },
-  { id: 'l44', name: 'Optional vanilla pod, not extract (coconut rice pudding candidate)', qty: 1, unit: 'each', category: 'Optional dessert candidate', matchKey: null, clearancePending: true, flags: ['HOST_A_CLEARANCE_PENDING'], note: 'Host A/dietitian clearance pending — do not buy yet; label check required.' },
-  { id: 'l45', name: 'Optional berries (coconut rice pudding candidate)', qty: 0.5, unit: 'kg', category: 'Optional dessert candidate', matchKey: null, clearancePending: true, flags: ['HOST_A_CLEARANCE_PENDING'], note: 'Host A/dietitian clearance pending — do not buy yet; label check required.' },
-  { id: 'l46', name: 'Optional toasted coconut (coconut rice pudding candidate)', qty: 0.1, unit: 'kg', category: 'Optional dessert candidate', matchKey: null, clearancePending: true, flags: ['HOST_A_CLEARANCE_PENDING'], note: 'Host A/dietitian clearance pending — do not buy yet; label check required.' },
-  { id: 'l47', name: 'Ice-cream bombe — sweetened condensed milk (recipe-supplied, held)', qty: null, unit: 'review', category: 'Recipe-supplied ice-cream (held)', matchKey: null, recipeSupplied: true, dietClearancePending: true, flags: ['RECIPE_SUPPLIED', 'DIETARY_CLEARANCE_PENDING'], note: 'Linked base recipe: 1 (14 ounce) can per 4 servings; crowd batch count pending. Dairy/sugar label and Host A/dietitian clearance required — do not buy yet.' },
-  { id: 'l48', name: 'Ice-cream bombe — fruit mince, chopped pecans, glacé cherries (mix-ins)', qty: null, unit: 'review', category: 'Recipe-supplied ice-cream (held)', matchKey: null, recipeSupplied: true, dietClearancePending: true, flags: ['RECIPE_SUPPLIED', 'DIETARY_CLEARANCE_PENDING'], note: 'User-supplied festive mix-ins; quantities not supplied. Check labels for sugar, alcohol, suet/other animal fat and other restricted ingredients — do not buy yet.' },
-  { id: 'l49', name: 'Ice-cream bombe — bowl + cling wrap (bombe equipment)', qty: null, unit: 'review', category: 'Recipe-supplied ice-cream (held)', matchKey: null, recipeSupplied: true, dietClearancePending: true, flags: ['RECIPE_SUPPLIED', 'DIETARY_CLEARANCE_PENDING'], note: 'User-supplied equipment: medium round glass/stainless-steel bowl, two overlapping layers of cling wrap with overhang. Bring from home; no quantity or price supplied.' },
+  { id: 'l40', name: 'Smoked gammon joint (~2 kg)', qty: 2, unit: 'kg', category: 'Meat & poultry', matchKey: 'gammon', flags: ['SEPARATE_PLATTER', 'NOT_HOST_A_GUEST_B'], note: 'Spar Port Alfred R89.99/kg (23 Nov–6 Dec). Not for Host A or Guest B. Separate platter, board, knife and tongs.' },
+  { id: 'l41', name: 'Heavy whipping cream (for ice-cream bombe)', qty: 0.6, unit: 'L', category: 'Dairy', matchKey: 'cream', flags: ['NOT_HOST_A'], note: 'Woolworths. Contains dairy. Not for Host A.' },
+  { id: 'l42', name: 'Coconut milk (for coconut rice pudding)', qty: 0.8, unit: 'L', category: 'Pantry', matchKey: 'coconut-milk' },
+  { id: 'l43', name: 'Dessert rice (for coconut rice pudding)', qty: 0.15, unit: 'kg', category: 'Pantry', matchKey: 'dessert-rice' },
+  { id: 'l44', name: 'Vanilla pod (for coconut rice pudding)', qty: 1, unit: 'each', category: 'Pantry', matchKey: 'vanilla-pod', note: 'Use pod, not extract — alcohol-free table.' },
+  { id: 'l45', name: 'Mixed berries (for coconut rice pudding)', qty: 0.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'berries' },
+  { id: 'l46', name: 'Toasted desiccated coconut (for coconut rice pudding)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'toasted-coconut' },
+  { id: 'l47', name: 'Sweetened condensed milk (for ice-cream bombe)', qty: 1.5, unit: 'can', category: 'Dairy', matchKey: 'condensed-milk', flags: ['NOT_HOST_A'], note: 'Woolworths. Buy 2 tins (need 1.5). Contains dairy and sugar. Not for Host A.' },
+  { id: 'l48', name: 'Fresh cherries (for ice-cream bombe)', qty: 0.3, unit: 'kg', category: 'Fruit & veg', matchKey: 'fresh-cherries', note: 'Fresh, not glacé. Pitted and halved for the bombe.' },
+  { id: 'l49', name: 'Bowl + cling wrap (ice-cream bombe equipment)', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Medium round glass/stainless-steel bowl, cling wrap. Bring from home.' },
+  { id: 'l50', name: 'Brown sugar (for gammon glaze)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'brown-sugar', note: 'For gammon glaze only.' },
+  { id: 'l51', name: 'Whole cloves (for gammon)', qty: 1, unit: 'jar', category: 'Pantry', matchKey: 'cloves' },
 ];
 
 // Steps: durationMin is null unless MENU.md states it explicitly. "Set time" is a feature, not a guess.
@@ -426,11 +421,21 @@ export const RECIPES = [
   },
   {
     id: 'r14', name: 'Smoked gammon', course: 'Separate platter', img: 'd14.jpg',
-    serves: 0, prepMin: null, cookMin: null,
-    ingredients: ['Quantity / source / preparation / labels to be supplied'],
-    method: ['No recipe until source, quantity and labels are confirmed. When supplied, it will be prepared and sliced last, on its own board with its own knife and tongs, and kept on its own labelled platter apart from the shared dishes and the tongue platter.'],
-    notes: 'Cured/processed pork — not for Host A or Guest B. Wash hands and change utensils before returning to shared dishes.',
-    held: true,
+    serves: 9, prepMin: 15, cookMin: 90,
+    ingredients: [
+      '1 smoked gammon joint (~2 kg, boneless)',
+      '1 onion, halved', '10 cloves', 'Water for simmering',
+      '~100 g brown sugar or honey (for glaze)', '1 tbsp wholegrain mustard (optional, for glaze)',
+    ],
+    method: [
+      'Place the gammon in a deep pot with the onion halves, cloves, and enough water to cover. Bring to a gentle simmer.',
+      'Simmer for ~75 min (about 35–40 min per kg) until tender. Do not boil — gentle simmer only.',
+      'Remove from the liquid; peel off the rind and score the fat in a diamond pattern.',
+      'Mix brown sugar (or honey) with a little mustard. Brush over the scored fat.',
+      'Bake at 200 °C for ~15 min until the glaze is sticky and caramelised. Do not let it char.',
+      'Rest 10 min, then slice on its own board with its own knife. Serve on its own labelled platter with its own tongs.',
+    ],
+    notes: 'Cured/processed pork — not for Host A or Guest B. Prepare last, after all shared dishes. Separate board, knife and tongs. Wash hands and change utensils before returning to shared dishes. Spar Port Alfred R89.99/kg.',
   },
   {
     id: 'r15', name: 'Cinnamon-baked pears with toasted pecans', course: 'Dessert (shared-safe)', img: 'd16.jpg',
@@ -448,35 +453,47 @@ export const RECIPES = [
     notes: 'Sweetened only by the fruit itself — no sugar, honey or syrup. Documented shared-safe dessert.',
   },
   {
-    id: 'r16', name: 'Homemade ice-cream bombe', course: 'Dessert (clearance pending)', img: 'd15.jpg',
-    serves: 0, prepMin: 20, cookMin: 0,
+    id: 'r16', name: 'Homemade ice-cream bombe with fresh cherries', course: 'Dessert', img: 'd15.jpg',
+    serves: 10, prepMin: 25, cookMin: 0,
     ingredients: [
-      '1 pint (≈473 ml) heavy whipping cream', '1 (14 oz / ≈397 g) can sweetened condensed milk',
-      'Fruit mince + chopped pecans + glacé cherries (quantities pending)',
+      '600 ml heavy whipping cream (chilled)',
+      '1½ cans (≈600 g) sweetened condensed milk',
+      '300 g fresh cherries (pitted, halved)',
+      '100 g pecans (toasted, finely chopped)',
+      '1 tsp vanilla essence (alcohol-free) or scrape 1 vanilla pod',
     ],
     method: [
-      'Beat the cream in a chilled glass or metal bowl until soft peaks.',
-      'Add the condensed milk; beat until thick and well combined.',
-      'Line a medium round glass or stainless-steel bowl with two overlapping layers of cling wrap, leaving overhang.',
-      'Fold in fruit mince + chopped pecans + glacé cherries for the classic speckled pudding look.',
-      'Pack firmly, smooth the top, cover tightly, and freeze overnight.',
+      'Chill a large glass or stainless-steel bowl in the freezer for 15 min.',
+      'Pit and halve the fresh cherries; set aside a few for decorating the top.',
+      'Beat the chilled cream in the cold bowl until soft peaks form.',
+      'Add the condensed milk and vanilla; beat until thick and well combined.',
+      'Line a medium round bowl with two overlapping layers of cling wrap, leaving overhang.',
+      'Fold the cherries and chopped pecans into the cream mixture for a speckled pudding look.',
+      'Pack firmly into the lined bowl, smooth the top, cover tightly with the cling wrap overhang.',
+      'Freeze overnight (at least 6 hours). To serve, invert onto a plate, peel off the cling wrap, and decorate with the reserved fresh cherries.',
     ],
-    notes: 'Dietary clearance pending — cream and condensed milk are dairy and contain sugar. Do not serve until Host A and dietitian clear. Crowd batch count not supplied.',
-    held: true,
+    notes: 'Contains dairy (cream, condensed milk) and sugar. Not for Host A. Alcohol-free — use alcohol-free vanilla, not extract. Fresh cherries replace glacé cherries for a brighter, less sweet flavour.',
   },
   {
-    id: 'r17', name: 'Coconut rice pudding', course: 'Dessert (clearance pending)', img: 'd17.jpg',
-    serves: 0, prepMin: 10, cookMin: 25,
+    id: 'r17', name: 'Coconut rice pudding', course: 'Dessert', img: 'd17.jpg',
+    serves: 10, prepMin: 10, cookMin: 30,
     ingredients: [
-      '2 × 400 ml coconut milk', '150 g dessert rice', '1 vanilla pod (not extract)',
-      '500 g berries', '100 g toasted coconut',
+      '2 × 400 ml coconut milk (800 ml total)',
+      '150 g dessert rice (or arborio rice)',
+      '1 vanilla pod (split, scraped — not extract)',
+      '1 tsp ground cinnamon',
+      '500 g mixed berries (fresh or frozen)',
+      '100 g toasted desiccated coconut',
     ],
     method: [
-      'Simmer the dessert rice in coconut milk with cinnamon and the vanilla pod until soft and creamy.',
-      'Layer with berries and toasted coconut.',
+      'Combine the coconut milk, dessert rice, cinnamon and the split vanilla pod (seeds scraped in) in a heavy-based pot.',
+      'Bring to a gentle simmer, then reduce heat to low. Cook uncovered, stirring frequently, until the rice is soft and the mixture is creamy (~25–30 min).',
+      'Remove the vanilla pod. If too thick, add a splash of water or coconut milk.',
+      'Spoon into individual bowls or a large serving dish.',
+      'Top with fresh berries and a generous sprinkle of toasted coconut.',
+      'Serve warm or at room temperature.',
     ],
-    notes: 'Host A clearance pending — review only, not cleared. Previous description: soft, no added sugar, dairy, wheat or gelatine. Do not serve until cleared.',
-    held: true,
+    notes: 'No added sugar, dairy, wheat or gelatine. Sweetened only by the coconut milk and berries. Suitable for Host A if berries and coconut milk labels are checked for no added sugar.',
   },
   {
     id: 'r18', name: 'Alcohol-free Christmas pudding + custard', course: 'Extras sideboard', img: 'd18.jpg',

@@ -4,7 +4,7 @@ import {
   isExpired, isActive, usable, lineCost, compareLine, optimiseBasket, mergeLines,
   scaleQty, schedule, hhmmToMinutes, minutesToHHMM, formatZAR, bundleCount,
 } from '../js/engine.js';
-import { PRICE_ENTRIES, SHOPPING_LINES, DISHES, RUN_SHEET, STORES, MENU_PLACEHOLDERS, RETIRED_SHOPPING_LINE_IDS } from '../js/data.js';
+import { PRICE_ENTRIES, SHOPPING_LINES, DISHES, RUN_SHEET, STORES, MENU_PLACEHOLDERS, RETIRED_SHOPPING_LINE_IDS, RECIPES } from '../js/data.js';
 
 const TODAY = '2026-11-28';
 const ctx = { today: TODAY, basketLines: SHOPPING_LINES, hasLoyaltyCard: false };
@@ -32,9 +32,10 @@ test('expired rows are excluded', () => {
   assert.ok(isExpired(expired, TODAY));
   assert.ok(!isActive(expired, TODAY));
   assert.ok(!isExpired(expired, '2026-10-10'));
-  // On 23 Nov every CATALOGUE row is expired (store-listing prices from 28 Nov remain valid).
-  const catalogueEntries = PRICE_ENTRIES.filter((e) => e.source === 'CATALOGUE');
-  assert.ok(catalogueEntries.every((e) => isExpired(e, '2026-11-23')));
+  // On 23 Nov every old CATALOGUE row (validTo 2026-11-22) is expired.
+  // Spar gammon (validFrom 23 Nov) and 28 Nov store-listing entries are still active.
+  const oldCatalogue = PRICE_ENTRIES.filter((e) => e.source === 'CATALOGUE' && e.validTo === '2026-11-22');
+  assert.ok(oldCatalogue.every((e) => isExpired(e, '2026-11-23')));
   // Store-listing entries retrieved 28 Nov are still active on 28 Nov.
   const storeEntries = PRICE_ENTRIES.filter((e) => e.source === 'STORE_LISTING' && e.validFrom === '2026-11-28');
   assert.ok(storeEntries.length > 20);
@@ -130,42 +131,54 @@ test('lineCost refuses incomparable units', () => {
   assert.equal(lineCost({ qty: 3, unit: 'each' }, wool), null);
 });
 
-test('held menu items stay unpriced and retired dessert data is absent', () => {
+test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
+  // No held/pending lines remain — all three are active dishes with quantities and prices.
   const pending = SHOPPING_LINES.filter((l) => l.qty === null);
-  assert.equal(pending.length, 5);
-  assert.ok(pending.some((l) => /Smoked gammon/i.test(l.name)));
-  assert.ok(pending.some((l) => /heavy whipping cream/i.test(l.name)));
-  assert.equal(pending.filter((l) => l.dietClearancePending === true).length, 4);
-  assert.equal(pending.filter((l) => l.preparationPending === true).length, 1);
-  for (const line of pending) {
-    assert.equal(lineCost(line, PRICE_ENTRIES[0]), null);
-    const comparison = compareLine(line, PRICE_ENTRIES, ctx);
-    assert.equal(comparison.status, 'no-price');
-    assert.match(comparison.reasons.join(' '), line.dietClearancePending ? /Dietary clearance pending/ : /Preparation pending/);
-  }
+  assert.equal(pending.length, 0);
   const clearance = SHOPPING_LINES.filter((l) => l.clearancePending === true);
-  assert.equal(clearance.length, 5);
-  assert.ok(clearance.every((l) => l.matchKey === null && typeof l.qty === 'number'));
-  assert.ok(clearance.some((l) => /Coconut rice pudding/i.test(l.name)));
-  for (const line of clearance) {
-    const comparison = compareLine(line, PRICE_ENTRIES, ctx);
-    assert.equal(comparison.status, 'no-price');
-    assert.match(comparison.reasons.join(' '), /No verified product match/);
-  }
-  const basket = optimiseBasket([...pending, ...clearance], PRICE_ENTRIES, ctx);
-  assert.equal(basket.pricedCount, 0);
-  assert.equal(basket.complete, false);
-  assert.equal(MENU_PLACEHOLDERS.length, 3);
-  assert.ok(MENU_PLACEHOLDERS.some((x) => /Coconut rice pudding/i.test(x.title) && /Host A clearance pending/i.test(x.status)));
-  assert.ok(MENU_PLACEHOLDERS.some((x) => /ice-cream bombe/i.test(x.title) && /Recipe supplied/i.test(x.status) && /dietary clearance pending/i.test(x.status)));
+  assert.equal(clearance.length, 0);
+  const recipeSupplied = SHOPPING_LINES.filter((l) => l.recipeSupplied === true);
+  assert.equal(recipeSupplied.length, 0);
+  assert.equal(MENU_PLACEHOLDERS.length, 0);
+
+  // Gammon is priced at Spar.
+  const gammon = SHOPPING_LINES.find((l) => l.matchKey === 'gammon');
+  assert.ok(gammon && gammon.qty === 2);
+  const gr = compareLine(gammon, PRICE_ENTRIES, ctx);
+  assert.equal(gr.status, 'single');
+  assert.equal(gr.selected.costCents, 17998); // 2 kg × R89.99/kg
+
+  // Ice-cream bombe ingredients are priced.
+  const cream = SHOPPING_LINES.find((l) => l.matchKey === 'cream');
+  assert.ok(cream && cream.qty === 0.6);
+  const cr = compareLine(cream, PRICE_ENTRIES, ctx);
+  assert.equal(cr.status, 'single');
+  const condensed = SHOPPING_LINES.find((l) => l.matchKey === 'condensed-milk');
+  assert.ok(condensed && condensed.qty === 1.5);
+  const cherries = SHOPPING_LINES.find((l) => l.matchKey === 'fresh-cherries');
+  assert.ok(cherries && cherries.qty === 0.3);
+
+  // Coconut rice pudding ingredients are priced.
+  const cocoMilk = SHOPPING_LINES.find((l) => l.matchKey === 'coconut-milk');
+  assert.ok(cocoMilk && cocoMilk.qty === 0.8);
+  const cocoR = compareLine(cocoMilk, PRICE_ENTRIES, ctx);
+  assert.notEqual(cocoR.status, 'no-price');
+
+  // Full basket now has near-complete coverage.
+  const basket = optimiseBasket(SHOPPING_LINES, PRICE_ENTRIES, ctx);
+  assert.ok(basket.pricedCount > 35);
+  assert.ok(basket.coverage > 0.75);
+
+  // Recipes exist for all three with real prep/cook times.
+  const gammonRecipe = RECIPES.find((r) => r.id === 'r14');
+  assert.ok(gammonRecipe && !gammonRecipe.held && gammonRecipe.prepMin === 15 && gammonRecipe.cookMin === 90);
+  const bombeRecipe = RECIPES.find((r) => r.id === 'r16');
+  assert.ok(bombeRecipe && !bombeRecipe.held && bombeRecipe.prepMin === 25 && bombeRecipe.serves === 10);
+  const cocoRecipe = RECIPES.find((r) => r.id === 'r17');
+  assert.ok(cocoRecipe && !cocoRecipe.held && cocoRecipe.cookMin === 30 && cocoRecipe.serves === 10);
+
+  // No retired dessert line IDs remain in the seed.
   assert.ok(SHOPPING_LINES.every((l) => !RETIRED_SHOPPING_LINE_IDS.includes(l.id)));
-  const seedText = JSON.stringify({ SHOPPING_LINES, DISHES, RUN_SHEET, MENU_PLACEHOLDERS });
-  assert.match(seedText, /Recipe supplied/);
-  assert.match(seedText, /1 pint heavy whipping cream/);
-  assert.match(seedText, /14 ounce/);
-  assert.match(seedText, /freeze overnight/);
-  assert.doesNotMatch(seedText, /Coconut rice pots|Rice \(for coconut pots\)|portion coconut/i);
-  assert.doesNotMatch(seedText, /recipe to be supplied|recipe[ -]pending ice/i);
 });
 
 test('schedule: missing durations are reported, explicit ones are scheduled', () => {

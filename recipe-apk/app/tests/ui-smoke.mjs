@@ -79,25 +79,23 @@ assert.match(view(), /Serves/);
 assert.match(view(), /roast chicken/i);
 console.log('✓ recipes tab renders all dishes with prep/cook times');
 
-// Held menu items are explicit; supplied recipes are not presented as cleared or shared.
-click('#tabs button[data-tab="run"]');
-assert.match(view(), /Smoked gammon/);
-assert.match(view(), /Homemade ice-cream/);
-assert.match(view(), /Coconut rice pudding/);
-assert.match(view(), /Host A clearance pending/);
-assert.match(view(), /Recipe supplied/i);
-assert.match(view(), /Dietary clearance pending/i);
-assert.match(view(), /Preparation pending/i);
-assert.match(view(), /not a safety claim/i);
-assert.match(view(), /not for Host A or Guest B/);
-assert.doesNotMatch(view(), /Coconut rice pots|Rice \(for coconut pots\)|portion coconut|recipe to be supplied|recipe[ -]pending/i);
+// Gammon, ice-cream bombe and coconut rice are now active dishes with prices and recipes.
 click('#tabs button[data-tab="shop"]');
-assert.match(view(), /Dietary clearance pending/i);
-assert.match(view(), /Preparation pending/i);
-assert.match(view(), /Host A clearance pending/i);
-assert.match(view(), /clearance pending/i);
-assert.match(view(), /no price entry/i);
-console.log('✓ gammon / supplied ice-cream bombe / coconut-rice held items render without safety claims');
+assert.match(view(), /gammon/i);
+assert.match(view(), /cream/i);
+assert.match(view(), /condensed/i);
+assert.match(view(), /cherries/i);
+assert.match(view(), /coconut/i);
+assert.doesNotMatch(view(), /clearance pending|Preparation pending|recipe pending/i);
+console.log('✓ gammon, ice-cream bombe, coconut rice now active and priced in shopping');
+
+// Recipes tab shows all three with full details.
+click('#tabs button[data-tab="recipes"]');
+assert.match(view(), /Smoked gammon/i);
+assert.match(view(), /ice-cream bombe/i);
+assert.match(view(), /Coconut rice pudding/i);
+assert.match(view(), /fresh cherries/i);
+console.log('✓ all three former held dishes now have full recipes');
 
 // Accessibility + optional settings are present and persist.
 click('#tabs button[data-tab="more"]');
