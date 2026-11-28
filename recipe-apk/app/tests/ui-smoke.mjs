@@ -60,6 +60,19 @@ assert.match(view(), /09:30/);
 assert.match(view(), /Set time/);
 console.log('✓ run sheet renders');
 
+// Guest count selector is in the top bar and scales recipes.
+assert.ok(document.querySelector('#guest-display'), 'guest display missing');
+assert.match(document.querySelector('#guest-display').textContent, /10 guests/);
+click('#tabs button[data-tab="recipes"]');
+assert.match(view(), /10 people/);
+// Decrease guest count to 9 using the top bar minus button, verify recipes update.
+click('#guest-minus');
+assert.match(view(), /9 people/);
+// Increase back to 10.
+click('#guest-plus');
+assert.match(view(), /10 people/);
+console.log('✓ guest count selector scales recipes');
+
 for (const [t, needle] of [
   ['cook', 'Cook mode'], ['recipes', 'Recipes'], ['shop', 'Shopping list'], ['agenda', 'Agenda'],
   ['cost', 'Cost &amp; cheaper route'], ['more', 'Dietary guardrails'], ['run', 'Run sheet'],

@@ -18,6 +18,10 @@ body[data-theme="dark"]{--paper:#121c16;--card:#1b2820;--ink:#eaf2ea;--muted:#a5
 .brand h1{font:400 21px/1.15 var(--serif);margin:0}
 .brand .sub{margin:2px 0 0;font-size:11.5px;letter-spacing:.04em;color:#c3d5c8;text-transform:uppercase}
 .top-actions{display:flex;align-items:center;gap:8px}
+.guest-picker{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:2px 4px}
+.guest-btn{background:transparent;border:none;color:#fff;font-size:18px;font-weight:700;width:28px;height:28px;border-radius:50%;cursor:pointer;line-height:1}
+.guest-btn:active{background:rgba(255,255,255,.2)}
+.guest-display{font-size:11px;font-weight:600;white-space:nowrap;min-width:70px;text-align:center}
 .pill{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 10px;white-space:nowrap}
 .icon-btn{background:transparent;border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:8px;width:34px;height:34px;font-size:17px;cursor:pointer;line-height:1}
 .view .icon-btn{border-color:var(--line);color:var(--ink)}

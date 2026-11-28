@@ -88,7 +88,11 @@ function applyTheme() {
 function renderHeader() {
   const b = basket();
   $('#status-pill').textContent = `${state.guestCount} at the table · ${Math.round(b.coverage * 100)}% priced`;
-  $('#foot-meta').textContent = `Prices captured 19 Nov 2026 · viewing as ${state.today}`;
+  const gd = $('#guest-display');
+  if (gd) gd.textContent = `${state.guestCount} ${state.guestCount === 1 ? 'guest' : 'guests'}`;
+  const sub = document.querySelector('.topbar .sub');
+  if (sub) sub.textContent = `Port Alfred · ${state.guestCount} at the table · alcohol-free`;
+  $('#foot-meta').textContent = `Prices captured 28 Nov 2026 · viewing as ${state.today}`;
 }
 
 /* ---------------- RUN SHEET ---------------- */
@@ -251,11 +255,17 @@ function renderCook() {
 
 /* ---------------- RECIPES ---------------- */
 function renderRecipes() {
+  const g = state.guestCount;
+  const scaleFactor = g / 10;
   const cards = D.RECIPES.map((r) => {
     const held = r.held ? '<span class="tag" style="background:#f8ecee;color:#8d3242;border-color:#d4b3b8">Held — clearance pending</span> ' : '';
-    const prepLabel = r.prepMin != null ? `${r.prepMin} min` : '—';
-    const cookLabel = r.cookMin != null ? (r.cookMin === 0 ? 'no cook' : `${r.cookMin} min`) : '—';
-    const servesLabel = r.serves > 0 ? `${r.serves}` : 'TBC';
+    // Scale prep and cook times for larger batches (+~10% per extra 2 guests over 10)
+    const timeAdj = g > 10 ? 1 + Math.ceil((g - 10) / 2) * 0.1 : 1;
+    const prepMin = r.prepMin != null ? Math.round(r.prepMin * timeAdj) : null;
+    const cookMin = r.cookMin != null && r.cookMin > 0 ? Math.round(r.cookMin * timeAdj) : r.cookMin;
+    const prepLabel = prepMin != null ? `${prepMin} min` : '—';
+    const cookLabel = cookMin != null ? (cookMin === 0 ? 'no cook' : `${cookMin} min`) : '—';
+    const servesLabel = r.serves > 0 ? (g === 10 ? `${r.serves}` : `${g}`) : 'TBC';
     return `
     <div class="recipe-card" data-recipe="${esc(r.id)}">
       ${r.img ? `<img class="recipe-img" src="img/${esc(r.img)}" alt="${esc(r.name)}" loading="lazy">` : ''}
@@ -273,40 +283,69 @@ function renderRecipes() {
     </div>`;
   }).join('');
 
+  const guestNote = g === 10 ? '' : ` <strong>Scaled to ${g} guests</strong> — ingredient quantities, cooking times and prices are adjusted from the base-10 recipe.`;
   $('#view').innerHTML = `
     <h2 class="sec">Recipes</h2>
-    <p class="lede">All 18 dishes with full ingredient lists, method, prep time and cooking time. Tap any recipe to see the details.</p>
+    <p class="lede">All 18 dishes with full ingredient lists, method, prep time and cooking time. Tap any recipe to see the details. Adjust the guest count at the top of the screen to scale everything.${guestNote}</p>
     <div class="rule"></div>
-    <div class="banner info"><strong>18 recipes</strong> covering the full Christmas grazing lunch — dips &amp; nibbles, salad, mains, sides, separate platters and desserts. Times shown are for 10 people unless noted otherwise. Held items need dietary clearance before cooking.</div>
+    <div class="banner info"><strong>18 recipes</strong> for ${g} ${g === 1 ? 'person' : 'people'}. ${g !== 10 ? `Quantities and times scaled from the base-10 recipe; prices adjusted in the Shopping and Cost tabs.` : 'Times shown are for 10 people.'}</div>
     <div class="recipe-grid">${cards}</div>`;
 }
 
 function openRecipe(id) {
   const r = D.RECIPES.find((x) => x.id === id);
   if (!r) return;
+  const g = state.guestCount;
+  const scaleFactor = g / 10;
   const held = r.held ? `<div class="banner warn"><strong>Held — do not cook yet.</strong> ${esc(r.notes)}</div>` : '';
-  const prepLabel = r.prepMin != null ? `${r.prepMin} min` : 'Not specified';
-  const cookLabel = r.cookMin != null ? (r.cookMin === 0 ? 'No cooking required' : `${r.cookMin} min`) : 'Not specified';
-  const servesLabel = r.serves > 0 ? `${r.serves} people` : 'To be confirmed';
-  const totalTime = (r.prepMin ?? 0) + (r.cookMin ?? 0);
-  const totalLabel = totalTime > 0 ? `${totalTime} min total` : '—';
+  // Scale cooking times for larger batches
+  const timeAdj = g > 10 ? 1 + Math.ceil((g - 10) / 2) * 0.1 : 1;
+  const prepMin = r.prepMin != null ? Math.round(r.prepMin * timeAdj) : null;
+  const cookMin = r.cookMin != null && r.cookMin > 0 ? Math.round(r.cookMin * timeAdj) : r.cookMin;
+  const prepLabel = prepMin != null ? `${prepMin} min${g !== 10 && r.prepMin != null ? ` (base: ${r.prepMin})` : ''}` : 'Not specified';
+  const cookLabel = cookMin != null ? (cookMin === 0 ? 'No cooking required' : `${cookMin} min${g !== 10 && r.cookMin != null && r.cookMin > 0 ? ` (base: ${r.cookMin})` : ''}`) : 'Not specified';
+  const servesLabel = r.serves > 0 ? `${g} ${g === 1 ? 'person' : 'people'}` : 'To be confirmed';
+  const totalTime = (prepMin ?? 0) + (cookMin ?? 0);
+  const totalLabel = totalTime > 0 ? `${totalTime} min` : '—';
+
+  // Scale ingredient quantities — parse numbers from ingredient text and scale them
+  const scaledIngredients = r.ingredients.map((ing) => scaleIngredientText(ing, scaleFactor));
 
   openModal(r.name, `
     ${r.img ? `<img class="recipe-img-modal" src="img/${esc(r.img)}" alt="${esc(r.name)}">` : ''}
     <div class="recipe-course">${esc(r.course)}</div>
+    ${g !== 10 ? `<div class="banner info" style="margin-top:8px"><strong>Scaled to ${g} guests</strong> — quantities adjusted ×${scaleFactor.toFixed(2)} from the base-10 recipe. Cooking times adjusted for batch size.</div>` : ''}
     <div class="recipe-times-modal">
       <div><b>Prep time</b><br>${prepLabel}</div>
       <div><b>Cook time</b><br>${cookLabel}</div>
       <div><b>Total</b><br>${totalLabel}</div>
       <div><b>Serves</b><br>${servesLabel}</div>
     </div>
-    <h3 style="margin:14px 0 8px">Ingredients</h3>
-    <ul class="recipe-ing">${r.ingredients.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+    <h3 style="margin:14px 0 8px">Ingredients${g !== 10 ? ` (for ${g})` : ''}</h3>
+    <ul class="recipe-ing">${scaledIngredients.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
     <h3 style="margin:14px 0 8px">Method</h3>
     <ol class="recipe-method">${r.method.map((m) => `<li>${esc(m)}</li>`).join('')}</ol>
     ${r.notes ? `<div class="banner info" style="margin-top:12px"><strong>Notes</strong> ${esc(r.notes)}</div>` : ''}
     ${held}
   `);
+}
+
+/** Scale numeric quantities in an ingredient string by a factor. */
+function scaleIngredientText(text, factor) {
+  if (factor === 1) return text;
+  // Scale total weights/volumes: kg, g, ml, L — these are total amounts for the recipe
+  // Scale count units: tins, cans, packs, bunches, punnets, jars, cloves, sprigs, bulbs, heads
+  // Do NOT scale "each" (per-item weight) or "small"/"large" (descriptors)
+  const units = 'kg|g|ml|L|tins?|cans?|packs?|bunches?|punnets?|jars?|cloves|sprigs?|bulbs?|heads?';
+  let result = text.replace(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${units})\\b`, 'gi'), (match, num, unit) => {
+    const scaled = Math.round(Number(num) * factor * 10) / 10;
+    return `${scaled} ${unit}`;
+  });
+  // Scale leading item counts: "10 pears", "3 avocados", "2 heads" at start of line
+  result = result.replace(/^(\d+)\s+/, (match, num) => {
+    return `${Math.round(Number(num) * factor)} `;
+  });
+  return result;
 }
 
 /* ---------------- SHOPPING ---------------- */
@@ -761,6 +800,8 @@ $('#tabs').addEventListener('click', (e) => {
 });
 $('#btn-print').addEventListener('click', printCards);
 $('#modal-close').addEventListener('click', closeModal);
+$('#guest-minus').addEventListener('click', () => { state.guestCount = Math.max(1, state.guestCount - 1); S.save(state); render(); });
+$('#guest-plus').addEventListener('click', () => { state.guestCount = Math.min(40, state.guestCount + 1); S.save(state); render(); });
 $('#modal-back').addEventListener('click', (e) => { if (e.target.id === 'modal-back') closeModal(); });
 
 document.addEventListener('click', (e) => {
