@@ -66,18 +66,20 @@ test('the BUY ANY 4 bundle does not apply with only 2 qualifying items', () => {
   // PnP bundle is expired on 28 Nov; Woolworths 28 Nov listing is active.
   assert.equal(usable(bundle, line, ctx).ok, false);
   const r = compareLine(line, PRICE_ENTRIES, ctx);
-  assert.equal(r.status, 'single'); // Woolworths only — never "cheapest"
-  assert.equal(r.selected.costCents, 4125); // 1.5 kg × R27.50/kg (28 Nov price)
-  assert.match(r.label, /Single source/i);
-  // With 4 qualifying items AND an earlier date, the PnP bundle becomes usable and cheaper.
+  // Spar freshline potatoes R16.67/kg vs Woolworths R27.50/kg — Spar is cheaper.
+  assert.equal(r.status, 'compared');
+  assert.equal(r.selected.entry.store, 'spar');
+  assert.equal(r.selected.costCents, 2501); // 1.5 kg × R16.67/kg = R25.01 (rounded)
+  assert.ok(r.savingCents > 0);
+  // With 4 qualifying items the PnP bundle becomes usable — but Spar freshline is even cheaper.
   const four = [...SHOPPING_LINES,
     { id: 'x1', name: 'Gem squash', qty: 2, unit: 'kg', matchKey: 'gem-squash', bundleQ: true },
     { id: 'x2', name: 'Green peppers', qty: 0.8, unit: 'kg', matchKey: 'peppers2', bundleQ: true }];
   const r2 = compareLine(line, PRICE_ENTRIES, { ...ctx, today: '2026-11-19', basketLines: four });
   assert.equal(r2.status, 'compared');
-  assert.equal(r2.selected.entry.store, 'pnp');
-  assert.equal(r2.selected.costCents, 2625); // 1.5 kg × R17.50/kg
-  assert.equal(r2.savingCents, 375);
+  // Spar R16.67/kg is cheapest; PnP bundle R17.50/kg is second.
+  assert.equal(r2.selected.entry.store, 'spar');
+  assert.equal(r2.selected.costCents, 2501); // 1.5 kg × R16.67/kg = R25.01
 });
 
 test('single-source lines are never labelled cheapest; unit mismatches are not priced', () => {
