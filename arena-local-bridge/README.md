@@ -57,10 +57,11 @@ The phone runs the bridge itself through [Termux](https://termux.dev) — a free
    ```
 3. **Get the bridge and start it:**
    ```sh
-   git clone https://github.com/ianwest09/GitHub-app.git
+   git clone --branch arena/b9832796-github-app https://github.com/ianwest09/GitHub-app.git
    cd GitHub-app/arena-local-bridge
    node server.mjs
    ```
+   (Once this branch is merged to `main`, a plain `git clone` works too.)
    It prints `arena-local-bridge v1 listening port 8747`. Check it in the phone browser: <http://127.0.0.1:8747/v1/health>.
 4. **Keep it alive on MIUI:** Settings → Apps → Termux → Battery saver → **No restrictions**. MIUI aggressively kills background processes; without this the bridge dies when the screen locks. (Optional: `pkg install wake-lock` and run `termux-wake-lock` before starting the server.)
 5. **Optional upstream:** `UPSTREAM_BASE_URL=... UPSTREAM_MODEL=... node server.mjs`. Point it at any OpenAI-compatible endpoint you already have — including a free local one (e.g. llama.cpp / Ollama on the same phone or a LAN machine). The bridge itself never requires payment of any kind.
