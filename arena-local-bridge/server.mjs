@@ -177,18 +177,20 @@ function requireUpstream() {
   }
 }
 
-function validateNewMessages(body) {
-  if (Array.isArray(body.messages)) {
-    if (body.messages.length === 0 || body.messages.length > MAX_MESSAGES_PER_TURN) {
-      throw new HttpError(400, `messages must contain 1..${MAX_MESSAGES_PER_TURN} entries`);
-    }
-    return body.messages.map((m, i) => {
-      if (!m || typeof m !== 'object' || !ROLES.has(m.role) || typeof m.content !== 'string' || !m.content) {
-        throw new HttpError(400, `messages[${i}] must be {role: system|user|assistant, content: non-empty string}`);
-      }
-      return { role: m.role, content: m.content };
-    });
+function validateMessageArray(messages) {
+  if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_MESSAGES_PER_TURN) {
+    throw new HttpError(400, `messages must be a non-empty array of 1..${MAX_MESSAGES_PER_TURN} entries`);
   }
+  return messages.map((m, i) => {
+    if (!m || typeof m !== 'object' || !ROLES.has(m.role) || typeof m.content !== 'string' || !m.content) {
+      throw new HttpError(400, `messages[${i}] must be {role: system|user|assistant, content: non-empty string}`);
+    }
+    return { role: m.role, content: m.content };
+  });
+}
+
+function validateNewMessages(body) {
+  if (Array.isArray(body.messages)) return validateMessageArray(body.messages);
   if (typeof body.prompt === 'string' && body.prompt.trim()) {
     return [{ role: 'user', content: body.prompt }];
   }
@@ -423,6 +425,7 @@ async function route(req, res) {
         'DELETE /v1/sessions/:id',
         'GET  /v1/sessions/:id/memory',
         'POST /v1/sessions/:id/memory {note}',
+        'POST /v1/sessions/:id/messages {messages:[{role,content}]}',
         'POST /v1/chat                {prompt|messages, model?, sessionId?}',
         'POST /v1/context             {prompt|messages, sessionId?}   (dry run, local)',
         'ALL  /v1/proxy/*             (passthrough to upstream, session header attached)',
@@ -503,6 +506,27 @@ async function route(req, res) {
         return send(res, 200, { ok: true, sessionId: id, memory: session.memory, updatedAt: session.updatedAt }, id);
       });
     }
+  }
+
+  const messagesMatch = pathname.match(/^\/v1\/sessions\/([^/]+)\/messages$/);
+  if (messagesMatch && method === 'POST') {
+    const id = decodeURIComponent(messagesMatch[1]);
+    if (!SESSION_ID_RE.test(id)) throw new HttpError(400, 'Invalid session id');
+    const body = await readJson(req);
+    const messages = validateMessageArray(body.messages);
+    return withLock(id, async () => {
+      const session = (await loadSession(id)) || newSession(id);
+      session.messages.push(...messages);
+      session.updatedAt = new Date().toISOString();
+      await saveSession(session);
+      return send(res, 200, {
+        ok: true,
+        sessionId: id,
+        added: messages.length,
+        messagesStored: session.messages.length,
+        updatedAt: session.updatedAt,
+      }, id);
+    });
   }
 
   if (method === 'POST' && pathname === '/v1/chat') {
