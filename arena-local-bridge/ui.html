@@ -23,7 +23,9 @@ button { min-height:42px; padding:8px 16px; border-radius:10px; border:1px solid
 button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
 button.danger { color:var(--bad); border-color:#4a2a2a; background:#241717; }
 button:active { transform:translateY(1px); }
-input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#10131a; color:var(--text); font-size:15px; }
+input, textarea, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#10131a; color:var(--text); font-size:15px; }
+select { min-height:42px; }
+.row select { width:auto; min-width:130px; }
 textarea { min-height:84px; resize:vertical; }
 ul { list-style:none; margin:0; padding:0; }
 #session-list li { padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:6px; cursor:pointer; background:#12151d; }
@@ -93,6 +95,20 @@ pre.ok { border-color:#1e4433; color:#9fe7c2; }
         <button id="btn-context">Preview context</button>
       </div>
       <pre id="out" class="hidden"></pre>
+
+      <h3>Append to history <span class="note">seed or continue without a model</span></h3>
+      <div class="row" style="margin-bottom:6px">
+        <select id="imp-role" aria-label="Message role">
+          <option value="user" selected>user</option>
+          <option value="assistant">assistant</option>
+          <option value="system">system</option>
+        </select>
+      </div>
+      <textarea id="imp-content" placeholder='Message text… or paste a JSON array like [{"role":"user","content":"…"},{"role":"assistant","content":"…"}] to bulk-import'></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="btn-import" class="primary">Append</button>
+      </div>
+      <pre id="imp-out" class="hidden"></pre>
 
       <h3>History <span id="h-count" class="note"></span></h3>
       <div id="history"></div>
@@ -299,6 +315,36 @@ pre.ok { border-color:#1e4433; color:#9fe7c2; }
       const data = await api('/v1/context', { method: 'POST', body: { prompt }, pin: true });
       showOut(JSON.stringify({ sessionId: data.sessionId, memory: data.memory, messages: data.messages }, null, 2), true);
     } catch (e) { showOut(e.message, false); }
+  };
+
+  function showImp(text, ok) {
+    const el = $('imp-out');
+    el.classList.remove('hidden', 'err', 'ok');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.textContent = text;
+  }
+
+  $('btn-import').onclick = async () => {
+    if (!current) return;
+    const text = $('imp-content').value.trim();
+    if (!text) return showImp('Type a message (or a JSON array) first.', false);
+    let messages;
+    if (text.startsWith('[')) {
+      try { messages = JSON.parse(text); } catch { return showImp('That starts with [ but is not valid JSON.', false); }
+    } else {
+      messages = [{ role: $('imp-role').value, content: text }];
+    }
+    try {
+      const data = await api('/v1/sessions/' + encodeURIComponent(current) + '/messages', {
+        method: 'POST',
+        body: { messages },
+      });
+      $('imp-content').value = '';
+      showImp('Appended ' + data.added + ' message(s) · ' + data.messagesStored + ' now stored.', true);
+      await select(current);
+      await loadList();
+      await loadHealth();
+    } catch (e) { showImp(e.message, false); }
   };
 
   $('btn-delete').onclick = async () => {

@@ -256,6 +256,43 @@ test('POST /v1/context dry-runs composition without mutating the session', async
   assert.equal(upstreamRequests.length, 0); // dry run never contacts the upstream
 });
 
+test('messages can be seeded locally and continued without an upstream', async () => {
+  const seed = await req(bridgePort, 'POST', '/v1/sessions/seed-1/messages', {
+    messages: [
+      { role: 'user', content: 'seeded question' },
+      { role: 'assistant', content: 'seeded answer' },
+    ],
+  });
+  assert.equal(seed.status, 200);
+  assert.equal(seed.json.added, 2);
+  assert.equal(seed.json.messagesStored, 2);
+  assert.equal(seed.headers.get('x-codex-session-id'), 'seed-1');
+
+  // Continuing the conversation must replay the seeded history.
+  const ctx = await req(bridgePort, 'POST', '/v1/context', { prompt: 'continue', sessionId: 'seed-1' });
+  assert.equal(ctx.status, 200);
+  const msgs = ctx.json.messages;
+  assert.equal(msgs.length, 3);
+  assert.equal(msgs[0].content, 'seeded question');
+  assert.equal(msgs[1].role, 'assistant');
+  assert.equal(msgs[2].content, 'continue');
+
+  // Validation: bad role and missing messages array are rejected.
+  const badRole = await req(bridgePort, 'POST', '/v1/sessions/seed-1/messages', {
+    messages: [{ role: 'robot', content: 'x' }],
+  });
+  assert.equal(badRole.status, 400);
+  const missing = await req(bridgePort, 'POST', '/v1/sessions/seed-1/messages', {});
+  assert.equal(missing.status, 400);
+
+  // Seeding an unknown session id creates it.
+  const fresh = await req(bridgePort, 'POST', '/v1/sessions/seed-fresh/messages', {
+    messages: [{ role: 'user', content: 'hello from import' }],
+  });
+  assert.equal(fresh.status, 200);
+  assert.equal(fresh.json.messagesStored, 1);
+});
+
 test('chat without an upstream returns a clear 400', async () => {
   const res = await req(localBridgePort, 'POST', '/v1/chat', { prompt: 'hi' });
   assert.equal(res.status, 400);
