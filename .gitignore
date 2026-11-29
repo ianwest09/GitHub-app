@@ -19,6 +19,9 @@ recipe-apk/android/*.jks
 # Optional sync service runtime state (recreated automatically)
 recipe-apk/sync-service/data/
 
+# arena-local-bridge session memory (runtime state, never committed)
+arena-local-bridge/data/
+
 # Locally downloaded CI artifacts (not committed)
 downloads/
 *.apk

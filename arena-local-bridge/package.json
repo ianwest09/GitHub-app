@@ -1,0 +1,16 @@
+{
+  "name": "arena-local-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persistent sessions and API-level control via x-codex-session-id. Zero dependencies, runs anywhere Node 18+ runs including Termux on Android.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

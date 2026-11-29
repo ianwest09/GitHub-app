@@ -1,0 +1,44 @@
+name: Test arena-local-bridge
+
+# No secrets, no account, no API key. Spawns the real server against an
+# in-process mock upstream and runs the node:test suite.
+# Action majors below target Node 24, avoiding the Node 20 deprecation warnings.
+on:
+  push:
+    branches:
+      - arena/b9832796-github-app
+    paths:
+      - '.github/workflows/test-bridge.yml'
+      - 'arena-local-bridge/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/test-bridge.yml'
+      - 'arena-local-bridge/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-bridge:
+    name: Test arena-local-bridge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+
+      - name: Run bridge tests
+        working-directory: arena-local-bridge
+        run: npm test
