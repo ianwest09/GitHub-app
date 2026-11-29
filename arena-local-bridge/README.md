@@ -20,6 +20,7 @@ arena-local-bridge  (Node, ~1 file, runs on your device)
 
 ## Features
 
+- **Web dashboard** — open `/` in any browser (phone included): list sessions, read/add memory notes, send test prompts, inspect history and proxy exchanges. Served by the same process, no build step.
 - **Durable sessions** — one JSON file per id under `data/sessions/`, atomic writes, survives restarts.
 - **Conversation replay** — `/v1/chat` sends stored history + the new turn upstream, so a client may send only the latest prompt and still get full context.
 - **Append-only memory notes** — `POST /v1/sessions/:id/memory` stores facts that get injected as a system message on every subsequent turn (old snapshots are never duplicated).
@@ -33,8 +34,10 @@ arena-local-bridge  (Node, ~1 file, runs on your device)
 ```sh
 cd arena-local-bridge
 node server.mjs                       # http://127.0.0.1:8747
-npm test                              # 10 tests, no install needed
+npm test                              # 11 tests, no install needed
 ```
+
+Then open <http://127.0.0.1:8747/> in a browser for the dashboard (browsers get the UI at `/`; API clients sending `Accept: */*` still get the JSON endpoint index).
 
 With an OpenAI-compatible upstream (optional):
 
@@ -74,7 +77,8 @@ Every response for a session carries `x-codex-session-id: <id>` — send it back
 
 | Method | Path | Body | What it does |
 | --- | --- | --- | --- |
-| GET | `/` | — | Endpoint index |
+| GET | `/` | — | **Web dashboard** for browsers; JSON endpoint index for API clients |
+| GET | `/ui` | — | Dashboard directly (always HTML) |
 | GET | `/v1/health` | — | Status, session count, upstream, data dir |
 | GET | `/v1/sessions` | — | List sessions (id, timestamps, counts) |
 | POST | `/v1/sessions` | `{id?}` | Create session (idempotent; 201 new / 200 existing) |
@@ -128,7 +132,7 @@ curl -s -X DELETE $B/v1/sessions/3f1c…
 npm test        # or: node --test
 ```
 
-10 tests, no dependencies: session CRUD, memory append/read, cross-turn history replay, header pinning on every upstream call, memory-note injection, dry-run non-mutation, local-only mode, proxy logging, id validation, 404 hint. The suite spawns the real `server.mjs` against an in-process mock upstream.
+11 tests, no dependencies: session CRUD, memory append/read, cross-turn history replay, header pinning on every upstream call, memory-note injection, dry-run non-mutation, local-only mode, proxy logging, id validation, dashboard content negotiation, 404 hint. The suite spawns the real `server.mjs` against an in-process mock upstream.
 
 ## Security
 

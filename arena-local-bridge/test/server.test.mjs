@@ -291,8 +291,26 @@ test('invalid x-codex-session-id is rejected with 400', async () => {
   assert.match(res.json.error, /\[A-Za-z0-9_-\]\{1,128\}/);
 });
 
+test('GET / serves the dashboard to browsers and the JSON index to API clients', async () => {
+  const html = await req(bridgePort, 'GET', '/', undefined, { Accept: 'text/html,application/xhtml+xml' });
+  assert.equal(html.status, 200);
+  assert.match(html.headers.get('content-type') || '', /text\/html/);
+  assert.match(html.text, /arena-local-bridge/);
+  assert.match(html.text, /x-codex-session-id|session/);
+
+  const json = await req(bridgePort, 'GET', '/'); // fetch default Accept: */*
+  assert.equal(json.status, 200);
+  assert.equal(json.json.sessionHeader, 'x-codex-session-id');
+  assert.ok(json.json.endpoints.some((e) => e.includes('/ui')));
+
+  const ui = await req(bridgePort, 'GET', '/ui');
+  assert.equal(ui.status, 200);
+  assert.match(ui.headers.get('content-type') || '', /text\/html/);
+  assert.match(ui.text, /session-list/);
+});
+
 test('unknown routes return 404 with a hint', async () => {
   const res = await req(bridgePort, 'GET', '/v1/nope');
   assert.equal(res.status, 404);
-  assert.equal(res.json.hint, 'GET / lists available endpoints');
+  assert.equal(res.json.hint, 'Open GET / in a browser for the dashboard; GET /v1/health for status');
 });

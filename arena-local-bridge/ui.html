@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arena-local-bridge</title>
+<style>
+:root { color-scheme: dark; --bg:#0f1115; --card:#171a21; --line:#262b36; --text:#e6e9ef; --muted:#8b93a7; --accent:#4f8cff; --ok:#2fbf71; --warn:#e6a23c; --bad:#e05c5c; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+h1 { font-size:17px; margin:0; font-weight:650; }
+.pill { font-size:12px; padding:4px 10px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--muted); max-width:70vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pill.ok { color:var(--ok); border-color:#1e4433; }
+.pill.warn { color:var(--warn); border-color:#4a3d1e; }
+main { display:flex; flex-direction:column; gap:12px; padding:12px; max-width:1100px; margin:0 auto; }
+@media (min-width:800px) { main { flex-direction:row; align-items:flex-start; } aside { flex:0 0 320px; position:sticky; top:68px; } #detail { flex:1; min-width:0; } }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+h3 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 0 6px; }
+button { min-height:42px; padding:8px 16px; border-radius:10px; border:1px solid var(--line); background:#1d2230; color:var(--text); font-size:14px; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button.danger { color:var(--bad); border-color:#4a2a2a; background:#241717; }
+button:active { transform:translateY(1px); }
+input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#10131a; color:var(--text); font-size:15px; }
+textarea { min-height:84px; resize:vertical; }
+ul { list-style:none; margin:0; padding:0; }
+#session-list li { padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:6px; cursor:pointer; background:#12151d; }
+#session-list li.active { border-color:var(--accent); background:#16203a; }
+.sid { font-weight:600; word-break:break-all; }
+.meta { font-size:12px; color:var(--muted); margin-top:2px; }
+.msg { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:6px; background:#12151d; white-space:pre-wrap; word-break:break-word; }
+.msg .role { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+.msg.assistant { border-color:#1e4433; } .msg.assistant .role { color:var(--ok); }
+.msg.system { border-color:#4a3d1e; } .msg.system .role { color:var(--warn); }
+.msg .content { margin-top:4px; }
+pre { white-space:pre-wrap; word-break:break-word; background:#10131a; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; margin:8px 0 0; }
+pre.err { border-color:#4a2a2a; color:#ff9c9c; }
+pre.ok { border-color:#1e4433; color:#9fe7c2; }
+.note { font-size:13px; color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; }
+.empty { color:var(--muted); font-size:14px; padding:8px 0; }
+.hidden { display:none; }
+.exch { font-size:12px; color:var(--muted); padding:5px 0; border-bottom:1px dashed var(--line); font-family:ui-monospace,monospace; }
+#create-err { color:#ff9c9c; font-size:13px; margin-top:6px; min-height:1em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>arena-local-bridge</h1>
+  <span id="health" class="pill">checking…</span>
+</header>
+
+<main>
+  <aside class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Sessions</h2>
+      <button id="btn-refresh" title="Refresh">↻</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="new-id" placeholder="session id (optional)" autocomplete="off" spellcheck="false">
+      <button id="btn-create" class="primary">New</button>
+    </div>
+    <div id="create-err"></div>
+    <ul id="session-list" style="margin-top:10px"></ul>
+    <div id="list-empty" class="empty hidden">No sessions yet — create one above.</div>
+  </aside>
+
+  <section id="detail" class="card">
+    <div id="placeholder" class="empty">Select a session to inspect its memory and history.</div>
+
+    <div id="panel" class="hidden">
+      <div class="row" style="justify-content:space-between; align-items:flex-start">
+        <div style="min-width:0">
+          <h2 id="d-id" style="margin:0; word-break:break-all"></h2>
+          <div id="d-meta" class="meta"></div>
+        </div>
+        <button id="btn-delete" class="danger">Delete</button>
+      </div>
+
+      <h3>Memory notes <span id="m-count" class="note"></span></h3>
+      <ul id="memory-list"></ul>
+      <div id="memory-empty" class="empty hidden">No notes yet — add the first one below.</div>
+      <form id="memory-form" class="row" style="margin-top:6px">
+        <input id="memory-input" placeholder="add a durable note…" maxlength="4000" autocomplete="off">
+        <button class="primary" type="submit">Add</button>
+      </form>
+
+      <h3>Test prompt</h3>
+      <textarea id="prompt" placeholder="Type a prompt, then Chat (needs an upstream) or Preview context (always local)…"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="btn-chat" class="primary">Chat</button>
+        <button id="btn-context">Preview context</button>
+      </div>
+      <pre id="out" class="hidden"></pre>
+
+      <h3>History <span id="h-count" class="note"></span></h3>
+      <div id="history"></div>
+      <div id="history-empty" class="empty hidden">Empty — nothing stored for this session yet.</div>
+
+      <div id="exch-box" class="hidden">
+        <h3>Proxy exchanges</h3>
+        <div id="exchanges"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let current = null;
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, {
+      method: opts.method || 'GET',
+      headers: {
+        ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...(current && opts.pin ? { 'x-codex-session-id': current } : {}),
+        ...(opts.headers || {}),
+      },
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    });
+    let data = null;
+    try { data = await res.json(); } catch { /* non-JSON body */ }
+    if (!res.ok) {
+      const err = new Error((data && data.error) || res.statusText || 'request failed');
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+
+  function timeAgo(iso) {
+    const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + 'm ago';
+    if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+    return Math.floor(s / 86400) + 'd ago';
+  }
+
+  function showOut(text, ok) {
+    const out = $('out');
+    out.classList.remove('hidden', 'err', 'ok');
+    out.classList.add(ok ? 'ok' : 'err');
+    out.textContent = text;
+  }
+
+  function showPlaceholder() {
+    $('panel').classList.add('hidden');
+    $('placeholder').classList.remove('hidden');
+  }
+
+  async function loadHealth() {
+    try {
+      const h = await api('/v1/health');
+      const pill = $('health');
+      pill.textContent = h.upstream ? 'upstream: ' + h.upstream : 'local-only · ' + h.sessions + ' session(s)';
+      pill.className = 'pill ' + (h.upstream ? 'ok' : 'warn');
+    } catch (e) {
+      $('health').textContent = 'offline: ' + e.message;
+      $('health').className = 'pill';
+    }
+  }
+
+  async function loadList(selectId) {
+    const data = await api('/v1/sessions');
+    const ul = $('session-list');
+    ul.textContent = '';
+    $('list-empty').classList.toggle('hidden', data.count > 0);
+    for (const s of data.sessions) {
+      const li = node('li');
+      if (s.id === current) li.classList.add('active');
+      li.appendChild(node('div', 'sid', s.id));
+      li.appendChild(node('div', 'meta',
+        timeAgo(s.updatedAt) + ' · ' + s.messageCount + ' msgs · ' + s.memoryNotes + ' notes'
+        + (s.proxyExchanges ? ' · ' + s.proxyExchanges + ' prox' : '')));
+      li.onclick = () => select(s.id).catch(console.error);
+      ul.appendChild(li);
+    }
+    if (selectId) await select(selectId);
+    else if (!current && data.sessions.length) await select(data.sessions[0].id);
+    else if (current && !data.sessions.some((s) => s.id === current)) {
+      current = null;
+      showPlaceholder();
+    }
+  }
+
+  async function select(id) {
+    current = id;
+    let data;
+    try {
+      data = await api('/v1/sessions/' + encodeURIComponent(id));
+    } catch (e) {
+      if (e.status === 404) { current = null; showPlaceholder(); return loadList(); }
+      throw e;
+    }
+    const s = data.session;
+    $('placeholder').classList.add('hidden');
+    $('panel').classList.remove('hidden');
+    $('d-id').textContent = s.id;
+    $('d-meta').textContent = 'created ' + timeAgo(s.createdAt) + ' · updated ' + timeAgo(s.updatedAt);
+
+    const ml = $('memory-list');
+    ml.textContent = '';
+    $('m-count').textContent = '(' + s.memory.length + ')';
+    $('memory-empty').classList.toggle('hidden', s.memory.length > 0);
+    for (const note of s.memory) ml.appendChild(node('li', 'msg', note));
+
+    const hist = $('history');
+    hist.textContent = '';
+    $('h-count').textContent = '(' + s.messages.length + ')';
+    $('history-empty').classList.toggle('hidden', s.messages.length > 0);
+    for (const m of s.messages) {
+      const card = node('div', 'msg ' + (m.role || ''));
+      card.appendChild(node('div', 'role', m.role || '?'));
+      card.appendChild(node('div', 'content', m.content));
+      hist.appendChild(card);
+    }
+
+    const exch = s.exchanges || [];
+    $('exch-box').classList.toggle('hidden', exch.length === 0);
+    const eb = $('exchanges');
+    eb.textContent = '';
+    for (const x of exch) {
+      eb.appendChild(node('div', 'exch', String(x.at).slice(11, 19) + '  ' + x.method + ' ' + x.path + ' → ' + x.status));
+    }
+
+    for (const li of $('session-list').children) {
+      const sid = li.querySelector('.sid');
+      li.classList.toggle('active', !!sid && sid.textContent === id);
+    }
+  }
+
+  $('btn-refresh').onclick = () => {
+    loadHealth();
+    loadList().catch(console.error);
+  };
+
+  $('btn-create').onclick = async () => {
+    const id = $('new-id').value.trim();
+    $('create-err').textContent = '';
+    try {
+      const data = await api('/v1/sessions', { method: 'POST', body: id ? { id } : {} });
+      $('new-id').value = '';
+      await loadList(data.session.id);
+      await loadHealth();
+    } catch (e) {
+      $('create-err').textContent = e.message;
+    }
+  };
+
+  $('memory-form').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const note = $('memory-input').value.trim();
+    if (!note || !current) return;
+    try {
+      await api('/v1/sessions/' + encodeURIComponent(current) + '/memory', { method: 'POST', body: { note } });
+      $('memory-input').value = '';
+      await select(current);
+      await loadList();
+      await loadHealth();
+    } catch (e) { showOut(e.message, false); }
+  };
+
+  $('btn-chat').onclick = async () => {
+    if (!current) return;
+    const prompt = $('prompt').value.trim();
+    if (!prompt) return showOut('Type a prompt first.', false);
+    showOut('thinking…', true);
+    try {
+      const data = await api('/v1/chat', { method: 'POST', body: { prompt }, pin: true });
+      showOut(data.reply, true);
+      $('prompt').value = '';
+      await select(current);
+      await loadList();
+      await loadHealth();
+    } catch (e) {
+      let msg = e.message;
+      if (msg.includes('UPSTREAM_BASE_URL')) {
+        msg += '\n\nSessions, memory and Preview context work with no upstream. Set UPSTREAM_BASE_URL and restart the server to enable chat.';
+      }
+      showOut(msg, false);
+    }
+  };
+
+  $('btn-context').onclick = async () => {
+    if (!current) return;
+    const prompt = $('prompt').value.trim();
+    if (!prompt) return showOut('Type a prompt first.', false);
+    try {
+      const data = await api('/v1/context', { method: 'POST', body: { prompt }, pin: true });
+      showOut(JSON.stringify({ sessionId: data.sessionId, memory: data.memory, messages: data.messages }, null, 2), true);
+    } catch (e) { showOut(e.message, false); }
+  };
+
+  $('btn-delete').onclick = async () => {
+    if (!current) return;
+    if (!window.confirm('Delete "' + current + '"? This erases its history and memory notes from disk.')) return;
+    try {
+      await api('/v1/sessions/' + encodeURIComponent(current), { method: 'DELETE' });
+      current = null;
+      showPlaceholder();
+      await loadList();
+      await loadHealth();
+    } catch (e) { showOut(e.message, false); }
+  };
+
+  loadHealth();
+  loadList().catch(console.error);
+  setInterval(loadHealth, 15000);
+})();
+</script>
+</body>
+</html>

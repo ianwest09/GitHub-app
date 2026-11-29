@@ -117,6 +117,16 @@ function send(res, status, body, sessionId = null) {
   res.end(text);
 }
 
+function sendHtml(res, status, html) {
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': Buffer.byteLength(html),
+    'Cache-Control': 'no-store',
+    ...CORS,
+  });
+  res.end(html);
+}
+
 function readBody(req, max = MAX_JSON_BODY) {
   return new Promise((resolve, reject) => {
     let raw = '';
@@ -390,13 +400,22 @@ async function route(req, res) {
     return;
   }
 
+  if (method === 'GET' && pathname === '/ui') {
+    if (!uiHtml) throw new HttpError(404, 'Dashboard file (ui.html) is missing from this install');
+    return sendHtml(res, 200, uiHtml);
+  }
+
   if (method === 'GET' && pathname === '/') {
+    // Browsers (Accept: text/html) get the dashboard; API clients get the JSON index.
+    const accept = String(req.headers.accept || '');
+    if (uiHtml && accept.includes('text/html')) return sendHtml(res, 200, uiHtml);
     return send(res, 200, {
       ok: true,
       service: SERVICE,
       version: VERSION,
       sessionHeader: 'x-codex-session-id',
       endpoints: [
+        'GET  /ui                  (web dashboard)',
         'GET  /v1/health',
         'GET  /v1/sessions',
         'POST /v1/sessions            {id?}',
@@ -427,6 +446,7 @@ async function route(req, res) {
       sessions,
       upstream: UPSTREAM_BASE_URL || null,
       dataDir: DATA_DIR,
+      ui: uiHtml ? '/ui' : null,
     });
   }
 
@@ -511,7 +531,7 @@ async function route(req, res) {
     }
   }
 
-  throw new HttpError(404, 'Not found', { hint: 'GET / lists available endpoints' });
+  throw new HttpError(404, 'Not found', { hint: 'Open GET / in a browser for the dashboard; GET /v1/health for status' });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -525,6 +545,13 @@ const server = http.createServer(async (req, res) => {
     return send(res, 500, { ok: false, error: 'Internal server error' });
   }
 });
+
+let uiHtml = null;
+try {
+  uiHtml = await fs.readFile(path.join(HERE, 'ui.html'), 'utf8');
+} catch {
+  console.log('ui.html not found — web dashboard disabled (JSON index still at GET /)');
+}
 
 await fs.mkdir(SESSIONS_DIR, { recursive: true });
 
