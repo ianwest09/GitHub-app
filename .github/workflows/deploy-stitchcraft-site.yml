@@ -1,0 +1,43 @@
+name: Deploy StitchCraft SA website to GitHub Pages
+
+# Publishes the static public website in stitchcraft-sa/website/ (no build step).
+# Live URL: https://ianwest09.github.io/GitHub-app/
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/deploy-stitchcraft-site.yml'
+      - 'stitchcraft-sa/website/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload website folder
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: stitchcraft-sa/website
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

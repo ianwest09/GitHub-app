@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<title>StitchCraft SA — Offline Phone Quoter & Scripts</title>
+<style>
+  :root { --slate:#1E3A4C; --ochre:#B86B35; --cream:#F8F6F1; --green:#1E8449; --border:#CBD5E1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#F1F5F9; color:#1E293B; }
+  header { background:var(--slate); color:#fff; padding:14px 16px; border-bottom:4px solid var(--ochre); }
+  header h1 { margin:0; font-size:1.1rem; }
+  header p { margin:3px 0 0; font-size:0.78rem; color:#CBD5E1; }
+  .tabs { display:flex; background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+  .tab { flex:1; padding:12px 6px; text-align:center; font-weight:700; font-size:0.82rem; border:none; background:#fff; color:#475569; border-bottom:3px solid transparent; }
+  .tab.active { color:var(--slate); border-bottom-color:var(--ochre); }
+  .panel { display:none; padding:14px; max-width:640px; margin:0 auto; }
+  .panel.active { display:block; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:12px; }
+  label { display:block; font-size:0.78rem; font-weight:700; color:var(--slate); margin:8px 0 3px; }
+  input, select, textarea { width:100%; padding:10px; font-size:0.95rem; border:1px solid var(--border); border-radius:6px; background:#FEF9E7; font-weight:600; }
+  textarea { background:#fff; font-weight:400; min-height:150px; font-size:0.84rem; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .res { background:var(--cream); border-left:4px solid var(--slate); padding:10px 12px; border-radius:6px; margin-top:10px; font-size:0.88rem; }
+  .res.dep { background:#E8F5E9; border-left-color:var(--green); }
+  .btn { display:block; width:100%; padding:12px; margin-top:8px; border:none; border-radius:6px; background:var(--ochre); color:#fff; font-weight:700; font-size:0.92rem; text-align:center; text-decoration:none; cursor:pointer; }
+  .btn.slate { background:var(--slate); }
+  .script-box { background:var(--cream); padding:10px; border-radius:6px; font-size:0.83rem; white-space:pre-wrap; border:1px solid var(--border); }
+  .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#1E8449; color:#fff; padding:8px 18px; border-radius:20px; font-size:0.85rem; font-weight:700; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>StitchCraft SA — Offline Phone Tool</h1>
+  <p>Works 100% Offline | WhatsApp: +27 67 296 5711 | Bank Zero: 80204404903 (Br: 888000)</p>
+</header>
+<div class="tabs">
+  <button class="tab active" onclick="go('q',this)">1. Quote Calc</button>
+  <button class="tab" onclick="go('s',this)">2. WA Replies</button>
+  <button class="tab" onclick="go('a',this)">3. AI Prompts</button>
+</div>
+
+<div id="p-q" class="panel active">
+  <div class="card">
+    <div class="row2">
+      <div><label>Client Name</label><input id="cl" value="Client" oninput="calc()"/></div>
+      <div><label>Quote #</label><input id="rf" value="Q-2026-001" oninput="calc()"/></div>
+    </div>
+    <label>Item / Room Description</label>
+    <input id="ds" value="Lined Coastal Curtains" oninput="calc()"/>
+    <div class="row2">
+      <div><label>Track Width (mm)</label><input type="number" id="tw" value="2600" oninput="calc()"/></div>
+      <div><label>Finished Drop (mm)</label><input type="number" id="dr" value="2220" oninput="calc()"/></div>
+    </div>
+    <div class="row2">
+      <div>
+        <label>Fullness</label>
+        <select id="fl" onchange="calc()">
+          <option value="2.0">2.0x Tape/Wave</option>
+          <option value="2.1" selected>2.1x B&amp;B Tape</option>
+          <option value="2.3">2.3x Pinch Pleat</option>
+          <option value="1.05">1.05x Roman Blind</option>
+        </select>
+      </div>
+      <div><label>Roll Usable W (mm)</label><input type="number" id="fw" value="1370" oninput="calc()"/></div>
+    </div>
+    <div class="row2">
+      <div><label>Face Fabric R/m (0=CMT)</label><input type="number" id="fc" value="185" oninput="calc()"/></div>
+      <div><label>3-Pass Lining R/m</label><input type="number" id="lc" value="115" oninput="calc()"/></div>
+    </div>
+    <div class="row2">
+      <div><label>Hardware / Track / Zip (R)</label><input type="number" id="hw" value="420" oninput="calc()"/></div>
+      <div><label>Courier + Thread (R)</label><input type="number" id="co" value="205" oninput="calc()"/></div>
+    </div>
+    <div class="row2">
+      <div><label>Bench + Fit Hours</label><input type="number" step="0.5" id="hr" value="7.5" oninput="calc()"/></div>
+      <div><label>Hourly Rate (R)</label><input type="number" id="rt" value="220" oninput="calc()"/></div>
+    </div>
+    <label>Overberg Travel Zone (SARS R4.95/km)</label>
+    <select id="zn" onchange="calc()">
+      <option value="0">Bredasdorp Town (R0)</option>
+      <option value="75" selected>Shared Thursday Coastal Route (R75)</option>
+      <option value="160">Dedicated Napier 32km RT (R160)</option>
+      <option value="240">Dedicated Arniston 48km RT (R240)</option>
+      <option value="295">Dedicated Struisbaai 60km RT (R295)</option>
+      <option value="345">Dedicated L'Agulhas 70km RT (R345)</option>
+    </select>
+
+    <div class="res" id="out_spec"></div>
+    <div class="res dep" id="out_tot"></div>
+    <label>WhatsApp Quote Message (Tap Button to Copy):</label>
+    <textarea id="wa_msg" readonly></textarea>
+    <button class="btn" onclick="cp(document.getElementById('wa_msg').value)">Copy Quote to Clipboard</button>
+  </div>
+</div>
+
+<div id="p-s" class="panel" id="scripts_list"></div>
+<div id="p-a" class="panel" id="ai_list"></div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const SCRIPTS = [
+  ["/deposit — Bank Zero Deposit Request", "Thank you! To book your workshop slot and order materials, our standard deposit is R [XXXX] (covering 100% of fabric/lining/hardware + 50% of workshop labour), with the remaining R [XXXX] payable via Instant EFT or Cash on handover.\n\nEFT Details:\n• Account: StitchCraft SA\n• Bank: Bank Zero Mutual Bank\n• Type: Cheque Account\n• Acc No: 80204404903\n• Branch: 888000\n• Ref: [Quote #]\n\nPlease WhatsApp POP here (+27 67 296 5711) and I'll confirm your completion date! — Ian"],
+  ["/measure — Fast Remote Window Estimate", "For a quick WhatsApp estimate before a site measure, please measure the full curtain track width end-to-end (not just the glass!) and the drop from top of track to floor/sill in millimetres (mm), plus 1 straight-on photo. (I'll re-verify with a steel tape on site before cutting any custom fabric!)"],
+  ["/route — Shared Thursday Coastal Route", "Good news — I run a Shared Thursday Coastal Route through Arniston, Struisbaai, and L'Agulhas between 09:00 and 13:30. When booked onto Thursday's run by Wednesday 16:00, there is no solo call-out fee! Shall I pencil you in for Thursday morning?"],
+  ["/ready — Job Finished & Balance Notice", "Good day [Name]! Your StitchCraft SA order ([Job #]) is finished, steamed, and checked. The completion balance is R [XXXX] (Instant EFT or Cash on handover). Does [Day & Time] suit you for [collection / installation]?"],
+  ["Tuesday Recurring Coastal Post (Facebook/Status)", "THURSDAY COASTAL ROUTE NOTICE: I'll be in Arniston, Struisbaai, and L'Agulhas this Thursday (09:00–13:30) for curtain/blind measurements, repaired drop-offs, and guesthouse checks — no solo call-out fee when booked onto Thursday's shared route. WhatsApp Ian on +27 67 296 5711 by Wednesday 16:00."]
+];
+
+const PROMPTS = [
+  ["Prompt 1: Voice Note -> Draft Quote", "You are the commercial operations assistant for StitchCraft SA in Bredasdorp. Do NOT invent prices. Check arithmetic step-by-step.\nJob [SC-XXX]: Service=[Curtains/Roman/Cushions], Track Width=[XXXX]mm, Finished Drop=[XXXX]mm, Fullness=[2.1]x, Usable Roll Width=[1370]mm, Hem+Header=[300]mm. Face Fabric=R[XXX]/m, 3-Pass Lining=R[XXX]/m, Hardware=R[XXX], Courier=R[XXX], Hours=[X.X] at R[220]/hr, Route=R[75].\nCalculate: (1) Whole drops rounded UP, (2) Total face & lining metres (+3% safety), (3) Quote total with 15% material margin + R65 consumables, (4) Deposit (100% materials/courier/route + 50% labour), and (5) Polite WhatsApp quote with Bank Zero Acc 80204404903 (Br 888000) & +27 67 296 5711."],
+  ["Prompt 2: Approved Quote -> Cutting Job Card", "Convert this approved quote for Job [SC-XXX] into a 1-page Workshop Cutting & Coastal QC Checklist: [Paste spec]. Include exact cut drop, whole drops, grain check, lining cut drop, coastal nylon hooks check, mitred corner hem check, and steaming sign-off."],
+  ["Prompt 3: Before/After Photo -> Facebook Post", "Write a credible, practical 110-word Facebook post for StitchCraft SA (Bredasdorp, serving Overberg). Completed: [job & town]. Problem solved: [05:15 glare / long store-bought curtains]. Craftsman tone, zero luxury clichés. End with: WhatsApp a window photo to Ian on +27 67 296 5711."],
+  ["Prompt 4: Friday 5-Min KPI Check", "StitchCraft SA weekly numbers: Enquiries=[X], Quotes=[X], Won=[X], Cash In=R[XXXX], Direct Job Costs=R[XXXX], Billable Hours=[XX], Unpaid=R[XXXX]. Give 3 bullets: (1) Realised GP/hr, (2) #1 cash bottleneck, (3) One Monday morning action."]
+];
+
+function go(k, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('p-' + k).classList.add('active');
+  btn.classList.add('active');
+}
+
+function cp(txt) {
+  navigator.clipboard.writeText(txt);
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 1800);
+}
+
+function fmt(n) { return 'R ' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+function calc() {
+  const cl = document.getElementById('cl').value || 'Client';
+  const rf = document.getElementById('rf').value || 'Q-001';
+  const ds = document.getElementById('ds').value || 'Curtains';
+  const tw = +document.getElementById('tw').value || 0;
+  const dr = +document.getElementById('dr').value || 0;
+  const fl = +document.getElementById('fl').value || 2.0;
+  const fw = +document.getElementById('fw').value || 1370;
+  const fc = +document.getElementById('fc').value || 0;
+  const lc = +document.getElementById('lc').value || 0;
+  const hw = +document.getElementById('hw').value || 0;
+  const co = +document.getElementById('co').value || 0;
+  const hr = +document.getElementById('hr').value || 1;
+  const rt = +document.getElementById('rt').value || 220;
+  const zn = +document.getElementById('zn').value || 0;
+
+  const drops = Math.max(1, Math.ceil((tw * fl) / fw));
+  const cut = dr + 300;
+  const fm = Math.ceil(((drops * cut) / 1000) * 1.03 * 10) / 10;
+  const lm = Math.ceil(((drops * (dr + 220)) / 1000) * 10) / 10;
+  const tf = ((drops * fw) / Math.max(1, tw)).toFixed(2);
+
+  const rawMat = (fm * fc) + (lm * lc) + hw;
+  const cMat = rawMat * 1.15;
+  const cLog = co + zn;
+  const cLab = hr * rt;
+  const tot = cMat + cLog + cLab;
+  const dep = cMat + cLog + 0.5 * cLab;
+  const bal = tot - dep;
+  const gp = tot - (rawMat + cLog);
+
+  document.getElementById('out_spec').innerHTML =
+    `<b>${drops} drops</b> (${tf}x fullness) | Cut: <b>${cut}mm</b><br/>Order Face: <b>${fm.toFixed(1)}m</b> | Lining: <b>${lm.toFixed(1)}m</b> | GP: <b>${fmt(gp)}</b> (${fmt(gp/Math.max(0.5,hr))}/hr)`;
+  document.getElementById('out_tot').innerHTML =
+    `<div style="font-size:1.1rem;font-weight:800;">TOTAL QUOTE: ${fmt(tot)}</div><b>Deposit (Start): ${fmt(dep)}</b> | Balance: <b>${fmt(bal)}</b>`;
+
+  document.getElementById('wa_msg').value =
+`Hi ${cl}, here is your StitchCraft SA quote (${rf}) for: ${ds} (${tw}mm x ${dr}mm, ${drops} full drops at ${tf}x fullness).
+
+• Materials, Lining & Coastal Hardware: ${fmt(cMat)}
+• Craftsmanship, Steaming & Fitting: ${fmt(cLab)}
+• Courier, Consumables & Route: ${fmt(cLog)}
+TOTAL QUOTATION: ${fmt(tot)}
+
+• Deposit to Book & Order: ${fmt(dep)}
+• Balance on Completion: ${fmt(bal)}
+
+EFT: StitchCraft SA | Bank Zero Mutual Bank | Cheque | Acc: 80204404903 | Branch: 888000 | Ref: ${rf}
+WhatsApp POP to +27 67 296 5711 to lock in your slot! — Ian`;
+}
+
+document.getElementById('p-s').innerHTML = SCRIPTS.map((s, i) =>
+  `<div class="card"><b>${s[0]}</b><div class="script-box" style="margin-top:6px;">${s[1]}</div><button class="btn slate" onclick="cp(SCRIPTS[${i}][1])">Copy Text</button></div>`
+).join('');
+
+document.getElementById('p-a').innerHTML = PROMPTS.map((p, i) =>
+  `<div class="card"><b>${p[0]}</b><div class="script-box" style="margin-top:6px;">${p[1]}</div><button class="btn slate" onclick="cp(PROMPTS[${i}][1])">Copy AI Prompt</button></div>`
+).join('');
+
+calc();
+</script>
+</body>
+</html>
