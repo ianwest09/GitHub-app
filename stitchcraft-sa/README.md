@@ -1,0 +1,44 @@
+# StitchCraft SA — 90-Day Execution & Digital Product Workspace
+
+Complete strategic, financial, operational, and customer-facing asset suite for **StitchCraft SA** (Bredasdorp & Overberg, Western Cape) and **_The Guesthouse Textile Management Kit (South African Edition)_**.
+
+## Folder & Deliverable Index
+
+### 1. Master 90-Day Strategy (`StitchCraft_SA_90_Day_Master_Strategy.md`)
+- Full 16-deliverable strategic execution blueprint (30 Nov 2026 – 27 Feb 2027), verified Overberg competitor & hospitality prospect database, 3-scenario financial model (ZAR), 13-week action plan, 10 zero-ad-spend marketing campaigns, ready-to-use copy, phone-first AI architecture, and 90-day implementation checklist.
+
+### 2. Customer-Facing Digital Product MVP (`kit/`)
+- **`The_Guesthouse_Textile_Management_Kit_SA_Edition.pdf`** *(12-page Print-Ready A4 Field Guide & Forms Pack)* — Complete R195/R295 commercial product featuring vector architectural measuring diagrams, TGCSA grading rules, coastal SA fabric/hardware specs, bilingual **English & Afrikaans** laundry-room care wall card, stain rescue matrix, quote comparator, ZAR maintenance budget, and Overberg R295 service rebate certificate.
+- **`Guesthouse_Textile_Management_Workbook_ZAR.xlsx`** *(4-Tab Editable Excel / Google Sheets Workbook)* — Live-formula companion workbook (`1_Room_Asset_Register`, `2_Inspection_Repair_Scorer`, `3_Quote_Fullness_Comparator`, `4_Annual_ZAR_Budget`).
+- **`Free_Sample_Overberg_Room_Textile_Audit.pdf`** *(2-page Standalone A4 Lead Magnet)* — Double-sided clipboard inspection sheet + measuring diagram ready for Bredasdorp copy-shop printing and WhatsApp `"CHECKLIST"` lead generation.
+
+### 3. Owner Day-1 Commercial Operations Pack (`operations/` & `templates/`)
+- **`operations/StitchCraft_SA_Master_Operations_System.xlsx`** *(5-Tab Owner Operating Workbook)* — Mobile-ready Google Sheets / Excel system:
+  1. `1_CRM_Job_Tracker` (12-stage CRM, deposit gate & POPIA opt-in tracker)
+  2. `2_Curtain_&_Quote_Calc` (Automatic drop count, pattern repeat, 15% material margin, SARS R4.95/km travel & **100% Materials + 50% Labour Deposit** calculator)
+  3. `3_Printable_Client_Quote` (Auto-populated A4 client quote/invoice ready to Save-as-PDF)
+  4. `4_Workshop_Job_Card` (Bench cutting & coastal QC checklist)
+  5. `5_Weekly_KPI_Dashboard` (13-week dashboard reconciled to the Realistic R68,030 cash / R46,347 GP plan)
+- **`operations/StitchCraft_SA_Day1_Commercial_Toolkit.pdf`** *(4-page Owner & B2B Field Pack)* — 2026/27 ZAR Rate Card, CMT & Deposit Legal Terms, POPIA Section 69 (Form 4) Single-Approach Consent Template, 1-Page Holiday-Letting Agency Preferred Partner Proposal, and Dual-Up Print-Ready A5 Intro Flyers (2 per A4 sheet).
+- **`operations/WhatsApp_Business_and_Paystack_Setup_Copy.md`** — Copy-paste WhatsApp Business profile, 6 Catalogue cards, 6 Quick Replies (`/measure`, `/route`, `/deposit`, `/checklist`, `/ready`, `/review`), and Paystack Storefront sales page copy.
+- **`templates/01..05`** — Lightweight CSV and Markdown versions including `05_AI_Operating_Procedure_and_Prompts.md`.
+
+### 4. Reproducible Generator Scripts (`scripts/`)
+- `build_workbooks.py` and `build_kit_pdfs.py` — Update phone numbers or banking details once and regenerate all `.xlsx` and `.pdf` deliverables cleanly.
+
+## Live Customer Website (`website/`)
+
+A mobile-first public website for StitchCraft SA and *The Guesthouse Textile Management Kit*. It is plain static HTML/CSS/JS with no build step and no external dependencies.
+
+| File | Purpose |
+|---|---|
+| `website/index.html` | Public site: services, hospitality room risk checker, budget & fabric-metre estimator (1-tap WhatsApp spec), Kit showcase with page previews, free audit PDF download, route/travel table, deposit/CMT/POPIA FAQ |
+| `website/styles.css`, `website/app.js` | Styling and interactive logic (estimator, risk checker, kit page switcher) |
+| `website/assets/` | Illustrative style images (clearly labelled on-site as *not* client jobs) + Kit page previews |
+| `website/downloads/` | Free 2-page Room Textile Audit PDF (lead magnet) |
+
+**Run locally / Arena preview:** `python stitchcraft-sa/preview_server.py` and then open:
+- `/` for the public customer website
+- `/hub/` for the internal Owner Deliverable & Phone Download Hub
+
+**Free hosting:** upload the `website/` folder as-is to GitHub Pages, Netlify Drop or Vercel. The `/hub` link only works when you run `preview_server.py`.

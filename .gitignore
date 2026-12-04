@@ -24,4 +24,6 @@ arena-local-bridge/data/
 
 # Locally downloaded CI artifacts (not committed)
 downloads/
+# Public website lead-magnet PDF must be published
+!stitchcraft-sa/website/downloads/
 *.apk
