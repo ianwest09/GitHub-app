@@ -55,13 +55,38 @@ const change = (sel, prop, value) => {
   el.dispatchEvent(new window.Event('change', { bubbles: true }));
 };
 
+// Home tab is now the first tab — verify it renders the menu.
+assert.match(view(), /Christmas Lunch/i);
+assert.match(view(), /The Menu/i);
+assert.match(view(), /Roast chicken/i);
+console.log('✓ home tab renders');
+
+// Guest count selector is in the top bar.
+assert.ok(document.querySelector('#guest-display'), 'guest display missing');
+assert.match(document.querySelector('#guest-display').textContent, /10 guests/);
+
+// Switch to Run sheet tab.
+click('#tabs button[data-tab="run"]');
 assert.match(view(), /Run sheet &amp; timeline|Run sheet/);
 assert.match(view(), /09:30/);
 assert.match(view(), /Set time/);
 console.log('✓ run sheet renders');
 
+// Guest count selector is in the top bar and scales recipes.
+assert.ok(document.querySelector('#guest-display'), 'guest display missing');
+assert.match(document.querySelector('#guest-display').textContent, /10 guests/);
+click('#tabs button[data-tab="recipes"]');
+assert.match(view(), /10 people/);
+// Decrease guest count to 9 using the top bar minus button, verify recipes update.
+click('#guest-minus');
+assert.match(view(), /9 people/);
+// Increase back to 10.
+click('#guest-plus');
+assert.match(view(), /10 people/);
+console.log('✓ guest count selector scales recipes');
+
 for (const [t, needle] of [
-  ['cook', 'Cook mode'], ['shop', 'Shopping list'], ['agenda', 'Agenda'],
+  ['cook', 'Cook mode'], ['recipes', 'Recipes'], ['shop', 'Shopping list'], ['agenda', 'Agenda'],
   ['cost', 'Cost &amp; cheaper route'], ['more', 'Dietary guardrails'], ['run', 'Run sheet'],
 ]) {
   click(`#tabs button[data-tab="${t}"]`);
@@ -70,10 +95,39 @@ for (const [t, needle] of [
   console.log(`✓ ${t} tab renders`);
 }
 
+// Recipes tab has all 18 dishes with prep/cook times and ingredient lists.
+click('#tabs button[data-tab="recipes"]');
+assert.match(view(), /Lemon.*herb white bean dip/);
+assert.match(view(), /Prep/);
+assert.match(view(), /Cook/);
+assert.match(view(), /Serves/);
+assert.match(view(), /roast chicken/i);
+console.log('✓ recipes tab renders all dishes with prep/cook times');
+
+// Gammon, ice-cream bombe and coconut rice are now active dishes with prices and recipes.
+click('#tabs button[data-tab="shop"]');
+assert.match(view(), /gammon/i);
+assert.match(view(), /cream/i);
+assert.match(view(), /condensed/i);
+assert.match(view(), /cherries/i);
+assert.match(view(), /coconut/i);
+assert.doesNotMatch(view(), /clearance pending|Preparation pending|recipe pending/i);
+console.log('✓ gammon, ice-cream bombe, coconut rice now active and priced in shopping');
+
+// Recipes tab shows all three with full details.
+click('#tabs button[data-tab="recipes"]');
+assert.match(view(), /Smoked gammon/i);
+assert.match(view(), /ice-cream bombe/i);
+assert.match(view(), /Coconut rice pudding/i);
+assert.match(view(), /fresh cherries/i);
+console.log('✓ all three former held dishes now have full recipes');
+
 // Accessibility + optional settings are present and persist.
 click('#tabs button[data-tab="more"]');
 assert.match(view(), /Text size/);
 assert.match(view(), /High-contrast/);
+assert.match(view(), /Three menu items are not cleared/);
+assert.match(view(), /Menu options \/ placeholders/);
 assert.match(view(), /MIUI reliability/);
 assert.match(view(), /Optional LAN sync/);
 change('[data-set="textScale"]', 'value', '125');

@@ -29,15 +29,27 @@ export const bundleCount = (entry, basketLines) => {
   return basketLines.filter((l) => l.bundleQ === true || keys.includes(l.matchKey)).length;
 };
 
+/** Wednesday pensioners discount: 5% off at PnP and Spar (not Woolworths). */
+const PENSIONER_STORES = new Set(['pnp', 'spar']);
+const PENSIONER_DISCOUNT = 0.05; // 5%
+
+/** Apply pensioner discount to a cost if enabled and the shop participates. */
+function applyPensionerDiscount(costCents, store, ctx) {
+  if (!ctx.pensionerWednesday || !PENSIONER_STORES.has(store)) return { costCents, discountCents: 0 };
+  const discount = Math.round(costCents * PENSIONER_DISCOUNT);
+  return { costCents: costCents - discount, discountCents: discount };
+}
+
 /** Decide whether a price entry may be used for a shopping line. */
 export function usable(entry, line, ctx) {
-  const { today, basketLines = [], hasLoyaltyCard = false } = ctx;
+  const { today, basketLines = [], hasLoyaltyCard = false, sparRewards = false } = ctx;
   if (entry.excluded) return { ok: false, reason: `Excluded — ${entry.excluded}` };
   if (isExpired(entry, today)) return { ok: false, reason: 'Expired — re-check price' };
   if (entry.priceCents == null) return { ok: false, reason: 'No base price listed' };
   if (entry.unitCents == null) return { ok: false, reason: 'No unit price (pack size unknown)' };
   if (!entry.likeForLike) return { ok: false, reason: entry.note || 'Not like-for-like' };
-  if (entry.loyalty && !hasLoyaltyCard) return { ok: false, reason: 'Loyalty card required' };
+  if (entry.loyalty && entry.store === 'pnp' && !hasLoyaltyCard) return { ok: false, reason: 'Smart Shopper card required' };
+  if (entry.loyalty && entry.store === 'spar' && !sparRewards) return { ok: false, reason: 'SPAR Rewards card required' };
   if (entry.bundle) {
     const count = bundleCount(entry, basketLines);
     if (count < entry.bundleMinItems) {
@@ -51,6 +63,7 @@ export function usable(entry, line, ctx) {
 
 /** Cost of a shopping line using a price entry. Returns cents, or null when units cannot be compared. */
 export function lineCost(line, entry) {
+  if (line.qty == null) return null;
   const q = Number(line.qty);
   if (!Number.isFinite(q) || q <= 0) return null;
   const weightLike = (u) => u === 'kg' || u === 'g';
@@ -69,6 +82,12 @@ export function lineCost(line, entry) {
 
 /** Compare the three shops for one line. Never guesses a missing shop. */
 export function compareLine(line, entries, ctx) {
+  if (line.qty == null) {
+    const reason = line.dietClearancePending ? 'Dietary clearance pending — no quantity yet'
+      : line.preparationPending ? 'Preparation pending — no quantity yet'
+      : 'Recipe pending — no quantity yet';
+    return { status: 'no-price', options: [], reasons: [reason] };
+  }
   if (!line.matchKey) return { status: 'no-price', options: [], reasons: ['No verified product match'] };
   const candidates = entries.filter((e) => e.matchKey === line.matchKey);
   const reasons = [];
@@ -77,9 +96,10 @@ export function compareLine(line, entries, ctx) {
     const u = usable(e, line, ctx);
     if (!u.ok) { reasons.push(`${e.store}: ${u.reason}`); continue; }
     const prev = perStore.get(e.store);
-    const cost = lineCost(line, e);
+    const rawCost = lineCost(line, e);
+    const { costCents, discountCents } = applyPensionerDiscount(rawCost, e.store, ctx);
     if (!prev || e.unitCents < prev.unitCents) {
-      perStore.set(e.store, { entry: e, costCents: cost });
+      perStore.set(e.store, { entry: e, costCents, discountCents, rawCostCents: rawCost });
     }
   }
   const options = [...perStore.values()].sort((a, b) => a.costCents - b.costCents);
@@ -103,6 +123,7 @@ export function optimiseBasket(lines, entries, ctx) {
   const rows = lines.map((line) => ({ line, ...compareLine(line, entries, ctx) }));
   const priced = rows.filter((r) => r.selected);
   const totalCents = priced.reduce((sum, r) => sum + r.selected.costCents, 0);
+  const discountCents = priced.reduce((sum, r) => sum + (r.selected.discountCents || 0), 0);
   const split = {};
   for (const r of priced) {
     const s = r.selected.entry.store;
@@ -110,7 +131,7 @@ export function optimiseBasket(lines, entries, ctx) {
   }
   const missing = rows.filter((r) => !r.selected).map((r) => r.line);
   return {
-    rows, totalCents, missing, split,
+    rows, totalCents, discountCents, missing, split,
     pricedCount: priced.length,
     totalCount: lines.length,
     coverage: lines.length ? priced.length / lines.length : 0,
@@ -123,14 +144,21 @@ export const mergeLines = (lines) => {
   for (const l of lines) {
     const key = `${l.name.trim().toLowerCase()}|${l.unit}`;
     const prev = map.get(key);
-    if (prev) prev.qty = Number(prev.qty) + Number(l.qty);
-    else map.set(key, { ...l });
+    if (prev) {
+      // A held duplicate stays pending; adding null as zero would invent a quantity.
+      if (prev.qty == null || l.qty == null) prev.qty = null;
+      else prev.qty = Number(prev.qty) + Number(l.qty);
+    } else map.set(key, { ...l });
   }
   return [...map.values()];
 };
 
-export const scaleQty = (qty, fromGuests, toGuests) =>
-  Math.round((Number(qty) * toGuests / fromGuests) * 1000) / 1000;
+export const scaleQty = (qty, fromGuests, toGuests) => {
+  if (qty == null) return null;
+  const n = Number(qty);
+  if (!Number.isFinite(n)) return null;
+  return Math.round((n * toGuests / fromGuests) * 1000) / 1000;
+};
 
 /**
  * Dependency-aware, resource-aware schedule.

@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-android-apk-${{ github.ref }}
@@ -105,3 +105,47 @@ jobs:
             apk.sha256
           if-no-files-found: error
           retention-days: 14
+
+      - name: Rename APK for release
+        run: |
+          cp recipe-apk/android/app/build/outputs/apk/debug/app-debug.apk \
+             christmas-lunch-debug.apk
+
+      - name: Generate PDF of the app
+        working-directory: recipe-apk/app
+        run: |
+          pip install fpdf2 --quiet
+          python3 build-pdf.py
+
+      - name: Create GitHub Release with APK and PDF
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHORT_SHA=${GITHUB_SHA::7}
+          TAG="christmas-lunch-${SHORT_SHA}"
+          SHA=$(cut -d' ' -f1 apk.sha256)
+          gh release create "$TAG" \
+            --title "Christmas Lunch Buffet App (${SHORT_SHA})" \
+            --notes "## Christmas Lunch Buffet — Android debug APK + PDF
+
+          Built from commit \`${SHORT_SHA}\`.
+
+          **Install file:** \`christmas-lunch-debug.apk\` — download this and install on your Android phone.
+
+          **Menu PDF:** \`christmas-lunch-buffet.pdf\` — a printable document of the full app: cover page, menu, all 18 recipes, shopping list and run sheet.
+
+          - Application ID: \`za.co.portalfred.christmaslunch.debug\`
+          - SHA-256: \`${SHA}\`
+          - This is a debug-signed APK. When installing, Android may warn about unknown sources — allow it for this install only.
+
+          ### What's in this build
+          - Home page with warm buffet-card design (matches the PDF template)
+          - 18-dish menu with full recipes and ingredients
+          - Editable shopping list with price comparison (Woolworths, Pick n Pay, Spar)
+          - Guest count scaling (1–40 diners)
+          - Loyalty cards & Wednesday pensioners discount
+          - Cook mode with step-by-step timers
+          - Offline-first — works without internet" \
+            --target "${{ github.ref_name }}" \
+            christmas-lunch-debug.apk apk.sha256 recipe-apk/app/christmas-lunch-buffet.pdf

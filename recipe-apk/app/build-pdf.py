@@ -1,0 +1,835 @@
+#!/usr/bin/env python3
+"""
+Generate a faithful PDF of the Christmas Lunch Buffet app.
+Mirrors the app's Home page, menu, recipes, shopping list and run sheet
+using the warm palette from the user's PDF template.
+
+Usage: python3 build-pdf.py
+Output: christmas-lunch-buffet.pdf
+"""
+import os, sys, textwrap, tempfile
+
+from fpdf import FPDF
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IMG = os.path.join(HERE, "img")
+FONT_DIR = "/usr/share/fonts/truetype/dejavu"
+
+# Temp directory for ratio-cropped image copies (set in main())
+TMP_DIR = None
+
+
+def ensure_cropped(img_name, ratio):
+    """Return path to a center-cropped copy of img_name at the given w/h ratio.
+
+    Source dish photos are 1376×768 (16:9).  Placing them in boxes whose
+    aspect ratio differs (square thumbnails, wide bands, …) distorts the
+    image.  This pre-crops with PIL so every placement is filled exactly
+    with no stretching.
+    """
+    global TMP_DIR
+    src = os.path.join(IMG, img_name)
+    if not os.path.exists(src):
+        return src
+    tag = f"r{ratio:.3f}".replace(".", "_")
+    out = os.path.join(TMP_DIR, img_name.replace(".jpg", f"_{tag}.jpg"))
+    if os.path.exists(out):
+        return out
+    img = Image.open(src)
+    w, h = img.size
+    current = w / h
+    if abs(current - ratio) < 0.01:
+        # already the right ratio — just re-save into tmp
+        img.save(out, quality=92)
+        return out
+    if current > ratio:
+        # too wide → trim sides
+        new_w = int(round(h * ratio))
+        left = (w - new_w) // 2
+        img = img.crop((left, 0, left + new_w, h))
+    else:
+        # too tall → trim top & bottom
+        new_h = int(round(w / ratio))
+        top = (h - new_h) // 2
+        img = img.crop((0, top, w, top + new_h))
+    img.save(out, quality=92)
+    return out
+
+# ── warm palette (extracted from the user's PDF template) ──────────────────
+CREAM      = (235, 229, 220)   # #ebe5dc  background
+CREAM_LT   = (243, 238, 230)   # lighter card background
+BROWN      = (54, 24, 7)       # #361807  dark text / topbar
+BROWN_MD   = (74, 31, 10)      # #4a1f0a  medium brown
+BURGUNDY   = (148, 48, 24)     # #943018  accent / active
+GOLD       = (177, 139, 70)    # #b18b46  highlight
+OLIVE      = (86, 87, 66)      # #565742  secondary
+INK        = (45, 30, 20)      # body text
+MUTED      = (120, 100, 80)    # secondary text
+WHITE      = (255, 255, 255)
+LINE       = (205, 195, 180)   # subtle separator
+
+# ── menu data (mirrors data.js) ────────────────────────────────────────────
+COURSES = [
+    ("On arrival", [
+        ("r1", "Lemon–herb white bean dip", "d1.jpg"),
+        ("r2", "Rosemary roasted almonds & pumpkin seeds", "d2.jpg"),
+    ]),
+    ("First course", [
+        ("r3", "Chilled fennel, cucumber & avocado salad", "d3.jpg"),
+    ]),
+    ("Main", [
+        ("r4", "Rosemary, lemon & garlic roast chicken", "d4.jpg"),
+        ("r5", "Lemon & parsley pan gravy", "d5.jpg"),
+        ("r6", "Olive oil & rosemary roast baby potatoes", "d6.jpg"),
+        ("r7", "Brown rice & lentil pilaf", "d7.jpg"),
+        ("r8", "Silky cauliflower purée", "d8.jpg"),
+        ("r9", "Roasted green beans, baby carrots & courgettes", "d9.jpg"),
+        ("r10", "Mushroom, leek & celery “stuffing” bake", "d10.jpg"),
+        ("r11", "Fresh tomato, roast pepper & basil relish", "d11.jpg"),
+        ("r12", "Slow-poached beef / ox tongue", "d12.jpg"),
+        ("r13", "Parsley, lemon & olive oil salsa", "d13.jpg"),
+        ("r14", "Smoked gammon", "d14.jpg"),
+    ]),
+    ("Separate platter", [
+        ("r16", "Homemade ice-cream bombe with fresh cherries", "d15.jpg"),
+    ]),
+    ("Dessert", [
+        ("r15", "Cinnamon-baked pears with toasted pecans", "d16.jpg"),
+        ("r17", "Coconut rice pudding", "d17.jpg"),
+        ("r18", "Alcohol-free Christmas pudding + custard", "d18.jpg"),
+    ]),
+]
+
+RECIPES = {
+    "r1": dict(name="Lemon–herb white bean dip", course="On arrival", img="d1.jpg",
+        serves=10, prep=15, cook=0,
+        ingredients=["500 g cooked white beans (2 tins, drained & rinsed)", "2 lemons (zest + juice)",
+            "2 garlic cloves", "~80 ml extra-virgin olive oil", "Small bunch flat-leaf parsley",
+            "Sea salt & black pepper", "Soft vegetable batons (cucumber, carrot, fennel), lettuce cups",
+            "Plain rice cakes / 100%-rice crackers (label-checked)"],
+        method=["Blanch the garlic briefly if a raw bite is unwanted; keep the flavour gentle for both hosts.",
+            "Blitz beans, garlic, lemon zest and juice, and most of the olive oil to a coarse-smooth dip. Add cold water to loosen if needed.",
+            "Fold through chopped parsley; season lightly with salt and pepper. Taste and adjust lemon.",
+            "Spoon into a bowl; finish with a drizzle of olive oil and parsley.",
+            "Arrange batons and lettuce cups around it; keep rice crackers on the side."],
+        notes="No tahini needed. No wheat, yeast or sugar in the crackers — check labels."),
+    "r2": dict(name="Rosemary roasted almonds & pumpkin seeds", course="On arrival", img="d2.jpg",
+        serves=10, prep=5, cook=10,
+        ingredients=["200 g almonds", "150 g pumpkin seeds", "1 sprig rosemary (needles removed)",
+            "1 tbsp olive oil", "Pinch of sea salt"],
+        method=["Heat oven to 180 °C. Toss almonds and pumpkin seeds with olive oil, chopped rosemary and salt.",
+            "Spread on a tray and roast 8–10 min until fragrant, shaking once — do not let them char.",
+            "Cool, then chop or grind finely so both hosts can chew them easily."],
+        notes="Swap for soft avocado and cucumber cups if preferred."),
+    "r3": dict(name="Chilled fennel, cucumber & avocado salad", course="First course", img="d3.jpg",
+        serves=10, prep=25, cook=0,
+        ingredients=["2 bulbs fennel", "3 cucumbers", "3 avocados", "1 bunch radish",
+            "2 heads baby leaves", "1 small bunch dill or parsley",
+            "100 g sunflower seeds (toasted, finely ground)", "2 lemons (juice)",
+            "Extra-virgin olive oil", "Black pepper & sea salt"],
+        method=["Finely shred the fennel; slice the cucumber paper-thin; slice the radish thin; dice the avocado.",
+            "Toast sunflower seeds in a dry pan, then grind finely.",
+            "Dress the leaves with lemon juice and olive oil; season. Fold in fennel, cucumber, radish and avocado gently.",
+            "Finish with dill/parsley and ground sunflower seeds. Keep chilled until serving."],
+        notes="No vinegar, mustard or honey."),
+    "r4": dict(name="Rosemary, lemon & garlic roast chicken", course="Main", img="d4.jpg",
+        serves=10, prep=15, cook=40,
+        ingredients=["10 boneless chicken thighs or supremes (~180 g each = ~1.8 kg)",
+            "2 lemons (1 juiced, 1 sliced)", "6 garlic cloves (crushed)",
+            "3–4 sprigs rosemary (chopped)", "~60 ml olive oil", "Sea salt & black pepper"],
+        method=["Heat oven to 200 °C. Combine olive oil, lemon juice, crushed garlic, rosemary, salt and pepper.",
+            "Toss the boneless chicken in the marinade; rest 20–30 min if time allows.",
+            "Arrange in a roasting tray (top shelf); tuck lemon slices and rosemary sprigs between pieces.",
+            "Roast ~35–40 min until cooked through and juices run clear — no charred edges (cover with foil if browning too fast).",
+            "Rest 10 min before slicing. Reserve pan juices for the gravy."],
+        notes="No butter, no sugar glaze, no wine, no stock cubes. Verified cost: R143.98 at PnP."),
+    "r5": dict(name="Lemon & parsley pan gravy", course="Main", img="d5.jpg",
+        serves=10, prep=5, cook=10,
+        ingredients=["Pan juices from the chicken", "~400 ml homemade chicken stock",
+            "1 lemon (juice + zest)", "Small bunch parsley (chopped)",
+            "1–2 tbsp cornflour (Maizena)", "Cold water"],
+        method=["Drain excess fat from the chicken roasting tray; keep the juices and browned bits.",
+            "Set the tray on the hob, add hot homemade stock and scrape up the bits.",
+            "Simmer and reduce by a third; add lemon juice and zest.",
+            "Slake cornflour with cold water; whisk in slowly until thickened to coating consistency.",
+            "Finish with chopped parsley; pour into a labelled jug."],
+        notes="No flour, yeast extract, wine or cream."),
+    "r6": dict(name="Olive oil & rosemary roast baby potatoes", course="Main", img="d6.jpg",
+        serves=10, prep=10, cook=35,
+        ingredients=["1.5 kg baby potatoes", "3 sprigs rosemary", "~50 ml olive oil",
+            "Sea salt & black pepper"],
+        method=["Heat oven to 200 °C. Halve or quarter the baby potatoes if large; parboil 8 min, drain, shake to roughen edges.",
+            "Toss with olive oil, chopped rosemary, salt and pepper.",
+            "Roast on the lower shelf ~30–35 min, turning once, until crisp outside and soft inside."],
+        notes="No butter, no duck fat. Verified cost: R26.25 (PnP bundle) / R29.99 (Woolworths)."),
+    "r7": dict(name="Brown rice & lentil pilaf", course="Main", img="d7.jpg",
+        serves=10, prep=10, cook=35,
+        ingredients=["400 g brown rice", "200 g brown or red lentils", "1 onion (finely chopped)",
+            "2 garlic cloves", "~500 ml homemade vegetable stock", "2 spring onions",
+            "Lemon zest", "Small bunch parsley", "Olive oil"],
+        method=["Rinse rice and lentils. Sweat the onion and garlic in olive oil until soft (no browning).",
+            "Add rice and lentils; stir to coat. Pour in hot homemade stock (no cubes).",
+            "Cover and simmer until liquid is absorbed and grains are tender (~30–35 min).",
+            "Fluff; fold through chopped spring onion, lemon zest and parsley. Reheat gently on the day."],
+        notes="Quinoa 300 g + wild rice 200 g if available."),
+    "r8": dict(name="Silky cauliflower purée", course="Main", img="d8.jpg",
+        serves=10, prep=10, cook=20,
+        ingredients=["2 large cauliflower heads", "4 garlic cloves", "~40 ml olive oil",
+            "Pinch of nutmeg", "Sea salt"],
+        method=["Cut cauliflower into florets; simmer in lightly salted water (or steam) with the garlic until very tender.",
+            "Drain well; transfer to a blender with the olive oil and a pinch of nutmeg.",
+            "Blend until completely smooth and silky; season lightly. Reheat gently; do not let it catch."],
+        notes="No cream, butter or cheese."),
+    "r9": dict(name="Roasted green beans, baby carrots & courgettes", course="Main", img="d9.jpg",
+        serves=10, prep=10, cook=25,
+        ingredients=["400 g green beans", "400 g baby carrots", "400 g courgettes",
+            "3 sprigs thyme", "1 lemon (zest)", "Olive oil", "Sea salt & black pepper"],
+        method=["Heat oven to 200 °C. Trim beans; halve carrots lengthways if large; slice courgettes on the diagonal.",
+            "Toss all with olive oil, thyme, salt and pepper.",
+            "Roast ~20–25 min until tender (not al dente — soft for both hosts). Finish with lemon zest."],
+        notes="Cook until tender, not al dente."),
+    "r10": dict(name="Mushroom, leek & celery “stuffing” bake", course="Main", img="d10.jpg",
+        serves=10, prep=15, cook=25,
+        ingredients=["400 g mushrooms", "3 leeks", "1 head celery", "1 onion", "3 garlic cloves",
+            "~150 g cooked brown rice (from the pilaf batch)", "Small bunch parsley",
+            "Olive oil", "Sea salt & black pepper"],
+        method=["Finely chop mushrooms, leeks, celery, onion and garlic.",
+            "Sweat in olive oil until soft and any mushroom liquid has evaporated.",
+            "Fold in cooked brown rice and chopped parsley; season.",
+            "Press into a baking dish; bake at 200 °C ~25 min until hot through with a light crust on top."],
+        notes="No bread, yeast, sausage, bacon or suet."),
+    "r11": dict(name="Fresh tomato, roast pepper & basil relish", course="Main", img="d11.jpg",
+        serves=10, prep=20, cook=30,
+        ingredients=["600 g tomatoes", "3 red peppers", "1 bunch basil", "1 onion",
+            "2 garlic cloves", "Olive oil", "Sea salt & black pepper"],
+        method=["Roast the red peppers at 200 °C until skins blister; steam in a covered bowl, peel, and slice.",
+            "Blanch, peel and dice the tomatoes. Sweat onion and garlic in olive oil until soft.",
+            "Add tomatoes; simmer gently ~20 min until jammy but unsweetened. Fold in roasted peppers.",
+            "Tear in basil; season. Serve at room temperature as the sugar-free, vinegar-free stand-in for cranberry sauce."],
+        notes="No sugar, no vinegar."),
+    "r12": dict(name="Slow-poached beef / ox tongue", course="Separate platter (for 3)", img="d12.jpg",
+        serves=3, prep=10, cook=240,
+        ingredients=["1 large beef/ox tongue (~1.5 kg)", "2 bay leaves", "1 tsp peppercorns",
+            "1 onion", "2 celery sticks", "Water"],
+        method=["Order from the butcher a week ahead. Place tongue in a deep pot with bay, peppercorns, onion and celery; cover with water.",
+            "Bring to a gentle simmer; poach about 4 hours until tender (no wine, no vinegar brine).",
+            "Cool slightly; peel off the outer skin. Refrigerate in its own sealed container overnight.",
+            "On the day, slice paper-thin on its own board with its own knife; warm gently in its own pan."],
+        notes="Own platter, own tongs — never touches shared dishes or shared spoons. Separate from chicken-only guest."),
+    "r13": dict(name="Parsley, lemon & olive oil salsa", course="Separate platter (for 3)", img="d13.jpg",
+        serves=3, prep=5, cook=0,
+        ingredients=["1 small bunch parsley", "1 lemon (zest + juice)", "1 garlic clove",
+            "Olive oil", "Sea salt"],
+        method=["Finely chop parsley and garlic; combine with lemon zest and juice and enough olive oil to make a loose salsa.",
+            "Season. Travels with the tongue platter only."],
+        notes="No vinegar, no mustard, no brined capers."),
+    "r14": dict(name="Smoked gammon", course="Separate platter", img="d14.jpg",
+        serves=9, prep=15, cook=90,
+        ingredients=["1 smoked gammon joint (~2 kg, boneless)", "1 onion, halved", "10 cloves",
+            "Water for simmering", "~100 g brown sugar or honey (for glaze)",
+            "1 tbsp wholegrain mustard (optional, for glaze)"],
+        method=["Place the gammon in a deep pot with the onion halves, cloves, and enough water to cover. Bring to a gentle simmer.",
+            "Simmer for ~75 min (about 35–40 min per kg) until tender. Do not boil — gentle simmer only.",
+            "Remove from the liquid; peel off the rind and score the fat in a diamond pattern.",
+            "Mix brown sugar (or honey) with a little mustard. Brush over the scored fat.",
+            "Bake at 200 °C for ~15 min until the glaze is sticky and caramelised. Do not let it char.",
+            "Rest 10 min, then slice on its own board with its own knife. Serve on its own labelled platter with its own tongs."],
+        notes="Cured/processed pork — not for Host A or Guest B. Prepare last, after all shared dishes. Separate board, knife and tongs. Wash hands and change utensils before returning to shared dishes. Spar Port Alfred R89.99/kg."),
+    "r15": dict(name="Cinnamon-baked pears with toasted pecans", course="Dessert (shared-safe)", img="d16.jpg",
+        serves=10, prep=10, cook=35,
+        ingredients=["10 small pears", "1 tsp ground cinnamon", "150 g pecans (toasted, finely chopped)",
+            "Water or a little rooibos to moisten the dish"],
+        method=["Heat oven to 180 °C. Halve and core the pears; leave stems on if you like.",
+            "Place cut-side up in a baking dish; dust with cinnamon; add a splash of water or rooibos.",
+            "Cover with foil; bake ~30–35 min until very soft. Uncover for the last 5–10 min for colour.",
+            "Toast pecans in a dry pan; chop finely for both hosts. Scatter over the pears before serving."],
+        notes="Sweetened only by the fruit itself — no sugar, honey or syrup. Documented shared-safe dessert."),
+    "r16": dict(name="Homemade ice-cream bombe with fresh cherries", course="Dessert", img="d15.jpg",
+        serves=10, prep=25, cook=0,
+        ingredients=["600 ml heavy whipping cream (chilled)", "1½ cans (≈600 g) sweetened condensed milk",
+            "300 g fresh cherries (pitted, halved)", "100 g pecans (toasted, finely chopped)",
+            "1 tsp vanilla essence (alcohol-free) or scrape 1 vanilla pod"],
+        method=["Chill a large glass or stainless-steel bowl in the freezer for 15 min.",
+            "Pit and halve the fresh cherries; set aside a few for decorating the top.",
+            "Beat the chilled cream in the cold bowl until soft peaks form.",
+            "Add the condensed milk and vanilla; beat until thick and well combined.",
+            "Line a medium round bowl with two overlapping layers of cling wrap, leaving overhang.",
+            "Fold the cherries and chopped pecans into the cream mixture for a speckled pudding look.",
+            "Pack firmly into the lined bowl, smooth the top, cover tightly with the cling wrap overhang.",
+            "Freeze overnight (at least 6 hours). To serve, invert onto a plate, peel off the cling wrap, and decorate with the reserved fresh cherries."],
+        notes="Contains dairy (cream, condensed milk) and sugar. Not for Host A. Alcohol-free — use alcohol-free vanilla, not extract. Fresh cherries replace glacé cherries for a brighter, less sweet flavour."),
+    "r17": dict(name="Coconut rice pudding", course="Dessert", img="d17.jpg",
+        serves=10, prep=10, cook=30,
+        ingredients=["2 × 400 ml coconut milk (800 ml total)", "150 g dessert rice (or arborio rice)",
+            "1 vanilla pod (split, scraped — not extract)", "1 tsp ground cinnamon",
+            "500 g mixed berries (fresh or frozen)", "100 g toasted desiccated coconut"],
+        method=["Combine the coconut milk, dessert rice, cinnamon and the split vanilla pod (seeds scraped in) in a heavy-based pot.",
+            "Bring to a gentle simmer, then reduce heat to low. Cook uncovered, stirring frequently, until the rice is soft and the mixture is creamy (~25–30 min).",
+            "Remove the vanilla pod. If too thick, add a splash of water or coconut milk.",
+            "Spoon into individual bowls or a large serving dish.",
+            "Top with fresh berries and a generous sprinkle of toasted coconut.",
+            "Serve warm or at room temperature."],
+        notes="No added sugar, dairy, wheat or gelatine. Sweetened only by the coconut milk and berries. Suitable for Host A if berries and coconut milk labels are checked for no added sugar."),
+    "r18": dict(name="Alcohol-free Christmas pudding + custard", course="Extras sideboard", img="d18.jpg",
+        serves=9, prep=5, cook=15,
+        ingredients=["1 alcohol-free Christmas pudding (PnP Fruit Cake Alcohol Free 350 g, R59.99)",
+            "Custard to serve"],
+        method=["Confirm the label for alcohol. Warm gently and serve with custard.",
+            "Keep on the sideboard at the far end. Contains sugar/wheat/dairy — not for Host A."],
+        notes="If homemade: replace all alcohol with strong rooibos or orange juice, use butter (not suet)."),
+}
+
+SHOPPING = [
+    ("Meat & poultry", [
+        ("Boneless chicken thighs / supremes", "1.8 kg"),
+        ("Beef / ox tongue (ordered ahead)", "1.5 kg"),
+        ("Smoked gammon joint (~2 kg)", "2 kg"),
+    ]),
+    ("Fruit & veg", [
+        ("Baby potatoes", "1.5 kg"), ("Cauliflower", "2 heads"),
+        ("Green beans", "0.4 kg"), ("Baby carrots", "0.4 kg"),
+        ("Courgettes", "0.4 kg"), ("Mushrooms", "0.4 kg"),
+        ("Leeks", "3"), ("Celery", "1 head"),
+        ("Salad leaves", "2 heads"), ("Cucumber", "3"),
+        ("Fennel", "2 bulbs"), ("Avocado", "3"),
+        ("Radish", "1 bunch"), ("Tomatoes", "0.6 kg"),
+        ("Red peppers", "3"), ("Pears (small)", "10"),
+        ("Lemons", "10"), ("Garlic", "2 heads"),
+        ("Fresh cherries", "0.3 kg"), ("Mixed berries", "0.5 kg"),
+    ]),
+    ("Pantry", [
+        ("Brown rice", "0.4 kg"), ("Brown / red lentils", "0.2 kg"),
+        ("Cornflour (Maizena)", "0.1 kg"), ("Cooked white beans", "0.5 kg"),
+        ("Rice cakes / rice crackers", "2 packs"),
+        ("Coconut milk", "0.8 L"), ("Dessert rice", "0.15 kg"),
+        ("Toasted desiccated coconut", "0.1 kg"),
+        ("Brown sugar (gammon glaze)", "0.1 kg"), ("Whole cloves", "1 jar"),
+        ("Olive oil, cinnamon, nutmeg, pepper, sea salt", "1 set"),
+    ]),
+    ("Nuts & seeds", [
+        ("Almonds (finely chopped)", "0.2 kg"),
+        ("Pumpkin seeds (finely chopped)", "0.15 kg"),
+        ("Sunflower seeds (ground)", "0.1 kg"),
+        ("Pecans (finely chopped)", "0.15 kg"),
+    ]),
+    ("Herbs", [
+        ("Basil", "1 bunch"),
+        ("Fresh herbs (rosemary, thyme, parsley, dill, mint)", "1 bundle"),
+    ]),
+    ("Dairy", [
+        ("Heavy whipping cream (ice-cream bombe)", "0.6 L"),
+        ("Sweetened condensed milk (ice-cream bombe)", "1.5 cans"),
+    ]),
+    ("Drinks", [
+        ("Rooibos, mint, decaf coffee, sparkling water, granadilla & lime", "1 set"),
+    ]),
+    ("Kit (bring from home)", [
+        ("Cooler + ice packs, large-print labels, separate boards/knives/tongs", "1 set"),
+        ("Bowl + cling wrap (ice-cream bombe equipment)", "1 set"),
+    ]),
+]
+
+RUN_SHEET = [
+    ("A week ahead", "Order the tongue; buy specialty items; confirm Host A's list with her dietitian; check both hosts' diets & the alcohol-free plan.", "prep"),
+    ("Two days ahead", "Check every label (pudding, mustard, rice cakes, vanilla, cream, condensed milk, pecans); write large-print cards; pack kit.", "prep"),
+    ("Day before", "Poach tongue ~4 h; make stocks; dip & relish; chop nuts; bake pears; make alcohol-free pudding; wash salad leaves; chill drinks.", "prep"),
+    ("09:30", "Preheat oven to 200 °C. Chicken on top shelf, potatoes below. Oven batch 1.", "day"),
+    ("10:15", "Chicken out to rest. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.", "day"),
+    ("10:45", "Make gravy from pan juices, homemade stock and a cornflour slurry.", "day"),
+    ("11:30", "Vegetables out; slice tongue paper-thin on its own board/knife; warm in its own pan. Prepare/slice gammon last on its own board/knife/tongs.", "day"),
+    ("12:15", "Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set tongue and gammon platters apart; extras sideboard at the far end.", "day"),
+    ("12:45", "Slice chicken, pour gravy into a labelled jug, fill the drinks jugs.", "day"),
+    ("13:00", "Serve: salad, then main platters, then desserts. Keep cold dishes in the cooler.", "day"),
+]
+
+# ── PDF class ───────────────────────────────────────────────────────────────
+class AppPDF(FPDF):
+    def __init__(self):
+        super().__init__(orientation="P", unit="mm", format="A4")
+        self.set_auto_page_break(auto=False)
+        self.add_font("Serif", "", os.path.join(FONT_DIR, "DejaVuSerif.ttf"))
+        self.add_font("Serif", "B", os.path.join(FONT_DIR, "DejaVuSerif-Bold.ttf"))
+        self.add_font("Sans", "", os.path.join(FONT_DIR, "DejaVuSans.ttf"))
+        self.add_font("Sans", "B", os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf"))
+
+    def header(self):
+        pass
+
+    def footer(self):
+        if self.page_no() == 1:
+            return
+        self.set_y(-14)
+        self.set_font("Sans", "", 7.5)
+        self.set_text_color(*MUTED)
+        self.cell(0, 6,
+            f"Christmas Lunch Buffet  ·  Port Alfred  ·  Alcohol-free grazing table  ·  Page {self.page_no()}",
+            align="C")
+
+    def paint_bg(self, color=CREAM):
+        self.set_fill_color(*color)
+        self.rect(0, 0, 210, 297, style="F")
+
+    def chip(self, x, y, w, h, text, fg, bg, font=("Sans", "B", 8)):
+        self.set_fill_color(*bg)
+        self.set_xy(x, y)
+        self.cell(w, h, "", border=0, fill=True)
+        self.set_font(*font)
+        self.set_text_color(*fg)
+        self.set_xy(x, y)
+        self.cell(w, h, text, border=0, align="C", fill=True)
+
+    def wrap_text(self, text, font, size, max_w):
+        """Wrap text into lines that fit within max_w using current font metrics."""
+        self.set_font(font[0], font[1] if len(font) > 1 else "", size)
+        words = text.split()
+        if not words:
+            return [""]
+        lines = []
+        cur = ""
+        for word in words:
+            trial = (cur + " " + word).strip()
+            if self.get_string_width(trial) <= max_w:
+                cur = trial
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = word
+        if cur:
+            lines.append(cur)
+        return lines
+
+
+def fmt_time(prep, cook):
+    parts = []
+    if prep:
+        parts.append(f"Prep {prep} min")
+    if cook:
+        parts.append(f"Cook {cook} min")
+    return "  ·  ".join(parts) if parts else "No-cook"
+
+
+# ── PAGE 1: cover / home ─────────────────────────────────────────────────────
+def cover_page(pdf):
+    pdf.add_page()
+    pdf.paint_bg(CREAM)
+
+    # hero banner — dark brown gradient block
+    pdf.set_fill_color(*BROWN)
+    pdf.rect(0, 0, 210, 62, style="F")
+    # gold diamond accent
+    dw, dh = 5, 5
+    dx, dy = 22, 17
+    pdf.set_fill_color(*GOLD)
+    pdf.rect(dx, dy, dw, dh, style="F", round_corners=True, corner_radius=1)
+    # title
+    pdf.set_text_color(*CREAM)
+    pdf.set_font("Serif", "B", 34)
+    pdf.set_xy(18, 14)
+    pdf.cell(0, 16, "Christmas Lunch")
+    # subtitle
+    pdf.set_font("Sans", "", 12)
+    pdf.set_text_color(*GOLD)
+    pdf.set_xy(18, 34)
+    pdf.cell(0, 7, "Port Alfred  ·  10 at the table")
+    # tag
+    pdf.set_font("Sans", "", 9.5)
+    pdf.set_text_color(220, 210, 195)
+    pdf.set_xy(18, 44)
+    pdf.cell(0, 6, "Alcohol-free grazing table")
+    # right-side decorative line
+    pdf.set_draw_color(*BURGUNDY)
+    pdf.set_line_width(0.8)
+    pdf.line(18, 55, 192, 55)
+
+    # stats row — three cards
+    stats = [("18", "Recipes"), ("44", "Shopping items"), ("R 1 200+", "Est. cost")]
+    cw, gap = 56, 8
+    sx = (210 - (cw * 3 + gap * 2)) / 2
+    for i, (big, small) in enumerate(stats):
+        x = sx + i * (cw + gap)
+        pdf.set_fill_color(*CREAM_LT)
+        pdf.set_draw_color(*LINE)
+        pdf.set_line_width(0.3)
+        pdf.rect(x, 72, cw, 26, style="DF", round_corners=True, corner_radius=3)
+        pdf.set_font("Serif", "B", 20)
+        pdf.set_text_color(*BURGUNDY)
+        pdf.set_xy(x, 76)
+        pdf.cell(cw, 12, big, align="C")
+        pdf.set_font("Sans", "", 8)
+        pdf.set_text_color(*MUTED)
+        pdf.set_xy(x, 88)
+        pdf.cell(cw, 6, small.upper(), align="C")
+
+    # section heading
+    pdf.set_font("Serif", "B", 15)
+    pdf.set_text_color(*BROWN)
+    pdf.set_xy(18, 108)
+    pdf.cell(0, 8, "The Menu")
+    pdf.set_draw_color(*GOLD)
+    pdf.set_line_width(0.6)
+    pdf.line(18, 118, 50, 118)
+
+    # menu by course — compact rows with small thumbnails
+    y = 124
+    col_w = 87
+    col_gap = 10
+    left_x = 18
+    right_x = left_x + col_w + col_gap
+    items = []
+    for course, dishes in COURSES:
+        items.append(("course", course, None))
+        for rid, title, img in dishes:
+            items.append(("dish", title, img))
+
+    left_col = items[:(len(items) + 1) // 2]
+    right_col = items[(len(items) + 1) // 2:]
+
+    def draw_col(col, x, y0):
+        y = y0
+        for kind, text, img in col:
+            if kind == "course":
+                if y > 270:
+                    return y
+                pdf.set_font("Sans", "B", 7.5)
+                pdf.set_text_color(*BURGUNDY)
+                pdf.set_xy(x, y)
+                pdf.cell(col_w, 5, text.upper(), align="L")
+                pdf.set_draw_color(*GOLD)
+                pdf.set_line_width(0.3)
+                pdf.line(x, y + 5.5, x + col_w, y + 5.5)
+                y += 9
+            else:
+                if y > 272:
+                    return y
+                # thumbnail — square crop so the 16:9 photo isn't distorted
+                thumb = 11
+                if img:
+                    try:
+                        pdf.image(ensure_cropped(img, 1.0), x=x, y=y, w=thumb, h=thumb)
+                    except Exception:
+                        pass
+                # title
+                pdf.set_font("Serif", "", 9.5)
+                pdf.set_text_color(*INK)
+                tx = x + thumb + 3
+                pdf.set_xy(tx, y)
+                lines = pdf.wrap_text(text, ("Serif", ""), 9.5, col_w - thumb - 3)
+                for j, ln_txt in enumerate(lines[:2]):
+                    pdf.set_xy(tx, y + j * 4.3)
+                    pdf.cell(col_w - thumb - 3, 4.3, ln_txt)
+                y += max(thumb + 2, len(lines[:2]) * 4.3 + 1)
+        return y
+
+    draw_col(left_col, left_x, y)
+    draw_col(right_col, right_x, y)
+
+    # footer note on cover
+    pdf.set_draw_color(*LINE)
+    pdf.set_line_width(0.3)
+    pdf.line(18, 282, 192, 282)
+    pdf.set_font("Sans", "", 7.5)
+    pdf.set_text_color(*MUTED)
+    pdf.set_xy(18, 285)
+    pdf.multi_cell(174, 4, "10 diners  ·  alcohol-free  ·  10 place settings (5 each long side)  ·  "
+        "Spar Port Alfred closed Christmas Day  ·  Generated from the Android app")
+
+
+# ── PAGE 2: menu overview with larger thumbnails ────────────────────────────
+def menu_page(pdf):
+    pdf.add_page()
+    pdf.paint_bg(CREAM)
+    # heading bar
+    pdf.set_fill_color(*BROWN)
+    pdf.rect(0, 0, 210, 16, style="F")
+    pdf.set_font("Serif", "B", 13)
+    pdf.set_text_color(*CREAM)
+    pdf.set_xy(12, 4)
+    pdf.cell(0, 8, "The Menu — 18 dishes by course", align="L")
+
+    y = 24
+    for course, dishes in COURSES:
+        if y > 282:
+            pdf.add_page()
+            pdf.paint_bg(CREAM)
+            pdf.set_fill_color(*BROWN)
+            pdf.rect(0, 0, 210, 16, style="F")
+            y = 24
+        # course label
+        pdf.set_font("Sans", "B", 8)
+        pdf.set_text_color(*BURGUNDY)
+        pdf.set_xy(12, y)
+        pdf.cell(0, 5, course.upper())
+        pdf.set_draw_color(*GOLD)
+        pdf.set_line_width(0.3)
+        pdf.line(12, y + 5.5, 198, y + 5.5)
+        y += 9
+        for rid, title, img in dishes:
+            if y > 285:
+                pdf.add_page()
+                pdf.paint_bg(CREAM)
+                pdf.set_fill_color(*BROWN)
+                pdf.rect(0, 0, 210, 16, style="F")
+                y = 24
+            thumb = 14
+            if img:
+                try:
+                    pdf.image(ensure_cropped(img, 1.0), x=12, y=y, w=thumb, h=thumb)
+                except Exception:
+                    pass
+            pdf.set_font("Serif", "", 10)
+            pdf.set_text_color(*INK)
+            tx = 12 + thumb + 4
+            pdf.set_xy(tx, y + 1)
+            lines = pdf.wrap_text(title, ("Serif", ""), 10, 182 - thumb)
+            for j, ln_txt in enumerate(lines[:2]):
+                pdf.set_xy(tx, y + 1 + j * 4.6)
+                pdf.cell(182 - thumb, 4.6, ln_txt)
+            # course badge on right
+            pdf.set_font("Sans", "", 7)
+            pdf.set_text_color(*MUTED)
+            r = RECIPES.get(rid, {})
+            if r:
+                pdf.set_xy(150, y + 2)
+                pdf.cell(48, 4, fmt_time(r.get("prep"), r.get("cook")), align="R")
+            y += max(thumb + 3, 11)
+        y += 3
+
+
+# ── recipe pages ─────────────────────────────────────────────────────────────
+def recipe_pages(pdf):
+    order = []
+    for course, dishes in COURSES:
+        for rid, title, img in dishes:
+            order.append(rid)
+
+    for rid in order:
+        r = RECIPES[rid]
+        pdf.add_page()
+        pdf.paint_bg(CREAM)
+        draw_recipe(pdf, r)
+
+
+def draw_recipe(pdf, r):
+    margin = 12
+    inner_w = 186
+
+    # ── full-width 16:9 photo (no distortion) ───────────────────────────
+    img_h = 104                      # 186 / 104 ≈ 1.79 ≈ source 16:9
+    img_ratio = inner_w / img_h
+    img_path = ensure_cropped(r["img"], img_ratio)
+    y = 14
+    if os.path.exists(img_path):
+        try:
+            pdf.image(img_path, x=margin, y=y, w=inner_w, h=img_h)
+        except Exception:
+            pdf.set_fill_color(*BROWN_MD)
+            pdf.rect(margin, y, inner_w, img_h, style="F")
+    else:
+        pdf.set_fill_color(*BROWN_MD)
+        pdf.rect(margin, y, inner_w, img_h, style="F")
+
+    # ── burgundy title strip below the photo ───────────────────────────
+    strip_y = y + img_h + 2
+    strip_h = 15
+    pdf.set_fill_color(*BURGUNDY)
+    pdf.rect(margin, strip_y, inner_w, strip_h, style="F")
+    # recipe name (auto-shrink so it fits on one line)
+    name = r["name"]
+    name_w = inner_w - 105
+    ts = 15
+    for try_sz in (15, 13, 12, 11, 10):
+        pdf.set_font("Serif", "B", try_sz)
+        if pdf.get_string_width(name) <= name_w:
+            ts = try_sz
+            break
+        ts = try_sz
+    pdf.set_font("Serif", "B", ts)
+    pdf.set_text_color(*CREAM)
+    pdf.set_xy(margin + 6, strip_y + (strip_h - ts * 0.4) / 2)
+    pdf.cell(name_w, strip_h, name)
+    # serves + time on the right of the strip
+    pdf.set_font("Sans", "", 9)
+    pdf.set_xy(margin + inner_w - 100, strip_y + 4)
+    meta = f"Serves {r['serves']}   {fmt_time(r['prep'], r['cook'])}"
+    pdf.cell(94, 7, meta, align="R")
+
+    # ── two-column body: ingredients | method ──────────────────────────
+    by = strip_y + strip_h + 8
+    col_gap = 8
+    ing_w = 92
+    met_w = inner_w - ing_w - col_gap
+    bottom_limit = 262
+
+    # ingredients
+    pdf.set_font("Sans", "B", 9.5)
+    pdf.set_text_color(*BURGUNDY)
+    pdf.set_xy(margin, by)
+    pdf.cell(ing_w, 6, "INGREDIENTS")
+    pdf.set_draw_color(*GOLD)
+    pdf.set_line_width(0.3)
+    pdf.line(margin, by + 6.5, margin + ing_w, by + 6.5)
+    iy = by + 9
+    for ing in r["ingredients"]:
+        wrapped = pdf.wrap_text(f"•  {ing}", ("Serif", ""), 10, ing_w)
+        for wl in wrapped:
+            if iy > bottom_limit:
+                break
+            pdf.set_xy(margin, iy)
+            pdf.cell(ing_w, 5, wl)
+            iy += 5
+        iy += 1
+
+    # method
+    mx = margin + ing_w + col_gap
+    pdf.set_font("Sans", "B", 9.5)
+    pdf.set_text_color(*BURGUNDY)
+    pdf.set_xy(mx, by)
+    pdf.cell(met_w, 6, "METHOD")
+    pdf.set_draw_color(*GOLD)
+    pdf.set_line_width(0.3)
+    pdf.line(mx, by + 6.5, mx + met_w, by + 6.5)
+    my = by + 9
+    for i, step in enumerate(r["method"], 1):
+        wrapped = pdf.wrap_text(f"{i}. {step}", ("Serif", ""), 10, met_w)
+        for wl in wrapped:
+            if my > bottom_limit:
+                break
+            pdf.set_xy(mx, my)
+            pdf.cell(met_w, 5, wl)
+            my += 5
+        my += 2.5
+
+    # ── notes at the bottom ────────────────────────────────────────────
+    if r.get("notes"):
+        ny = 266
+        pdf.set_draw_color(*GOLD)
+        pdf.set_line_width(0.4)
+        pdf.line(margin, ny, margin + inner_w, ny)
+        pdf.set_font("Sans", "", 9)
+        pdf.set_text_color(*OLIVE)
+        ny += 3
+        note_lines = pdf.wrap_text(f"Note: {r['notes']}", ("Sans", ""), 9, inner_w)
+        for nl in note_lines[:3]:
+            pdf.set_xy(margin, ny)
+            pdf.cell(inner_w, 4.5, nl)
+            ny += 4.5
+
+
+# ── shopping list page ───────────────────────────────────────────────────────
+def shopping_page(pdf):
+    pdf.add_page()
+    pdf.paint_bg(CREAM)
+    pdf.set_fill_color(*BROWN)
+    pdf.rect(0, 0, 210, 16, style="F")
+    pdf.set_font("Serif", "B", 13)
+    pdf.set_text_color(*CREAM)
+    pdf.set_xy(12, 4)
+    pdf.cell(0, 8, "Shopping List", align="L")
+
+    # stores note
+    pdf.set_font("Sans", "", 8)
+    pdf.set_text_color(*MUTED)
+    pdf.set_xy(12, 20)
+    pdf.cell(0, 5, "Prices compared: Woolworths  ·  Pick n Pay  ·  Spar Port Alfred")
+
+    y = 28
+    for cat, items in SHOPPING:
+        if y > 282:
+            pdf.add_page()
+            pdf.paint_bg(CREAM)
+            pdf.set_fill_color(*BROWN)
+            pdf.rect(0, 0, 210, 16, style="F")
+            y = 24
+        # category header
+        pdf.set_fill_color(*CREAM_LT)
+        pdf.set_draw_color(*LINE)
+        pdf.set_line_width(0.3)
+        pdf.rect(12, y, 186, 7, style="DF")
+        pdf.set_font("Sans", "B", 8)
+        pdf.set_text_color(*BURGUNDY)
+        pdf.set_xy(14, y + 1)
+        pdf.cell(0, 5, cat.upper())
+        y += 9
+        for name, qty in items:
+            if y > 286:
+                pdf.add_page()
+                pdf.paint_bg(CREAM)
+                pdf.set_fill_color(*BROWN)
+                pdf.rect(0, 0, 210, 16, style="F")
+                y = 24
+            pdf.set_font("Serif", "", 9)
+            pdf.set_text_color(*INK)
+            pdf.set_xy(18, y)
+            pdf.cell(140, 5, name)
+            pdf.set_font("Sans", "", 8.5)
+            pdf.set_text_color(*MUTED)
+            pdf.set_xy(160, y)
+            pdf.cell(36, 5, qty, align="R")
+            y += 5.2
+        y += 2
+
+
+# ── run sheet page ───────────────────────────────────────────────────────────
+def runsheet_page(pdf):
+    pdf.add_page()
+    pdf.paint_bg(CREAM)
+    pdf.set_fill_color(*BROWN)
+    pdf.rect(0, 0, 210, 16, style="F")
+    pdf.set_font("Serif", "B", 13)
+    pdf.set_text_color(*CREAM)
+    pdf.set_xy(12, 4)
+    pdf.cell(0, 8, "Run Sheet — the day", align="L")
+
+    y = 26
+    for time, task, phase in RUN_SHEET:
+        if y > 284:
+            pdf.add_page()
+            pdf.paint_bg(CREAM)
+            pdf.set_fill_color(*BROWN)
+            pdf.rect(0, 0, 210, 16, style="F")
+            y = 26
+        # time pill
+        pill_w = 34
+        pill_bg = BURGUNDY if phase == "day" else OLIVE
+        pdf.set_fill_color(*pill_bg)
+        pdf.rect(12, y, pill_w, 7, style="F", round_corners=True, corner_radius=1.5)
+        pdf.set_font("Sans", "B", 8)
+        pdf.set_text_color(*CREAM)
+        pdf.set_xy(12, y + 1)
+        pdf.cell(pill_w, 5, time, align="C")
+        # task
+        pdf.set_font("Serif", "", 9)
+        pdf.set_text_color(*INK)
+        tx = 12 + pill_w + 4
+        wrapped = pdf.wrap_text(task, ("Serif", ""), 9, 210 - tx - 12)
+        for wl in wrapped:
+            pdf.set_xy(tx, y)
+            pdf.cell(210 - tx - 12, 4.4, wl)
+            y += 4.4
+        y += 4
+
+
+def main():
+    global TMP_DIR
+    TMP_DIR = tempfile.mkdtemp(prefix="pdfimg_")
+
+    pdf = AppPDF()
+    pdf.set_title("Christmas Lunch Buffet — Port Alfred")
+    pdf.set_author("Christmas Lunch Buffet App")
+    pdf.set_subject("Menu, recipes, shopping list and run sheet")
+
+    cover_page(pdf)
+    menu_page(pdf)
+    recipe_pages(pdf)
+    shopping_page(pdf)
+    runsheet_page(pdf)
+
+    out = os.path.join(HERE, "christmas-lunch-buffet.pdf")
+    pdf.output(out)
+    size = os.path.getsize(out)
+    print(f"✓ Wrote {out} ({size/1024:.0f} KB, {pdf.page_no()} pages)")
+
+
+if __name__ == "__main__":
+    main()
