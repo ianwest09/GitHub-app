@@ -27,3 +27,12 @@ downloads/
 # Public website lead-magnet PDF must be published
 !stitchcraft-sa/website/downloads/
 *.apk
+
+# StitchCraft SA PAID / private files: never publish (master copies live in the owner's private Google Drive)
+stitchcraft-sa/kit/The_Guesthouse_Textile_Management_Kit_SA_Edition.pdf
+stitchcraft-sa/kit/Guesthouse_Textile_Management_Workbook_ZAR.xlsx
+stitchcraft-sa/kit/Guesthouse_Textile_Management_Kit_Paystack_Bundle.zip
+stitchcraft-sa/StitchCraft_SA_Complete_Phone_Pack.zip
+stitchcraft-sa/scripts/build_kit_pdfs.py
+stitchcraft-sa/scripts/build_workbooks.py
+stitchcraft-sa/scripts/build_phone_pack.py

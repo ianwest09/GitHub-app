@@ -2,12 +2,24 @@
 
 Complete strategic, financial, operational, and customer-facing asset suite for **StitchCraft SA** (Bredasdorp & Overberg, Western Cape) and **_The Guesthouse Textile Management Kit (South African Edition)_**.
 
+## 🔒 Private / paid files (not in this public repo)
+
+These files are **kept out of GitHub** (git-ignored) so the paid Kit can't be downloaded for free. Master copies are in the owner's private Google Drive folder **"StitchCraft SA - PRIVATE Paid Kit & Source Files"**:
+
+- `kit/The_Guesthouse_Textile_Management_Kit_SA_Edition.pdf` (paid Kit PDF)
+- `kit/Guesthouse_Textile_Management_Workbook_ZAR.xlsx` (paid Kit workbook)
+- `kit/Guesthouse_Textile_Management_Kit_Paystack_Bundle.zip` (Paystack upload bundle)
+- `StitchCraft_SA_Complete_Phone_Pack.zip` (owner phone pack, which includes the Kit)
+- `scripts/build_kit_pdfs.py`, `scripts/build_workbooks.py`, `scripts/build_phone_pack.py` (generators that rebuild the Kit)
+
+To work on them, download them from Drive into the paths above. Git will keep ignoring them.
+
 ## Folder & Deliverable Index
 
 ### 1. Master 90-Day Strategy (`StitchCraft_SA_90_Day_Master_Strategy.md`)
 - Full 16-deliverable strategic execution blueprint (30 Nov 2026 – 27 Feb 2027), verified Overberg competitor & hospitality prospect database, 3-scenario financial model (ZAR), 13-week action plan, 10 zero-ad-spend marketing campaigns, ready-to-use copy, phone-first AI architecture, and 90-day implementation checklist.
 
-### 2. Customer-Facing Digital Product MVP (`kit/`)
+### 2. Customer-Facing Digital Product MVP (`kit/`; the paid files are private, see above)
 - **`The_Guesthouse_Textile_Management_Kit_SA_Edition.pdf`** *(12-page Print-Ready A4 Field Guide & Forms Pack)* — Complete R195/R295 commercial product featuring vector architectural measuring diagrams, TGCSA grading rules, coastal SA fabric/hardware specs, bilingual **English & Afrikaans** laundry-room care wall card, stain rescue matrix, quote comparator, ZAR maintenance budget, and Overberg R295 service rebate certificate.
 - **`Guesthouse_Textile_Management_Workbook_ZAR.xlsx`** *(4-Tab Editable Excel / Google Sheets Workbook)* — Live-formula companion workbook (`1_Room_Asset_Register`, `2_Inspection_Repair_Scorer`, `3_Quote_Fullness_Comparator`, `4_Annual_ZAR_Budget`).
 - **`Free_Sample_Overberg_Room_Textile_Audit.pdf`** *(2-page Standalone A4 Lead Magnet)* — Double-sided clipboard inspection sheet + measuring diagram ready for Bredasdorp copy-shop printing and WhatsApp `"CHECKLIST"` lead generation.
@@ -23,8 +35,8 @@ Complete strategic, financial, operational, and customer-facing asset suite for 
 - **`operations/WhatsApp_Business_and_Paystack_Setup_Copy.md`** — Copy-paste WhatsApp Business profile, 6 Catalogue cards, 6 Quick Replies (`/measure`, `/route`, `/deposit`, `/checklist`, `/ready`, `/review`), and Paystack Storefront sales page copy.
 - **`templates/01..05`** — Lightweight CSV and Markdown versions including `05_AI_Operating_Procedure_and_Prompts.md`.
 
-### 4. Reproducible Generator Scripts (`scripts/`)
-- `build_workbooks.py` and `build_kit_pdfs.py` — Update phone numbers or banking details once and regenerate all `.xlsx` and `.pdf` deliverables cleanly.
+### 4. Reproducible Generator Scripts (`scripts/`, private, see above)
+- `build_workbooks.py`, `build_kit_pdfs.py` and `build_phone_pack.py`: Update phone numbers or banking details once and regenerate all `.xlsx` and `.pdf` deliverables cleanly.
 
 ## Live Customer Website (`website/`)
 
