@@ -698,6 +698,14 @@ function renderXlsx() {
 }
 
 function renderMd(key) {
+  const keys = Object.keys(APP_DATA.mds || {});
+  if (!keys.length) {
+    document.getElementById('md-pills').innerHTML = '';
+    document.getElementById('md-actions').innerHTML = '';
+    document.getElementById('md-container').innerHTML = '<p>No documents available.</p>';
+    return;
+  }
+  if (!APP_DATA.mds[key]) key = keys[0];
   document.getElementById('md-pills').innerHTML = Object.entries(APP_DATA.mds).map(([k, v]) =>
     `<button class="pill ${k === key ? 'active' : ''}" onclick="renderMd('${k}')">${v.title}</button>`
   ).join('');
@@ -815,6 +823,13 @@ class StitchCraftHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+
+        # The hub page lives at /hub/ and uses relative URLs (api/manifest,
+        # pages/..., download/...), so map /hub/<route> onto the root routes.
+        for _route in ("/api/", "/pages/", "/download/"):
+            if path.startswith("/hub" + _route):
+                path = path[len("/hub"):]
+                break
 
         # Public customer-facing website (static files in ./website)
         if path in ("/", "/index.html") or (

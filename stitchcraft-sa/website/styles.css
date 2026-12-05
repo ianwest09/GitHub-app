@@ -157,22 +157,6 @@ a {
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--bg-slate);
-  color: #f7f4ee;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: 0.02em;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  flex-shrink: 0;
-}
-
 .brand-logo {
   height: 52px;
   width: auto;
