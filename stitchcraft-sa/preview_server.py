@@ -160,6 +160,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>StitchCraft SA — 90-Day Execution & Deliverable Hub</title>
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml"/>
 <style>
   :root {
     --slate: #1E3A4C;
@@ -418,6 +419,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <header>
   <div class="header-inner">
     <div>
+      <img src="/assets/brand/stitchcraft-logo-white.svg" alt="StitchCraft" style="height:64px;width:auto;float:left;margin-right:16px"/>
       <h1 class="brand-title">STITCHCRAFT SA — 90-DAY EXECUTION &amp; DELIVERABLE VIEWER</h1>
       <p class="brand-sub">Bredasdorp &amp; Overberg | Curtains, Coastal Blockout Linings, Roman Blinds &amp; <i>The Guesthouse Textile Management Kit</i></p>
     </div>

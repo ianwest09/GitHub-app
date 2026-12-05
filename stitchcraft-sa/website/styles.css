@@ -173,6 +173,33 @@ a {
   flex-shrink: 0;
 }
 
+.brand-logo {
+  height: 52px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 16px;
+  opacity: 0.95;
+}
+
+@media (max-width: 480px) {
+  .brand-logo {
+    height: 44px;
+  }
+  .brand-text {
+    display: none;
+  }
+}
+
+.brand-text {
+  padding-left: 12px;
+  border-left: 1px solid var(--border-strong);
+}
+
 .brand-text strong {
   display: block;
   font-family: var(--font-serif);
