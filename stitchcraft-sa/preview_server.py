@@ -95,6 +95,9 @@ def ensure_pdf_previews():
     manifest = {}
     for key, meta in PDF_DOCS.items():
         pdf_file = ROOT / meta["rel_path"]
+        if not pdf_file.is_file():
+            # Private/paid files are git-ignored; download them from the owner's Google Drive to preview them
+            continue
         doc = pymupdf.open(str(pdf_file))
         pages = []
         for idx, page in enumerate(doc):
@@ -129,7 +132,11 @@ def load_xlsx_preview(rel_path):
 
 
 PDF_MANIFEST = ensure_pdf_previews()
-XLSX_CACHE = {k: {**v, "sheets": load_xlsx_preview(v["rel_path"])} for k, v in XLSX_DOCS.items()}
+XLSX_CACHE = {
+    k: {**v, "sheets": load_xlsx_preview(v["rel_path"])}
+    for k, v in XLSX_DOCS.items()
+    if (ROOT / v["rel_path"]).is_file()
+}
 MD_CACHE = {}
 for k, v in MD_DOCS.items():
     raw = (ROOT / v["rel_path"]).read_text(encoding="utf-8")
@@ -634,6 +641,8 @@ function renderDownloads() {
 }
 
 function renderPdf(key) {
+  if (!APP_DATA.pdfs[key]) key = Object.keys(APP_DATA.pdfs)[0];
+  if (!key) return;
   const pills = document.getElementById('pdf-pills');
   pills.innerHTML = Object.entries(APP_DATA.pdfs).map(([k, v]) =>
     `<button class="pill ${k === key ? 'active' : ''}" onclick="renderPdf('${k}')">${v.title} (${v.page_count}p)</button>`
@@ -652,6 +661,8 @@ function renderPdf(key) {
 }
 
 function renderXlsx() {
+  if (!APP_DATA.xlsx[curXlsx]) curXlsx = Object.keys(APP_DATA.xlsx)[0];
+  if (!curXlsx) return;
   const xp = document.getElementById('xlsx-pills');
   xp.innerHTML = Object.entries(APP_DATA.xlsx).map(([k, v]) =>
     `<button class="pill ${k === curXlsx ? 'active' : ''}" onclick="curXlsx='${k}';curSheetIdx=0;renderXlsx()">${v.title}</button>`
@@ -830,7 +841,7 @@ class StitchCraftHandler(BaseHTTPRequestHandler):
 
         if path == "/api/manifest":
             payload = json.dumps({
-                "downloads": DOWNLOAD_FILES,
+                "downloads": [d for d in DOWNLOAD_FILES if (ROOT / d[0]).is_file()],
                 "pdfs": PDF_MANIFEST,
                 "xlsx": XLSX_CACHE,
                 "mds": MD_CACHE,
