@@ -4,13 +4,15 @@ Complete strategic, financial, operational, and customer-facing asset suite for 
 
 ## 🔒 Private / paid files (not in this public repo)
 
-These files are **kept out of GitHub** (git-ignored) so the paid Kit can't be downloaded for free. Master copies are in the owner's private Google Drive folder **"StitchCraft SA - PRIVATE Paid Kit & Source Files"**:
+These files are **kept out of GitHub** (git-ignored) so the paid Kit can't be downloaded for free. Master copies are in the owner's private Google Drive folder **"StitchCraft SA - PRIVATE Paid Kit, Owner & Bank Files"**:
 
 - `kit/The_Guesthouse_Textile_Management_Kit_SA_Edition.pdf` (paid Kit PDF)
 - `kit/Guesthouse_Textile_Management_Workbook_ZAR.xlsx` (paid Kit workbook)
 - `kit/Guesthouse_Textile_Management_Kit_Paystack_Bundle.zip` (Paystack upload bundle)
 - `StitchCraft_SA_Complete_Phone_Pack.zip` (owner phone pack, which includes the Kit)
 - `scripts/build_kit_pdfs.py`, `scripts/build_workbooks.py`, `scripts/build_phone_pack.py` (generators that rebuild the Kit)
+- **Owner files containing bank details:** `operations/StitchCraft_SA_Day1_Commercial_Toolkit.pdf`, `operations/StitchCraft_SA_Master_Operations_System.xlsx`, `operations/StitchCraft_SA_Phone_Setup_and_AI_Prompts.pdf`, `operations/StitchCraft_SA_Offline_Phone_Quoter.html`, `operations/WhatsApp_Business_and_Paystack_Setup_Copy.md`
+- `private_bank_details.json` (local only, `{"account": "...", "branch": "..."}`): `preview_server.py` reads your EFT details from this file (or from the `STITCHCRAFT_BANK_ACCOUNT` / `STITCHCRAFT_BANK_BRANCH` env vars), so no bank numbers are stored in the code
 
 To work on them, download them from Drive into the paths above. Git will keep ignoring them.
 
@@ -24,7 +26,7 @@ To work on them, download them from Drive into the paths above. Git will keep ig
 - **`Guesthouse_Textile_Management_Workbook_ZAR.xlsx`** *(4-Tab Editable Excel / Google Sheets Workbook)* — Live-formula companion workbook (`1_Room_Asset_Register`, `2_Inspection_Repair_Scorer`, `3_Quote_Fullness_Comparator`, `4_Annual_ZAR_Budget`).
 - **`Free_Sample_Overberg_Room_Textile_Audit.pdf`** *(2-page Standalone A4 Lead Magnet)* — Double-sided clipboard inspection sheet + measuring diagram ready for Bredasdorp copy-shop printing and WhatsApp `"CHECKLIST"` lead generation.
 
-### 3. Owner Day-1 Commercial Operations Pack (`operations/` & `templates/`)
+### 3. Owner Day-1 Commercial Operations Pack (`operations/` files are private, see above; `templates/` is public)
 - **`operations/StitchCraft_SA_Master_Operations_System.xlsx`** *(5-Tab Owner Operating Workbook)* — Mobile-ready Google Sheets / Excel system:
   1. `1_CRM_Job_Tracker` (12-stage CRM, deposit gate & POPIA opt-in tracker)
   2. `2_Curtain_&_Quote_Calc` (Automatic drop count, pattern repeat, 15% material margin, SARS R4.95/km travel & **100% Materials + 50% Labour Deposit** calculator)
