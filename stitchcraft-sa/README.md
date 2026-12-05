@@ -40,6 +40,18 @@ To work on them, download them from Drive into the paths above. Git will keep ig
 ### 4. Reproducible Generator Scripts (`scripts/`, private, see above)
 - `build_workbooks.py`, `build_kit_pdfs.py` and `build_phone_pack.py`: Update phone numbers or banking details once and regenerate all `.xlsx` and `.pdf` deliverables cleanly.
 
+## Brand / Logo (`brand/`)
+
+The StitchCraft logo supplied by Ian (`stitchcraft-logo-original.jpg`), traced into crisp vectors.
+
+| File | Use |
+|---|---|
+| `stitchcraft-logo.svg` / `stitchcraft-mark.svg` / `stitchcraft-wordmark.svg` | Master vectors: full logo, needle-and-thread mark only, wordmark only |
+| `stitchcraft-logo-black.png` / `stitchcraft-logo-white.png` | High-res transparent PNGs for flyers, labels and documents |
+| `stitchcraft-logo-print.png` | Compact logo used inside the PDFs |
+| `stitchcraft-profile-1080.png` | WhatsApp Business / Facebook / Google Business profile picture |
+| `trace_logo.py`, `build_brand_assets.py` | Rebuild everything above, plus `website/assets/brand/` (favicons, header/footer logos, 1200×630 link-preview image). Needs `pip install potracer` |
+
 ## Live Customer Website (`website/`)
 
 A mobile-first public website for StitchCraft SA and *The Guesthouse Textile Management Kit*. It is plain static HTML/CSS/JS with no build step and no external dependencies.
