@@ -19,6 +19,15 @@ import pymupdf
 ROOT = Path(__file__).resolve().parent
 WEBSITE_DIR = ROOT / "website"
 PREVIEW_CACHE = ROOT.parent / ".preview-stitchcraft-pages"
+
+# Bank details are NOT stored in this public repo. They are read from the git-ignored
+# file private_bank_details.json (or env vars) so the local Owner Hub can still show them.
+_BANK = {"account": "[account no. - see private Drive]", "branch": "[branch]"}
+_bank_file = ROOT / "private_bank_details.json"
+if _bank_file.is_file():
+    _BANK.update(json.loads(_bank_file.read_text(encoding="utf-8")))
+_BANK["account"] = os.environ.get("STITCHCRAFT_BANK_ACCOUNT", _BANK["account"])
+_BANK["branch"] = os.environ.get("STITCHCRAFT_BANK_BRANCH", _BANK["branch"])
 PREVIEW_CACHE.mkdir(parents=True, exist_ok=True)
 
 PDF_DOCS = {
@@ -139,6 +148,8 @@ XLSX_CACHE = {
 }
 MD_CACHE = {}
 for k, v in MD_DOCS.items():
+    if not (ROOT / v["rel_path"]).is_file():
+        continue
     raw = (ROOT / v["rel_path"]).read_text(encoding="utf-8")
     rendered = markdown.markdown(raw, extensions=["tables", "fenced_code"])
     MD_CACHE[k] = {**v, "html": rendered, "raw": raw}
@@ -413,7 +424,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     <div class="badge-bar">
       <a class="badge" href="/" style="background:#1e7e45;color:#fff;text-decoration:none">← View the public website</a>
       <span class="badge">WhatsApp: +27 67 296 5711</span>
-      <span class="badge">Bank Zero Cheque: 80204404903 (Br: 888000)</span>
+      <span class="badge">Bank Zero Cheque: __BANK_ACC__ (Br: __BANK_BRANCH__)</span>
       <span class="badge">Software Subscriptions: R0.00 / mo</span>
     </div>
   </div>
@@ -763,7 +774,7 @@ TOTAL QUOTATION: ${zar(totalQuote)}
 • Deposit to Book & Order Materials: ${zar(depositReq)}
 • Balance on Completion/Installation: ${zar(finalBal)}
 
-EFT Details: StitchCraft SA | Bank Zero Mutual Bank | Cheque Account | Acc: 80204404903 | Branch: 888000 | Ref: ${ref}.
+EFT Details: StitchCraft SA | Bank Zero Mutual Bank | Cheque Account | Acc: __BANK_ACC__ | Branch: __BANK_BRANCH__ | Ref: ${ref}.
 Please WhatsApp POP here (+27 67 296 5711) to lock in your workshop slot! — Ian`;
 }
 
@@ -830,7 +841,11 @@ class StitchCraftHandler(BaseHTTPRequestHandler):
 
         # Internal Owner Deliverable & Phone Download Hub
         if path in ("/hub/", "/hub/index.html"):
-            body = INDEX_HTML.encode("utf-8")
+            body = (
+                INDEX_HTML.replace("__BANK_ACC__", html.escape(_BANK["account"]))
+                .replace("__BANK_BRANCH__", html.escape(_BANK["branch"]))
+                .encode("utf-8")
+            )
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
