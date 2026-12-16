@@ -90,7 +90,7 @@ Ask for these by WhatsApp; they cost the client nothing and reduce the chance of
 ## 8. Before sending the client PDF
 
 - Insert client name and confirm the quote number.
-- Confirm trading name/header: the Drive pack says StitchCraft SA (Bredasdorp); mailbox signatures show Ian West Studio. Use whichever entity is actually contracting. The client quote currently says "Currently working in Port Alfred" — remove or change that line if it is no longer true.
+- Confirm trading name/header: the Drive pack says StitchCraft SA (Bredasdorp); mailbox signatures show [ALTERNATE_TRADING_NAME]. Use whichever entity is actually contracting. The client quote currently says "Currently working in Port Alfred" — remove or change that line if it is no longer true.
 - Add the correct EFT details to the final approved quote; they are deliberately not copied into this public repo.
 - Confirm current hide price, colour and courier cost with the supplier; replace the R1,820 allowance if needed.
 - Confirm the no-travel condition still applies on the scheduled job date. If not, requote travel before accepting a deposit.

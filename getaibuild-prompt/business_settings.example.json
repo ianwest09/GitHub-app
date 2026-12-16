@@ -1,0 +1,64 @@
+{
+  "business_name": "StitchCraft SA",
+  "owner_name": "Ian",
+  "base_location": "Bredasdorp, Western Cape, 7280 (by appointment)",
+  "current_work_location": "Port Alfred, Eastern Cape",
+  "whatsapp_number": "[ENTER_WHATSAPP_NUMBER]",
+  "email": "[ENTER_EMAIL]",
+  "website": "[ENTER_WEBSITE_OR_LEAVE_BLANK]",
+  "business_hours": "Mon-Fri 08:00-17:00 | Sat 08:00-13:00",
+  "eft": {
+    "account_name": "[ENTER_ACCOUNT_NAME]",
+    "bank_name": "[ENTER_BANK_NAME]",
+    "account_type": "Cheque Account",
+    "account_number": "[ENTER_ACCOUNT_NUMBER]",
+    "branch_code": "[ENTER_BRANCH_CODE]",
+    "payment_reference_prefix": "Quote/Invoice #"
+  },
+  "currency": "ZAR",
+  "vat_status": "Non-VAT vendor: no VAT charged",
+  "quote_validity_days": 14,
+  "number_formats": {
+    "quote": "Q-YYYY-NNN",
+    "job": "SC-XXX",
+    "invoice": "INV-YYYY-NNN"
+  },
+  "pricing": {
+    "minimum_workshop_charge_zar": 120,
+    "materials_margin_pct": 15,
+    "labour_rates_zar_per_hour": {
+      "standard_alterations": 200,
+      "specialist_curtains_cushions": 220,
+      "technical_roman_coastal_rush": 240,
+      "website_blended_estimate": 220
+    },
+    "consumables_tiers_zar": [35, 65, 95],
+    "travel_rate_zar_per_km": 4.95,
+    "deposit_rule": "100% materials + courier + consumables + travel + 50% labour",
+    "balance_rule": "remaining 50% labour on completion/installation"
+  },
+  "brand": {
+    "slate": "#1E3A4C",
+    "ochre": "#B86B35",
+    "cream": "#F8F6F1",
+    "green": "#1E8449",
+    "border": "#CBD5E1",
+    "ink": "#1E293B",
+    "muted": "#64748B",
+    "light": "#F1F5F9",
+    "logo_asset": "references/repo-sources/brand/stitchcraft-logo-black.png"
+  },
+  "terms": {
+    "validity_stock": "Quotations remain valid for 14 calendar days. Fabric and hardware availability are subject to supplier stock at the date the deposit clears.",
+    "deposit_gate": "Orders are confirmed upon cleared payment of 100% of sourced materials/courier/consumables/travel plus 50% of manufacturing labour. Custom-cut fabrics are non-refundable once cut.",
+    "final_payment": "The remaining 50% labour balance is payable via Instant EFT or cash upon collection or completion of on-site installation.",
+    "measurements": "Where StitchCraft SA conducts the site measure, we stand behind the fit 100%. Where items are manufactured strictly to client-supplied measurements without a site visit, alterations for size errors are billed at standard bench rates.",
+    "cmt": "Client-supplied fabrics are inspected at drop-off. StitchCraft SA cannot warrant pre-existing sun-rot, weaving flaws, off-grain patterns, dye-lot variations, or shrinkage.",
+    "workmanship": "Any genuine stitching or fitting snag reported within 14 days of handover is rectified promptly at no charge."
+  },
+  "popia": {
+    "marketing_opt_in_required": true,
+    "anonymised_ai_context_format": "Job SC-XXX, Town",
+    "opt_out_phrase": "Reply STOP to opt out"
+  }
+}

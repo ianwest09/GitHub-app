@@ -44,3 +44,10 @@ stitchcraft-sa/operations/StitchCraft_SA_Master_Operations_System.xlsx
 stitchcraft-sa/operations/StitchCraft_SA_Phone_Setup_and_AI_Prompts.pdf
 stitchcraft-sa/operations/StitchCraft_SA_Offline_Phone_Quoter.html
 stitchcraft-sa/operations/WhatsApp_Business_and_Paystack_Setup_Copy.md
+
+# Private client contact records: never publish
+private-client-records/
+
+# Private business bank details and final client documents: never publish
+private-business-records/
+private-deliverables/
