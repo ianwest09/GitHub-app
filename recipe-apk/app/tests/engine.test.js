@@ -42,20 +42,17 @@ test('expired rows are excluded', () => {
   assert.ok(storeEntries.every((e) => !isExpired(e, '2026-11-28')));
 });
 
-test('chicken: Woolworths 28 Nov price is the active verified boneless option', () => {
-  const line = SHOPPING_LINES.find((l) => l.matchKey === 'chicken-boneless');
+test('chicken espetada: PnP price is the active verified option', () => {
+  const line = SHOPPING_LINES.find((l) => l.matchKey === 'chicken-espetada');
   const r = compareLine(line, PRICE_ENTRIES, ctx);
-  // PnP catalogue expired 22 Nov; Woolworths 28 Nov listing is active.
-  assert.equal(r.selected.entry.store, 'woolworths');
-  assert.equal(r.selected.costCents, 22498); // 1.8 kg × R124.99/kg
-  // Catalogue entries are expired — re-check at the till.
-  const reasons = r.reasons.join(' ');
-  assert.match(reasons, /expired|re-check/i);
+  // PnP chicken espetada R119.99/kg; 5% Wednesday pensioner discount applies.
+  assert.equal(r.selected.entry.store, 'pnp');
+  assert.equal(r.selected.costCents, 20518); // 1.8 kg × R119.99/kg × 0.95 (Wed)
 });
 
-test('Spar frozen bone-in chicken is never substituted for boneless', () => {
+test('Spar frozen bone-in chicken is never substituted for espetadas', () => {
   const spar = PRICE_ENTRIES.find((e) => e.id === 'spar-chicken-frozen');
-  const line = SHOPPING_LINES.find((l) => l.matchKey === 'chicken-boneless');
+  const line = SHOPPING_LINES.find((l) => l.matchKey === 'chicken-espetada');
   assert.equal(usable(spar, line, ctx).ok, false);
 });
 

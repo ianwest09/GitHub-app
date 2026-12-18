@@ -58,7 +58,7 @@ const change = (sel, prop, value) => {
 // Home tab is now the first tab — verify it renders the menu.
 assert.match(view(), /Christmas Lunch/i);
 assert.match(view(), /The Menu/i);
-assert.match(view(), /Roast chicken/i);
+assert.match(view(), /espetada/i);
 console.log('✓ home tab renders');
 
 // Guest count selector is in the top bar.
@@ -95,13 +95,13 @@ for (const [t, needle] of [
   console.log(`✓ ${t} tab renders`);
 }
 
-// Recipes tab has all 16 dishes with prep/cook times and ingredient lists.
+// Recipes tab has all 17 dishes with prep/cook times and ingredient lists.
 click('#tabs button[data-tab="recipes"]');
 assert.match(view(), /Lemon.*herb white bean dip/);
 assert.match(view(), /Prep/);
 assert.match(view(), /Cook/);
 assert.match(view(), /Serves/);
-assert.match(view(), /roast chicken/i);
+assert.match(view(), /espetada/i);
 console.log('✓ recipes tab renders all dishes with prep/cook times');
 
 // Gammon, ice-cream bombe and coconut rice are now active dishes with prices and recipes.

@@ -103,6 +103,8 @@ export const PRICE_ENTRIES = [
   { id: 'pnp-olive-oil', store: 'pnp', matchKey: 'olive-oil', product: 'PnP Live Well Extra Virgin Olive Oil 500 ml', packQty: 1, packUnit: 'set', priceCents: 12699, unitCents: 12699, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/grocery', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R126.99 per 500ml. EV olive oil. Also 1L R199.99 on promo.' },
   { id: 'pnp-cherries', store: 'pnp', matchKey: 'fresh-cherries', product: 'PnP Cherries 300 g punnet', packQty: 0.3, packUnit: 'kg', priceCents: 7999, unitCents: 26663, validFrom: '2026-11-09', validTo: '2026-11-30', source: 'CATALOGUE', url: 'https://www.cataloguespecials.co.za/specials/pnp/pick-n-pay-hypermarket', promotion: true, loyalty: true, likeForLike: true, note: 'PnP Hypermarket special, 9–15 Nov 2026. R79.99 per 300g = R266.63/kg. Seasonal — check availability.' },
   { id: 'pnp-chicken-breast', store: 'pnp', matchKey: 'chicken-boneless', product: 'PnP Fresh Skinless Chicken Breast Fillets per kg', packQty: 1, packUnit: 'kg', priceCents: 7999, unitCents: 7999, validFrom: '2026-11-16', validTo: '2026-11-22', source: 'CATALOGUE', url: SOURCES.pnpCatalogue, promotion: true, loyalty: false, likeForLike: true, note: 'PnP Eastern Cape catalogue, 16–22 Nov 2026. R79.99/kg. EXPIRED — re-verify at till. Was the cheapest boneless option.' },
+  { id: 'pnp-chicken-espetada', store: 'pnp', matchKey: 'chicken-espetada', product: 'PnP Braai Chicken Espetada (Moroccan or Mediterranean marinade)', packQty: 0.9, packUnit: 'kg', priceCents: 10799, unitCents: 11999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/pnp-beef-espetada-p-kg/p/000000000000714323_EA', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R107.99 per pack (avg 900 g) = R119.99/kg. Pre-marinated skewers. Check label for alcohol/vinegar/sugar.' },
+  { id: 'pnp-beef-espetada', store: 'pnp', matchKey: 'beef-espetada', product: 'PnP Beef Espetada (plain, avg 1 kg)', packQty: 1, packUnit: 'kg', priceCents: 17999, unitCents: 17999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/pnp-beef-espetada-p-kg/p/000000000000714323_EA', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R179.99/kg, avg weight 1.0 kg. Plain beef skewers. Also available: Beef Rump Espetada Pepper & Garlic (check label). Avoid Tequila & Lemon marinade (contains alcohol).' },
 
   // Spar Eastern Cape specials, 23 Nov – 6 Dec 2026. Source: guzzle.co.za/spar.
   // Many Spar items are NOT like-for-like (bone-in chicken, white rice, sunflower oil).
@@ -129,7 +131,8 @@ export const MENU_PLACEHOLDERS = [];
 // lines show source details in notes but stay held from shopping and price entry.
 // clearancePending lines show previous quantities for review but stay held too.
 export const SHOPPING_LINES = [
-  { id: 'l01', name: 'Boneless chicken thighs / supremes', qty: 1.8, unit: 'kg', category: 'Meat & poultry', matchKey: 'chicken-boneless', flags: ['CHICKEN_ONLY'] },
+  { id: 'l01', name: 'PnP Braai Chicken Espetada (2 packs, ~1.8 kg)', qty: 1.8, unit: 'kg', category: 'Meat & poultry', matchKey: 'chicken-espetada', flags: ['CHICKEN_ONLY'] },
+  { id: 'l52', name: 'PnP Beef Espetada (~1 kg, plain or Pepper & Garlic)', qty: 1, unit: 'kg', category: 'Meat & poultry', matchKey: 'beef-espetada', flags: ['RED_MEAT_OK'], note: 'PnP R179.99/kg. Avoid Tequila & Lemon marinade (alcohol). Not for Guest B (chicken only).' },
   { id: 'l03', name: 'Baby potatoes', qty: 1.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'potatoes', bundleQ: true },
   { id: 'l04', name: 'Brown rice', qty: 0.4, unit: 'kg', category: 'Pantry', matchKey: 'brown-rice' },
   { id: 'l05', name: 'Brown / red lentils', qty: 0.2, unit: 'kg', category: 'Pantry', matchKey: 'lentils' },
@@ -187,11 +190,11 @@ export const DISHES = [
     { id: 's4', title: 'Shred fennel, slice cucumber & radish thin', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s1'], img: 'd3.jpg' },
     { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s4'], img: 'd3.jpg' },
   ]},
-  { id: 'd3', title: 'Roast chicken & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
-    { id: 's6', title: 'Preheat oven to 200 °C', resource: 'OVEN', durationMin: null, handsOn: false, deps: [] },
-    { id: 's7', title: 'Roast chicken (top shelf) & potatoes (below)', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s6'], img: 'd4.jpg' },
-    { id: 's8', title: 'Rest the chicken', resource: 'COUNTER', durationMin: null, handsOn: false, deps: ['s7'], img: 'd4.jpg' },
-    { id: 's9', title: 'Lemon & parsley gravy with cornflour slurry', resource: 'STOVETOP', durationMin: null, handsOn: true, deps: ['s7'], img: 'd5.jpg' },
+  { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
+    { id: 's6', title: 'Roast potatoes in oven at 200 °C', resource: 'OVEN', durationMin: null, handsOn: false, deps: [] },
+    { id: 's7', title: 'Grill chicken & beef espetadas on the braai', resource: 'BRAAI', durationMin: null, handsOn: true, deps: [], img: 'd4.jpg' },
+    { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: null, handsOn: false, deps: ['s7'], img: 'd4.jpg' },
+    { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: null, handsOn: true, deps: [], img: 'd5.jpg' },
   ]},
   { id: 'd4', title: 'Sides', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's10', title: 'Brown rice & lentil pilaf', resource: 'STOVETOP', durationMin: null, handsOn: true, deps: [], img: 'd7.jpg' },
@@ -211,12 +214,12 @@ export const RUN_SHEET = [
   { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the supplied ice-cream bombe recipe/labels and optional coconut rice pudding ingredient list; do not buy them yet; keep smoked gammon quantity/source/label pending; keep ice-cream crowd batch count, mix-in quantities and dietary clearance pending; check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
   { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon, dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding; pack kit.', phase: 'prep' },
   { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; DO NOT prepare ice-cream bombe, smoked gammon or optional coconut rice pudding — dietary clearance, labels, crowd batch count and mix-in quantities pending. If bombe is cleared, beat base, fold in cleared mix-ins, pack lined bowl, cover and freeze overnight; no numeric minutes entered; wash salad leaves; chill drinks.', phase: 'prep' },
-  { time: '09:30', task: 'Preheat oven to 200 °C. Chicken on top shelf, potatoes below. Oven batch 1.', phase: 'day' },
-  { time: '10:15', task: 'Chicken out to rest. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
-  { time: '10:45', task: 'Make gravy from pan juices, homemade stock and a cornflour slurry.', phase: 'day' },
+  { time: '09:30', task: 'Preheat oven to 200 °C. Potatoes in (oven batch 1). Prepare the braai or heat the grill for the espetadas.', phase: 'day' },
+  { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
+  { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
   { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
-  { time: '12:15', task: 'Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set the smoked gammon platter apart; extras sideboard at the far end. Hold dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding off the shared table until cleared. Keep cold dishes in the cooler.', phase: 'day' },
-  { time: '12:45', task: 'Slice chicken, pour gravy into a labelled jug, fill the drinks jugs.', phase: 'day' },
+  { time: '12:15', task: 'Grill chicken espetadas (10–12 min), then beef espetadas (8–10 min) — turn every 2–3 min, no char. Rest 5 min, slide off skewers onto warm platters. Dress salad with lemon. Put out platters, large-print labels, separate tongs for chicken and beef. Set the smoked gammon platter apart; extras sideboard at the far end.', phase: 'day' },
+  { time: '12:45', task: 'Arrange espetadas on platters with lemon wedges and rosemary. Pour gravy into a labelled jug, fill the drinks jugs.', phase: 'day' },
   { time: '13:00', task: 'Serve: salad, then main platters, then cleared desserts. Hold dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding until labels, Host A/dietitian clearance and dietary clearance are supplied. You do the clearing.', phase: 'day' },
 ];
 
@@ -288,39 +291,41 @@ export const RECIPES = [
     notes: 'No vinegar, mustard or honey.',
   },
   {
-    id: 'r4', name: 'Rosemary, lemon & garlic roast chicken', course: 'Main', img: 'd4.jpg',
-    serves: 10, prepMin: 15, cookMin: 40,
+    id: 'r4', name: 'Pick n Pay chicken espetadas', course: 'Main', img: 'd4.jpg',
+    serves: 10, prepMin: 10, cookMin: 12,
     ingredients: [
-      '10 boneless chicken thighs or supremes (~180 g each = ~1.8 kg)',
-      '2 lemons (1 juiced, 1 sliced)', '6 garlic cloves (crushed)',
-      '3–4 sprigs rosemary (chopped)', '~60 ml olive oil',
+      '2 packs PnP Braai Chicken Espetada (~900 g each = ~1.8 kg total)',
+      '~40 ml olive oil (for basting)',
+      '2 lemons (cut into wedges for serving)',
+      '2 sprigs rosemary (for garnish)',
       'Sea salt & black pepper',
     ],
     method: [
-      'Heat oven to 200 °C. Combine olive oil, lemon juice, crushed garlic, rosemary, salt and pepper.',
-      'Toss the boneless chicken in the marinade; rest 20–30 min if time allows.',
-      'Arrange in a roasting tray (top shelf); tuck lemon slices and rosemary sprigs between pieces.',
-      'Roast ~35–40 min until cooked through and juices run clear — no charred edges (cover with foil if browning too fast).',
-      'Rest 10 min before slicing. Reserve pan juices for the gravy.',
+      'Check the marinade label carefully — avoid any containing alcohol, vinegar or added sugar. The Mediterranean (sundried tomato) or Moroccan (apricot) variants are suitable if the label is clean.',
+      'Light the braai or heat the grill to medium-high. Brush the espetadas lightly with olive oil.',
+      'Grill 10–12 min, turning every 2–3 min, until cooked through and golden — no charred edges (move to a cooler spot if browning too fast).',
+      'Rest 5 min. Slide the chicken off the skewers onto a warm platter for easy serving.',
+      'Garnish with rosemary sprigs and lemon wedges. Serve with the tomato relish and gravy alongside.',
     ],
-    notes: 'No butter, no sugar glaze, no wine, no stock cubes. Verified cost: R143.98 at PnP.',
+    notes: 'Pre-marinated skewers from Pick n Pay, R119.99/kg. No butter, no sugar glaze, no wine. Check marinade label for alcohol/vinegar/sugar — Host A friendly only if label is clean. Remove from skewers before serving so both hosts can eat easily.',
   },
   {
-    id: 'r5', name: 'Lemon & parsley pan gravy', course: 'Main', img: 'd5.jpg',
+    id: 'r5', name: 'Lemon & parsley gravy', course: 'Main', img: 'd5.jpg',
     serves: 10, prepMin: 5, cookMin: 10,
     ingredients: [
-      'Pan juices from the chicken', '~400 ml homemade chicken stock',
+      '~500 ml homemade chicken or vegetable stock',
       '1 lemon (juice + zest)', 'Small bunch parsley (chopped)',
       '1–2 tbsp cornflour (Maizena)', 'Cold water',
+      'Olive oil (1 tbsp)',
     ],
     method: [
-      'Drain excess fat from the chicken roasting tray; keep the juices and browned bits.',
-      'Set the tray on the hob, add hot homemade stock and scrape up the bits.',
+      'Heat a tablespoon of olive oil in a saucepan; add a squeeze of lemon juice to deglaze.',
+      'Pour in hot homemade stock (no cubes); bring to a gentle simmer.',
       'Simmer and reduce by a third; add lemon juice and zest.',
       'Slake cornflour with cold water; whisk in slowly until thickened to coating consistency.',
-      'Finish with chopped parsley; pour into a labelled jug.',
+      'Finish with chopped parsley; pour into a labelled jug. Serve alongside the espetadas.',
     ],
-    notes: 'No flour, yeast extract, wine or cream.',
+    notes: 'No pan juices needed — espetadas are grilled, not roasted. Stock-based gravy. No flour, yeast extract, wine or cream.',
   },
   {
     id: 'r6', name: 'Olive oil & rosemary roast baby potatoes', course: 'Main', img: 'd6.jpg',
@@ -499,5 +504,23 @@ export const RECIPES = [
       'Keep on the sideboard at the far end. Contains sugar/wheat/dairy — not for Host A.',
     ],
     notes: 'If homemade: replace all alcohol with strong rooibos or orange juice, use butter (not suet).',
+  },
+  {
+    id: 'r19', name: 'Pick n Pay beef espetadas', course: 'Main', img: 'd12.jpg',
+    serves: 9, prepMin: 5, cookMin: 10,
+    ingredients: [
+      '1 pack PnP Beef Espetada (~1 kg, plain or Pepper & Garlic — NOT Tequila & Lemon)',
+      '~30 ml olive oil (for basting)',
+      'Sea salt & black pepper',
+      'Lemon wedges for serving',
+    ],
+    method: [
+      'Check the label — avoid the Tequila & Lemon marinade (contains alcohol). Plain beef espetada or Pepper & Garlic are alcohol-free.',
+      'Light the braai or heat the grill to medium-high. Brush the espetadas with olive oil and season.',
+      'Grill 8–10 min for medium, turning every 2 min, until done to preference — do not char.',
+      'Rest 5 min. Slide the beef off the skewers onto a warm platter; slice thinly if the pieces are large.',
+      'Serve with lemon wedges, the tomato relish, and the same sides as the chicken espetadas.',
+    ],
+    notes: 'PnP Beef Espetada R179.99/kg. Red meat — not for Guest B (chicken only). Avoid Tequila & Lemon marinade (alcohol). Separate tongs from the chicken espetadas.',
   },
 ];

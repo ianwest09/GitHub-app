@@ -79,7 +79,7 @@ COURSES = [
         ("r3", "Chilled fennel, cucumber & avocado salad", "d3.jpg"),
     ]),
     ("Main", [
-        ("r4", "Rosemary, lemon & garlic roast chicken", "d4.jpg"),
+        ("r4", "Pick n Pay chicken espetadas", "d4.jpg"),
         ("r5", "Lemon & parsley pan gravy", "d5.jpg"),
         ("r6", "Olive oil & rosemary roast baby potatoes", "d6.jpg"),
         ("r7", "Brown rice & lentil pilaf", "d7.jpg"),
@@ -89,6 +89,7 @@ COURSES = [
         ("r11", "Fresh tomato, roast pepper & basil relish", "d11.jpg"),
 
         ("r14", "Smoked gammon", "d14.jpg"),
+        ("r19", "Pick n Pay beef espetadas", "d12.jpg"),
     ]),
     ("Separate platter", [
         ("r16", "Homemade ice-cream bombe with fresh cherries", "d15.jpg"),
@@ -132,28 +133,28 @@ RECIPES = {
             "Dress the leaves with lemon juice and olive oil; season. Fold in fennel, cucumber, radish and avocado gently.",
             "Finish with dill/parsley and ground sunflower seeds. Keep chilled until serving."],
         notes="No vinegar, mustard or honey."),
-    "r4": dict(name="Rosemary, lemon & garlic roast chicken", course="Main", img="d4.jpg",
-        serves=10, prep=15, cook=40,
-        ingredients=["10 boneless chicken thighs or supremes (~180 g each = ~1.8 kg)",
-            "2 lemons (1 juiced, 1 sliced)", "6 garlic cloves (crushed)",
-            "3–4 sprigs rosemary (chopped)", "~60 ml olive oil", "Sea salt & black pepper"],
-        method=["Heat oven to 200 °C. Combine olive oil, lemon juice, crushed garlic, rosemary, salt and pepper.",
-            "Toss the boneless chicken in the marinade; rest 20–30 min if time allows.",
-            "Arrange in a roasting tray (top shelf); tuck lemon slices and rosemary sprigs between pieces.",
-            "Roast ~35–40 min until cooked through and juices run clear — no charred edges (cover with foil if browning too fast).",
-            "Rest 10 min before slicing. Reserve pan juices for the gravy."],
-        notes="No butter, no sugar glaze, no wine, no stock cubes. Verified cost: R143.98 at PnP."),
-    "r5": dict(name="Lemon & parsley pan gravy", course="Main", img="d5.jpg",
+    "r4": dict(name="Pick n Pay chicken espetadas", course="Main", img="d4.jpg",
+        serves=10, prep=10, cook=12,
+        ingredients=["2 packs PnP Braai Chicken Espetada (~900 g each = ~1.8 kg total)",
+            "~40 ml olive oil (for basting)", "2 lemons (cut into wedges for serving)",
+            "2 sprigs rosemary (for garnish)", "Sea salt & black pepper"],
+        method=["Check the marinade label carefully — avoid any containing alcohol, vinegar or added sugar. The Mediterranean (sundried tomato) or Moroccan (apricot) variants are suitable if the label is clean.",
+            "Light the braai or heat the grill to medium-high. Brush the espetadas lightly with olive oil.",
+            "Grill 10–12 min, turning every 2–3 min, until cooked through and golden — no charred edges (move to a cooler spot if browning too fast).",
+            "Rest 5 min. Slide the chicken off the skewers onto a warm platter for easy serving.",
+            "Garnish with rosemary sprigs and lemon wedges. Serve with the tomato relish and gravy alongside."],
+        notes="Pre-marinated skewers from Pick n Pay, R119.99/kg. No butter, no sugar glaze, no wine. Check marinade label for alcohol/vinegar/sugar. Remove from skewers before serving."),
+    "r5": dict(name="Lemon & parsley gravy", course="Main", img="d5.jpg",
         serves=10, prep=5, cook=10,
-        ingredients=["Pan juices from the chicken", "~400 ml homemade chicken stock",
+        ingredients=["~500 ml homemade chicken or vegetable stock",
             "1 lemon (juice + zest)", "Small bunch parsley (chopped)",
-            "1–2 tbsp cornflour (Maizena)", "Cold water"],
-        method=["Drain excess fat from the chicken roasting tray; keep the juices and browned bits.",
-            "Set the tray on the hob, add hot homemade stock and scrape up the bits.",
+            "1–2 tbsp cornflour (Maizena)", "Cold water", "Olive oil (1 tbsp)"],
+        method=["Heat a tablespoon of olive oil in a saucepan; add a squeeze of lemon juice to deglaze.",
+            "Pour in hot homemade stock (no cubes); bring to a gentle simmer.",
             "Simmer and reduce by a third; add lemon juice and zest.",
             "Slake cornflour with cold water; whisk in slowly until thickened to coating consistency.",
-            "Finish with chopped parsley; pour into a labelled jug."],
-        notes="No flour, yeast extract, wine or cream."),
+            "Finish with chopped parsley; pour into a labelled jug. Serve alongside the espetadas."],
+        notes="No pan juices needed — espetadas are grilled, not roasted. Stock-based gravy. No flour, yeast extract, wine or cream."),
     "r6": dict(name="Olive oil & rosemary roast baby potatoes", course="Main", img="d6.jpg",
         serves=10, prep=10, cook=35,
         ingredients=["1.5 kg baby potatoes", "3 sprigs rosemary", "~50 ml olive oil",
@@ -261,11 +262,23 @@ RECIPES = {
         method=["Confirm the label for alcohol. Warm gently and serve with custard.",
             "Keep on the sideboard at the far end. Contains sugar/wheat/dairy — not for Host A."],
         notes="If homemade: replace all alcohol with strong rooibos or orange juice, use butter (not suet)."),
+    "r19": dict(name="Pick n Pay beef espetadas", course="Main", img="d12.jpg",
+        serves=9, prep=5, cook=10,
+        ingredients=["1 pack PnP Beef Espetada (~1 kg, plain or Pepper & Garlic — NOT Tequila & Lemon)",
+            "~30 ml olive oil (for basting)", "Sea salt & black pepper",
+            "Lemon wedges for serving"],
+        method=["Check the label — avoid the Tequila & Lemon marinade (contains alcohol). Plain beef espetada or Pepper & Garlic are alcohol-free.",
+            "Light the braai or heat the grill to medium-high. Brush the espetadas with olive oil and season.",
+            "Grill 8–10 min for medium, turning every 2 min, until done to preference — do not char.",
+            "Rest 5 min. Slide the beef off the skewers onto a warm platter; slice thinly if the pieces are large.",
+            "Serve with lemon wedges, the tomato relish, and the same sides as the chicken espetadas."],
+        notes="PnP Beef Espetada R179.99/kg. Red meat — not for Guest B (chicken only). Avoid Tequila & Lemon marinade (alcohol). Separate tongs from the chicken espetadas."),
 }
 
 SHOPPING = [
     ("Meat & poultry", [
-        ("Boneless chicken thighs / supremes", "1.8 kg"),
+        ("PnP Braai Chicken Espetada (2 packs)", "1.8 kg"),
+        ("PnP Beef Espetada (~1 kg)", "1 kg"),
         ("Smoked gammon joint (~2 kg)", "2 kg"),
     ]),
     ("Fruit & veg", [
@@ -316,11 +329,11 @@ RUN_SHEET = [
     ("A week ahead", "Buy specialty items; confirm Host A's list with her dietitian; check both hosts' diets & the alcohol-free plan.", "prep"),
     ("Two days ahead", "Check every label (pudding, mustard, rice cakes, vanilla, cream, condensed milk, pecans); write large-print cards; pack kit.", "prep"),
     ("Day before", "Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free pudding; wash salad leaves; chill drinks.", "prep"),
-    ("09:30", "Preheat oven to 200 °C. Chicken on top shelf, potatoes below. Oven batch 1.", "day"),
-    ("10:15", "Chicken out to rest. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.", "day"),
-    ("10:45", "Make gravy from pan juices, homemade stock and a cornflour slurry.", "day"),
+    ("09:30", "Preheat oven to 200 °C. Potatoes in (oven batch 1). Prepare the braai or heat the grill for the espetadas.", "day"),
+    ("10:15", "Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.", "day"),
+    ("10:45", "Make the stock-based lemon & parsley gravy. Keep warm.", "day"),
     ("11:30", "Vegetables out; warm the pears briefly if you like. Prepare/slice gammon last on its own board/knife/tongs.", "day"),
-    ("12:15", "Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set the gammon platter apart; extras sideboard at the far end.", "day"),
+    ("12:15", "Grill chicken espetadas (10–12 min), then beef espetadas (8–10 min) — turn every 2–3 min, no char. Rest 5 min, slide off skewers onto warm platters. Dress salad with lemon. Put out platters, labels, separate tongs for chicken and beef. Set the gammon platter apart; extras sideboard at the far end.", "day"),
     ("12:45", "Slice chicken, pour gravy into a labelled jug, fill the drinks jugs.", "day"),
     ("13:00", "Serve: salad, then main platters, then desserts. Keep cold dishes in the cooler.", "day"),
 ]
@@ -425,7 +438,7 @@ def cover_page(pdf):
     pdf.line(18, 55, 192, 55)
 
     # stats row — three cards
-    stats = [("16", "Recipes"), ("43", "Shopping items"), ("R 1 100+", "Est. cost")]
+    stats = [("17", "Recipes"), ("46", "Shopping items"), ("R 2 000+", "Est. cost")]
     cw, gap = 56, 8
     sx = (210 - (cw * 3 + gap * 2)) / 2
     for i, (big, small) in enumerate(stats):
