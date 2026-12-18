@@ -95,7 +95,7 @@ for (const [t, needle] of [
   console.log(`✓ ${t} tab renders`);
 }
 
-// Recipes tab has all 18 dishes with prep/cook times and ingredient lists.
+// Recipes tab has all 16 dishes with prep/cook times and ingredient lists.
 click('#tabs button[data-tab="recipes"]');
 assert.match(view(), /Lemon.*herb white bean dip/);
 assert.match(view(), /Prep/);

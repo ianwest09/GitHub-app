@@ -141,7 +141,7 @@ jobs:
 
           ### What's in this build
           - Home page with warm buffet-card design (matches the PDF template)
-          - 18-dish menu with full recipes and ingredients
+          - 16-dish menu with full recipes and ingredients (tongue removed)
           - Editable shopping list with price comparison (Woolworths, Pick n Pay, Spar)
           - Guest count scaling (1–40 diners)
           - Loyalty cards & Wednesday pensioners discount

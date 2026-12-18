@@ -130,7 +130,6 @@ export const MENU_PLACEHOLDERS = [];
 // clearancePending lines show previous quantities for review but stay held too.
 export const SHOPPING_LINES = [
   { id: 'l01', name: 'Boneless chicken thighs / supremes', qty: 1.8, unit: 'kg', category: 'Meat & poultry', matchKey: 'chicken-boneless', flags: ['CHICKEN_ONLY'] },
-  { id: 'l02', name: 'Beef / ox tongue (ordered ahead)', qty: 1.5, unit: 'kg', category: 'Meat & poultry', matchKey: 'tongue', flags: ['TONGUE_FOR_THREE', 'RED_MEAT_OK'], note: 'No verified price at any shop — order from butcher, enter till-slip price.' },
   { id: 'l03', name: 'Baby potatoes', qty: 1.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'potatoes', bundleQ: true },
   { id: 'l04', name: 'Brown rice', qty: 0.4, unit: 'kg', category: 'Pantry', matchKey: 'brown-rice' },
   { id: 'l05', name: 'Brown / red lentils', qty: 0.2, unit: 'kg', category: 'Pantry', matchKey: 'lentils' },
@@ -162,7 +161,7 @@ export const SHOPPING_LINES = [
   { id: 'l36', name: 'Fresh herbs (rosemary, thyme, parsley, dill, mint)', qty: 1, unit: 'bundle', category: 'Herbs', matchKey: 'herbs' },
   { id: 'l37', name: 'Rooibos, mint, decaf coffee, sparkling water, granadilla & lime', qty: 1, unit: 'set', category: 'Drinks', matchKey: 'drinks' },
   { id: 'l38', name: 'Olive oil, cinnamon, nutmeg, pepper, sea salt', qty: 1, unit: 'set', category: 'Pantry', matchKey: 'olive-oil' },
-  { id: 'l39', name: 'Cooler + ice packs, large-print labels, separate boards/knives/tongs', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Separate boards, knives and tongs for the tongue and smoked gammon platters.' },
+  { id: 'l39', name: 'Cooler + ice packs, large-print labels, separate boards/knives/tongs', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Separate boards, knives and tongs for the smoked gammon platter.' },
   { id: 'l40', name: 'Smoked gammon joint (~2 kg)', qty: 2, unit: 'kg', category: 'Meat & poultry', matchKey: 'gammon', flags: ['SEPARATE_PLATTER', 'NOT_HOST_A_GUEST_B'], note: 'Spar Port Alfred R89.99/kg (23 Nov–6 Dec). Not for Host A or Guest B. Separate platter, board, knife and tongs.' },
   { id: 'l41', name: 'Heavy whipping cream (for ice-cream bombe)', qty: 0.6, unit: 'L', category: 'Dairy', matchKey: 'cream', flags: ['NOT_HOST_A'], note: 'Woolworths. Contains dairy. Not for Host A.' },
   { id: 'l42', name: 'Coconut milk (for coconut rice pudding)', qty: 0.8, unit: 'L', category: 'Pantry', matchKey: 'coconut-milk' },
@@ -201,11 +200,7 @@ export const DISHES = [
     { id: 's13', title: 'Mushroom, leek & celery stuffing bake (batch 2)', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], img: 'd10.jpg' },
     { id: 's14', title: 'Tomato, roast pepper & basil relish', resource: 'COUNTER', durationMin: null, handsOn: true, deps: [], img: 'd11.jpg' },
   ]},
-  { id: 'd5', title: 'Tongue — for three (separate platter)', dietary: ['TONGUE_FOR_THREE', 'RED_MEAT_OK', 'ALCOHOL_FREE'], steps: [
-    { id: 's15', title: 'Slow-poach the ox tongue (no wine, no vinegar brine)', resource: 'STOVETOP', durationMin: 240, handsOn: false, deps: [], note: 'MENU.md: "poached for about 4 hours" — explicit.', img: 'd12.jpg' },
-    { id: 's16', title: 'Peel and slice paper-thin on its own board', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s15'], img: 'd12.jpg' },
-    { id: 's17', title: 'Parsley, lemon & olive oil salsa', resource: 'COUNTER', durationMin: null, handsOn: true, deps: [], img: 'd13.jpg' },
-  ]},
+
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], note: 'Documented shared-safe dessert; ice-cream bombe recipe is supplied but dietary-clearance-pending; coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
   ]},
@@ -213,14 +208,14 @@ export const DISHES = [
 
 // Explicit clock times from MENU.md's one-cook schedule. No invented durations.
 export const RUN_SHEET = [
-  { time: 'A week ahead', task: 'Order the tongue; buy specialty items; confirm Host A’s list with her dietitian, including the supplied ice-cream bombe recipe/labels and optional coconut rice pudding ingredient list; do not buy them yet; keep smoked gammon quantity/source/label pending; keep ice-cream crowd batch count, mix-in quantities and dietary clearance pending; check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
-  { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the tongue, smoked gammon, dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding; pack kit.', phase: 'prep' },
-  { time: 'Day before', task: 'Poach tongue ~4 h; make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; DO NOT prepare ice-cream bombe, smoked gammon or optional coconut rice pudding — dietary clearance, labels, crowd batch count and mix-in quantities pending. If bombe is cleared, beat base, fold in cleared mix-ins, pack lined bowl, cover and freeze overnight; no numeric minutes entered; wash salad leaves; chill drinks.', phase: 'prep' },
+  { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the supplied ice-cream bombe recipe/labels and optional coconut rice pudding ingredient list; do not buy them yet; keep smoked gammon quantity/source/label pending; keep ice-cream crowd batch count, mix-in quantities and dietary clearance pending; check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
+  { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon, dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding; pack kit.', phase: 'prep' },
+  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; DO NOT prepare ice-cream bombe, smoked gammon or optional coconut rice pudding — dietary clearance, labels, crowd batch count and mix-in quantities pending. If bombe is cleared, beat base, fold in cleared mix-ins, pack lined bowl, cover and freeze overnight; no numeric minutes entered; wash salad leaves; chill drinks.', phase: 'prep' },
   { time: '09:30', task: 'Preheat oven to 200 °C. Chicken on top shelf, potatoes below. Oven batch 1.', phase: 'day' },
   { time: '10:15', task: 'Chicken out to rest. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make gravy from pan juices, homemade stock and a cornflour slurry.', phase: 'day' },
-  { time: '11:30', task: 'Vegetables out; slice tongue paper-thin on its own board/knife; warm in its own pan. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
-  { time: '12:15', task: 'Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set tongue and smoked gammon platters apart; extras sideboard at the far end. Hold dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding off the shared table until cleared. Keep cold dishes in the cooler.', phase: 'day' },
+  { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
+  { time: '12:15', task: 'Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set the smoked gammon platter apart; extras sideboard at the far end. Hold dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding off the shared table until cleared. Keep cold dishes in the cooler.', phase: 'day' },
   { time: '12:45', task: 'Slice chicken, pour gravy into a labelled jug, fill the drinks jugs.', phase: 'day' },
   { time: '13:00', task: 'Serve: salad, then main platters, then cleared desserts. Hold dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding until labels, Host A/dietitian clearance and dietary clearance are supplied. You do the clearing.', phase: 'day' },
 ];
@@ -415,34 +410,6 @@ export const RECIPES = [
       'Tear in basil; season. Serve at room temperature as the sugar-free, vinegar-free stand-in for cranberry sauce.',
     ],
     notes: 'No sugar, no vinegar.',
-  },
-  {
-    id: 'r12', name: 'Slow-poached beef/ox tongue', course: 'Separate platter (for 3)', img: 'd12.jpg',
-    serves: 3, prepMin: 10, cookMin: 240,
-    ingredients: [
-      '1 large beef/ox tongue (~1.5 kg)', '2 bay leaves', '1 tsp peppercorns',
-      '1 onion', '2 celery sticks', 'Water',
-    ],
-    method: [
-      'Order from the butcher a week ahead. Place tongue in a deep pot with bay, peppercorns, onion and celery; cover with water.',
-      'Bring to a gentle simmer; poach about 4 hours until tender (no wine, no vinegar brine).',
-      'Cool slightly; peel off the outer skin. Refrigerate in its own sealed container overnight.',
-      'On the day, slice paper-thin on its own board with its own knife; warm gently in its own pan.',
-    ],
-    notes: 'Own platter, own tongs — never touches shared dishes or shared spoons. Separate from chicken-only guest.',
-  },
-  {
-    id: 'r13', name: 'Parsley, lemon & olive oil salsa', course: 'Separate platter (for 3)', img: 'd13.jpg',
-    serves: 3, prepMin: 5, cookMin: 0,
-    ingredients: [
-      '1 small bunch parsley', '1 lemon (zest + juice)', '1 garlic clove',
-      'Olive oil', 'Sea salt',
-    ],
-    method: [
-      'Finely chop parsley and garlic; combine with lemon zest and juice and enough olive oil to make a loose salsa.',
-      'Season. Travels with the tongue platter only.',
-    ],
-    notes: 'No vinegar, no mustard, no brined capers.',
   },
   {
     id: 'r14', name: 'Smoked gammon', course: 'Separate platter', img: 'd14.jpg',

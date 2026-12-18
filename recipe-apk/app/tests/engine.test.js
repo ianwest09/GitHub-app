@@ -102,8 +102,7 @@ test('basket shows coverage and a PARTIAL total, never a final one', () => {
   assert.equal(r.complete, false);
   // Most lines now have Woolworths prices (28 Nov); held items still missing.
   assert.ok(r.coverage > 0.5);
-  assert.ok(r.missing.some((l) => l.matchKey === 'tongue'));
-  // Held items (gammon, ice-cream bombe, coconut rice) remain unpriced.
+  // Beef/ox tongue removed from menu; remaining unpriced items are held/kit.
   assert.ok(r.missing.length > 0);
   assert.ok(r.totalCents > 100000); // over R1000 with Woolworths prices
 });
@@ -211,10 +210,10 @@ test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
 
 test('schedule: missing durations are reported, explicit ones are scheduled', () => {
   const r = schedule(DISHES, 780);
-  assert.equal(r.scheduled.length, 1); // only the 4-hour tongue poach has an explicit duration
-  assert.equal(r.scheduled[0].durationMin, 240);
-  assert.equal(r.scheduled[0].start, 540); // 09:00, 4 h before 13:00
-  assert.ok(r.untimed.length > 15);
+  // Tongue (the only step with an explicit 240-min duration) has been removed;
+  // all remaining steps need "Set time" input.
+  assert.equal(r.scheduled.length, 0);
+  assert.ok(r.untimed.length > 10);
   assert.ok(r.warnings.some((w) => /Set time/.test(w)));
 });
 

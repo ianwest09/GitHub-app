@@ -208,7 +208,7 @@ function renderRun() {
     <div class="rule"></div>
 
     <div class="banner info"><strong>The documented 09:30 → 13:00 run sheet</strong>
-      One cook, one oven in two batches, alcohol-free, tongue for three and smoked gammon on separate platters; the ice-cream bombe recipe is supplied but dietary-clearance-pending, and coconut rice pudding is clearance-pending.</div>
+      One cook, one oven in two batches, alcohol-free, smoked gammon on a separate platter; the ice-cream bombe recipe is supplied but dietary-clearance-pending, and coconut rice pudding is clearance-pending.</div>
     <div class="card"><ul class="tl">${runSheet}</ul></div>
 
     <div class="card"><h3>Menu options / placeholders — not cleared yet</h3>
@@ -227,7 +227,7 @@ function renderRun() {
       <tbody>${schedRows}</tbody></table></div>
       ${r.warnings.length ? `<h4>Assumptions &amp; conflicts</h4><ul class="small">${r.warnings.slice(0, 8).map((w) => `<li>${esc(w)}</li>`).join('')}${r.warnings.length > 8 ? `<li>…and ${r.warnings.length - 8} more “Set time” items</li>` : ''}</ul>` : ''}
       <div class="banner warn" style="margin-top:12px"><strong>${r.freeMinutes > 0 ? `You are free for ${r.freeMinutes} min before serving` : 'Timeline reaches the serve time'}</strong>
-        Only the 4-hour tongue poach has an explicit duration in MENU.md; everything else needs your input.</div>
+        No step currently has an explicit duration in MENU.md; everything needs your input.</div>
     </div>
 
     <div class="card">
@@ -329,7 +329,7 @@ function renderCook() {
       <div class="timers" id="timers-box"></div>
     </div>
     <div class="banner info"><strong>Dietary guardrails</strong>
-      Alcohol-free table for all ten. Tongue and smoked gammon each have their own board, knife and tongs — prep last, wash hands, change utensils, and never pass shared gravy over either platter. Smoked gammon is not for Host A or Guest B. The ice-cream bombe recipe is supplied but dietary clearance is pending, and coconut rice pudding is Host A clearance-pending; neither is served until cleared.
+      Alcohol-free table for all ten. Smoked gammon has its own board, knife and tongs — prep last, wash hands, change utensils, and never pass shared gravy over its platter. Smoked gammon is not for Host A or Guest B. The ice-cream bombe recipe is supplied but dietary clearance is pending, and coconut rice pudding is Host A clearance-pending; neither is served until cleared.
       Nuts and seeds are finely chopped; both hosts in their 80s, including Host A, get boneless chicken and tender vegetables.</div>`;
   paintTimers();
   ensureTimerClock();
@@ -646,7 +646,7 @@ function renderMore() {
       <div class="banner bad" style="margin-top:12px"><strong>Excluded from the alcohol-free table</strong>
         PnP Brandy Pudding and PnP Brandy Christmas Fruit Cake are flagged and never suggested. No wine, beer or vanilla extract anywhere.</div>
       <div class="banner info"><strong>Shared table is safe for all ten</strong>
-        No sugar, yeast, wheat, dairy, vinegar, alcohol or charred cooking. Cinnamon-baked pears remain the documented shared-safe dessert; the ice-cream bombe is held back until its supplied recipe's dairy, sugar, fruit-mince, glacé-cherry and other labels are cleared, and optional coconut rice pudding is held back until Host A/dietitian clearance. Tongue is red meat at the table — fine — but only three people eat it, so it has its own board, knife, tongs and label.</div>
+        No sugar, yeast, wheat, dairy, vinegar, alcohol or charred cooking. Cinnamon-baked pears remain the documented shared-safe dessert; the ice-cream bombe is held back until its supplied recipe's dairy, sugar, fruit-mince, glacé-cherry and other labels are cleared, and optional coconut rice pudding is held back until Host A/dietitian clearance. </div>
       <div class="banner warn"><strong>Three menu items are not cleared</strong>
         Smoked gammon is a separate cured-pork platter with its own board, knife and tongs, not for Host A or Guest B. The ice-cream bombe recipe is supplied, with no invented crowd batch count, mix-in quantities, numeric "overnight" minutes, prices or dietary claims; dairy, sugar, fruit-mince/alcohol/suet and glacé-cherry label risks remain. Coconut rice pudding is an optional candidate whose previous ingredient list is for Host A review only; it is not a safety claim and is not served until cleared.</div>
     </div>
@@ -732,7 +732,6 @@ function printCards() {
     ${dishesHtml}
     <h2>Large-print dish labels</h2>
     <div class="label">SHARED — SAFE FOR ALL<small>No sugar · no yeast · no wheat · no dairy · no vinegar · alcohol-free</small></div>
-    <div class="label">TONGUE — FOR 3<small>Own board, own knife, own tongs</small></div>
     <div class="label">SMOKED GAMMON — NOT FOR HOST A OR GUEST B<small>Own board, own knife, own tongs · quantity/preparation pending</small></div>
     <div class="label">ICE-CREAM BOMBE — DIETARY CLEARANCE PENDING<small>Recipe supplied · check dairy/sugar/fruit-mince/glacé-cherry labels · do not serve until cleared</small></div>
     <div class="label">COCONUT RICE PUDDING — HOST A CLEARANCE PENDING<small>Previous ingredient list for review only · do not serve until cleared</small></div>

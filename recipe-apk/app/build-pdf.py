@@ -87,8 +87,7 @@ COURSES = [
         ("r9", "Roasted green beans, baby carrots & courgettes", "d9.jpg"),
         ("r10", "Mushroom, leek & celery “stuffing” bake", "d10.jpg"),
         ("r11", "Fresh tomato, roast pepper & basil relish", "d11.jpg"),
-        ("r12", "Slow-poached beef / ox tongue", "d12.jpg"),
-        ("r13", "Parsley, lemon & olive oil salsa", "d13.jpg"),
+
         ("r14", "Smoked gammon", "d14.jpg"),
     ]),
     ("Separate platter", [
@@ -208,22 +207,6 @@ RECIPES = {
             "Add tomatoes; simmer gently ~20 min until jammy but unsweetened. Fold in roasted peppers.",
             "Tear in basil; season. Serve at room temperature as the sugar-free, vinegar-free stand-in for cranberry sauce."],
         notes="No sugar, no vinegar."),
-    "r12": dict(name="Slow-poached beef / ox tongue", course="Separate platter (for 3)", img="d12.jpg",
-        serves=3, prep=10, cook=240,
-        ingredients=["1 large beef/ox tongue (~1.5 kg)", "2 bay leaves", "1 tsp peppercorns",
-            "1 onion", "2 celery sticks", "Water"],
-        method=["Order from the butcher a week ahead. Place tongue in a deep pot with bay, peppercorns, onion and celery; cover with water.",
-            "Bring to a gentle simmer; poach about 4 hours until tender (no wine, no vinegar brine).",
-            "Cool slightly; peel off the outer skin. Refrigerate in its own sealed container overnight.",
-            "On the day, slice paper-thin on its own board with its own knife; warm gently in its own pan."],
-        notes="Own platter, own tongs — never touches shared dishes or shared spoons. Separate from chicken-only guest."),
-    "r13": dict(name="Parsley, lemon & olive oil salsa", course="Separate platter (for 3)", img="d13.jpg",
-        serves=3, prep=5, cook=0,
-        ingredients=["1 small bunch parsley", "1 lemon (zest + juice)", "1 garlic clove",
-            "Olive oil", "Sea salt"],
-        method=["Finely chop parsley and garlic; combine with lemon zest and juice and enough olive oil to make a loose salsa.",
-            "Season. Travels with the tongue platter only."],
-        notes="No vinegar, no mustard, no brined capers."),
     "r14": dict(name="Smoked gammon", course="Separate platter", img="d14.jpg",
         serves=9, prep=15, cook=90,
         ingredients=["1 smoked gammon joint (~2 kg, boneless)", "1 onion, halved", "10 cloves",
@@ -283,7 +266,6 @@ RECIPES = {
 SHOPPING = [
     ("Meat & poultry", [
         ("Boneless chicken thighs / supremes", "1.8 kg"),
-        ("Beef / ox tongue (ordered ahead)", "1.5 kg"),
         ("Smoked gammon joint (~2 kg)", "2 kg"),
     ]),
     ("Fruit & veg", [
@@ -331,14 +313,14 @@ SHOPPING = [
 ]
 
 RUN_SHEET = [
-    ("A week ahead", "Order the tongue; buy specialty items; confirm Host A's list with her dietitian; check both hosts' diets & the alcohol-free plan.", "prep"),
+    ("A week ahead", "Buy specialty items; confirm Host A's list with her dietitian; check both hosts' diets & the alcohol-free plan.", "prep"),
     ("Two days ahead", "Check every label (pudding, mustard, rice cakes, vanilla, cream, condensed milk, pecans); write large-print cards; pack kit.", "prep"),
-    ("Day before", "Poach tongue ~4 h; make stocks; dip & relish; chop nuts; bake pears; make alcohol-free pudding; wash salad leaves; chill drinks.", "prep"),
+    ("Day before", "Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free pudding; wash salad leaves; chill drinks.", "prep"),
     ("09:30", "Preheat oven to 200 °C. Chicken on top shelf, potatoes below. Oven batch 1.", "day"),
     ("10:15", "Chicken out to rest. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.", "day"),
     ("10:45", "Make gravy from pan juices, homemade stock and a cornflour slurry.", "day"),
-    ("11:30", "Vegetables out; slice tongue paper-thin on its own board/knife; warm in its own pan. Prepare/slice gammon last on its own board/knife/tongs.", "day"),
-    ("12:15", "Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set tongue and gammon platters apart; extras sideboard at the far end.", "day"),
+    ("11:30", "Vegetables out; warm the pears briefly if you like. Prepare/slice gammon last on its own board/knife/tongs.", "day"),
+    ("12:15", "Dress salad with lemon. Put out platters, large-print labels, separate tongs. Set the gammon platter apart; extras sideboard at the far end.", "day"),
     ("12:45", "Slice chicken, pour gravy into a labelled jug, fill the drinks jugs.", "day"),
     ("13:00", "Serve: salad, then main platters, then desserts. Keep cold dishes in the cooler.", "day"),
 ]
@@ -443,7 +425,7 @@ def cover_page(pdf):
     pdf.line(18, 55, 192, 55)
 
     # stats row — three cards
-    stats = [("18", "Recipes"), ("44", "Shopping items"), ("R 1 200+", "Est. cost")]
+    stats = [("16", "Recipes"), ("43", "Shopping items"), ("R 1 100+", "Est. cost")]
     cw, gap = 56, 8
     sx = (210 - (cw * 3 + gap * 2)) / 2
     for i, (big, small) in enumerate(stats):

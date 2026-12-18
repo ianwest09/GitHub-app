@@ -1,7 +1,7 @@
 # Christmas Lunch for Ten
 
 *Port Alfred, Eastern Cape · a summer table in the shade.*
-*One menu everyone can share — plus tongue for three. Cooked by one person, served alcohol-free.*
+*One menu everyone can share. Cooked by one person, served alcohol-free.*
 **10 at the table · 4 courses · 2 hosts in their 80s (including Host A) · a fully alcohol-free table**
 
 ---
@@ -12,10 +12,9 @@
 | --- | --- |
 | **Host A — one of the hosts, stage 4 breast cancer** | No sugar, yeast, wheat, dairy, vinegar, or "foods causing cancer". Every shared dish is free of all six. No processed or cured meat, charred cooking, refined sugar or ultra-processed ingredients. |
 | **Guest B — chicken only** | Chicken is the shared main. No bacon, suet, beef stock, anchovies, lard or gelatine anywhere in the shared dishes. |
-| **3 guests — tongue** | Red meat at the table is fine. One separate, labelled platter with its own knife and tongs, at one end of the table — kept apart so only the three who asked are served it, and so the shared dishes stay clean for the chicken-only guest. |
 | **1 guest — recovering alcoholic** | **The whole table is alcohol-free.** No wine, beer, brandy custard, rum-soaked fruit, wine in the gravy or poaching liquid, or vanilla extract. Nothing is cooked with alcohol and no one is singled out — everyone gets the same alcohol-free drinks menu. I have also left out alcohol-free beer/wine look-alikes, which some people in recovery prefer to avoid; easy to add back if your guest is happy with them. |
-| **Port Alfred, Eastern Cape** | A small coastal town: specialty ingredients may not be on shelves. Order the tongue ahead, bring hard-to-find items from Gqeberha or East London, and use the pantry swaps below. Christmas here is hot, humid and often windy — keep cold dishes in a cooler, serve in the shade. |
-| **Both hosts in their 80s (including Host A)** | Softer textures, finely chopped nuts, paper-thin tongue, gently cooked vegetables, seasoning kept light with salt at the table, an earlier sitting, large-print labels and short service. You do the setup and the clearing. |
+| **Port Alfred, Eastern Cape** | A small coastal town: specialty ingredients may not be on shelves. Bring hard-to-find items from Gqeberha or East London, and use the pantry swaps below. Christmas here is hot, humid and often windy — keep cold dishes in a cooler, serve in the shade. |
+| **Both hosts in their 80s (including Host A)** | Softer textures, finely chopped nuts, gently cooked vegetables, seasoning kept light with salt at the table, an earlier sitting, large-print labels and short service. You do the setup and the clearing. |
 | **You are cooking** | Almost everything is make-ahead, the oven works in two batches only, and there is a clock-based schedule below. Bring your own kit if you are working in the hosts' kitchen. |
 
 > **Please read.** "Foods causing cancer" is not a single defined list. I have interpreted it as the categories most consistently flagged in cancer-prevention guidance — processed and cured meats, alcohol, charred meat, added/refined sugar and heavily processed foods — and built the shared menu from whole, fresh ingredients. Nothing here is medical advice or a treatment claim. Please confirm the final ingredient list with Host A and her oncology dietitian, check every packaged label, and quietly check with both hosts (Host A included) about any medication-related diets (for example warfarin/vitamin K, low salt or diabetes) and any chewing or swallowing considerations.
@@ -45,10 +44,7 @@
 
 ## Separate platters — *for some · own utensils*
 
-- **Slow-poached beef/ox tongue** — 1 large tongue (~1.5 kg), simmered about 4 hours with bay leaves, peppercorns, onion and celery (no wine, no vinegar brine), peeled and sliced **paper-thin**, served warm. Order it from the butcher a week ahead.
-- **Parsley, lemon & olive oil salsa** — fresh herbs, lemon zest, garlic and olive oil. No vinegar, no mustard, no brined capers.
-- **Smoked gammon — quantity/preparation to be supplied.** Cured/processed pork; **not for Host A or Guest B**. Keep it on its own labelled platter with its own board, knife and tongs, apart from the shared dishes and the tongue platter. No ingredients, quantities, durations, prices or dietary claims are invented here.
-- Beef tongue is red meat/offal and only three people eat it, so it has its own platter, board, knife and tongs: it never touches the chicken, the shared gravy or the shared serving spoons. Red meat at the table is perfectly fine — the separation is simply about keeping the shared dishes clean for everyone and respecting the chicken-only guest. A small pot of mustard and pickles can go on the extras sideboard for these three, clearly labelled, with its own spoon.
+- **Smoked gammon — quantity/preparation to be supplied.** Cured/processed pork; **not for Host A or Guest B**. Keep it on its own labelled platter with its own board, knife and tongs, apart from the shared dishes. No ingredients, quantities, durations, prices or dietary claims are invented here.
 
 ## Dessert — *shared-safe pears · options pending clearance*
 
@@ -60,7 +56,6 @@
 ## The optional extras sideboard — *for the nine · alcohol-free*
 
 - **Christmas pudding made without brandy or rum** — moisten with rooibos or orange juice instead. Suet-free (butter-based, so no beef fat for the chicken-only guest), with custard.
-- Mustard, pickles and chutneys for the tongue.
 - Sugar bowl, salt bowl, and the lightly sweetened spritzer jug.
 - **No wine, no beer, no alcohol-free look-alikes, no alcohol-based flavourings anywhere in the lunch.**
 
@@ -68,12 +63,11 @@
 
 ## Who eats what
 
-| | Host A | Guest B (chicken only) | 3 tongue guests | Other 5 |
+| | Host A | Guest B (chicken only) | Other 7 |
 | --- | --- | --- | --- | --- |
 | Welcome nibbles & drinks | ✓ | ✓ | ✓ | ✓ |
 | First course | ✓ | ✓ | ✓ | ✓ |
 | Roast chicken, gravy & all sides | ✓ | ✓ | ✓ | ✓ |
-| Tongue platter | — | — | ✓ | — |
 | Smoked gammon platter | — | — | pending | pending |
 | Cinnamon-baked pears | ✓ | ✓ | ✓ | ✓ |
 | Homemade ice-cream bombe (clearance pending) | pending | pending | pending | pending |
@@ -107,7 +101,6 @@ Port Alfred is a small town on the Eastern Cape Sunshine Coast. Order anything u
 
 | Item | Plan |
 | --- | --- |
-| Beef/ox tongue | Order from the local butcher a week ahead. If unavailable, bring one chilled from a butcher in Gqeberha or East London. |
 | Quinoa, wild rice, chia, tahini, arrowroot, pomegranate, fresh tarragon | Often not stocked. Bring them if you want them, or use the documented swaps: brown rice + lentils, cornflour, lemon or lime juice, olive oil, homemade stock, rooibos and parsley/rosemary/thyme/mint. Do not buy ice-cream bombe ingredients until dietary clearance, label checks, crowd batch count and mix-in quantities are confirmed; the recipe itself is supplied. Do not buy optional coconut rice pudding ingredients until cleared. |
 | Rice cakes / rice crackers | Check labels for wheat, yeast and sugar. If in doubt, use lettuce cups and soft vegetable batons. |
 | Ice-cream bombe ingredients | Linked base recipe plus user-supplied bombe mix-ins. Source and label check only after Host A/dietitian clearance; check fruit mince for alcohol/suet/other animal fat and sugar; no verified price is recorded. Crowd batch count and mix-in quantities are not supplied. Do not buy yet. |
@@ -123,7 +116,6 @@ Hot, humid and often windy at Christmas: keep cold dishes in a cooler with ice p
 | Item | Quantity |
 | --- | --- |
 | Boneless chicken thighs / supremes | 10 × ~180 g (or 3 × 1.8–2 kg whole chickens if you prefer carving) |
-| Beef/ox tongue | 1 × ~1.5 kg, ordered ahead — 3 generous portions plus leftovers |
 | Baby potatoes | 1.5 kg |
 | Brown rice / brown or red lentils | 400 g / 200 g dry (or quinoa 300 g + wild rice 200 g) |
 | Cornflour (Maizena) | 100 g |
@@ -141,29 +133,29 @@ Hot, humid and often windy at Christmas: keep cold dishes in a cooler with ice p
 | Lemons, garlic, fresh herbs (rosemary, thyme, parsley, dill, mint) | 10 / 2 heads / generous bunches |
 | Rooibos, mint, coffee (incl. decaf), sparkling water, granadilla & lime | pantry |
 | Extra-virgin olive oil, cinnamon, nutmeg, black pepper, sea salt | pantry |
-| **Bring from home** | Sharp knife, **separate boards/knives/tongs for the tongue and smoked gammon**, serving spoons/tongs, large-print label cards, a cooler with ice packs, a printed menu card, a medium round glass/stainless-steel bowl and cling wrap for the bombe |
+| **Bring from home** | Sharp knife, **separate boards/knives/tongs for the smoked gammon**, serving spoons/tongs, large-print label cards, a cooler with ice packs, a printed menu card, a medium round glass/stainless-steel bowl and cling wrap for the bombe |
 
 ## One-cook schedule (for a 13:00 sitting)
 
 The point of the make-ahead day is that on Christmas morning you only handle the chicken, potatoes, vegetables, gravy and the final salad toss.
 
-- **A week ahead** — Order the tongue. Buy or order specialty items. Confirm Host A's list with her dietitian, including the supplied ice-cream bombe recipe/labels and the optional coconut rice pudding ingredient list; do not buy them yet. Keep smoked gammon quantity/source/label marked as pending; keep the ice-cream crowd batch count, mix-in quantities and dietary clearance pending. Quietly check with both hosts (Host A included) about medication-related diets, salt/sugar, chewing or swallowing, and whether a fully alcohol-free table suits the recovering-alcoholic guest (it is the safest default).
-- **Two days ahead** — Check every label, including the pudding, mustard, rice cakes, any vanilla flavouring, drink mixers, the ice-cream base and mix-ins (especially fruit mince, glacé cherries, cream, condensed milk and pecans), any optional coconut rice pudding labels if cleared, and any smoked gammon packaging once the source is confirmed. Write large-print label cards for the tongue, smoked gammon, dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding. Pack your kit.
-- **Day before (make-ahead day)** — Poach the tongue for about 4 hours; cool, peel and refrigerate in its own sealed container. Make chicken and vegetable stocks (no cubes). Make the white bean dip and the tomato relish. Roast and finely chop the nuts. Bake the pears. Make the alcohol-free, suet-free pudding. **Do not prepare the ice-cream bombe, smoked gammon or optional coconut rice pudding yet** — dietary clearance, labels, crowd batch count and mix-in quantities are still pending. If the bombe is cleared, beat the base, fold in the cleared mix-ins, pack into the lined bowl, cover tightly and freeze overnight; no numeric minutes are entered into the schedule. Wash and dry salad leaves, cut vegetables, store in sealed containers. Chill the drinks.
+- **A week ahead** — Buy or order specialty items. Confirm Host A's list with her dietitian, including the supplied ice-cream bombe recipe/labels and the optional coconut rice pudding ingredient list; do not buy them yet. Keep smoked gammon quantity/source/label marked as pending; keep the ice-cream crowd batch count, mix-in quantities and dietary clearance pending. Quietly check with both hosts (Host A included) about medication-related diets, salt/sugar, chewing or swallowing, and whether a fully alcohol-free table suits the recovering-alcoholic guest (it is the safest default).
+- **Two days ahead** — Check every label, including the pudding, mustard, rice cakes, any vanilla flavouring, drink mixers, the ice-cream base and mix-ins (especially fruit mince, glacé cherries, cream, condensed milk and pecans), any optional coconut rice pudding labels if cleared, and any smoked gammon packaging once the source is confirmed. Write large-print label cards for the smoked gammon, dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding. Pack your kit.
+- **Day before (make-ahead day)** — Make chicken and vegetable stocks (no cubes). Make the white bean dip and the tomato relish. Roast and finely chop the nuts. Bake the pears. Make the alcohol-free, suet-free pudding. **Do not prepare the ice-cream bombe, smoked gammon or optional coconut rice pudding yet** — dietary clearance, labels, crowd batch count and mix-in quantities are still pending. If the bombe is cleared, beat the base, fold in the cleared mix-ins, pack into the lined bowl, cover tightly and freeze overnight; no numeric minutes are entered into the schedule. Wash and dry salad leaves, cut vegetables, store in sealed containers. Chill the drinks.
 - **09:30** — Preheat the oven to 200 °C. Chicken and potatoes in: chicken on the top shelf, potatoes below. One oven, first batch.
 - **10:15** — Chicken out to rest. Vegetables and the stuffing bake go in (second batch). Reheat the pilaf and cauliflower purée on the stovetop.
 - **10:45** — Make the gravy from the pan juices, homemade stock and a cornflour slurry.
-- **11:30** — Vegetables out; warm the pears briefly if you like. Slice the tongue paper-thin on its own board with its own knife; warm gently in its own pan. If smoked gammon preparation details have since been supplied, prepare and slice it last on its own board with its own knife and tongs. Wash hands and change utensils before returning to shared dishes.
-- **12:15** — Dress the salad with lemon. Put out platters, large-print labels and separate tongs; set the separate tongue and smoked gammon platters apart, and the extras sideboard at the far end. Hold the dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding off the shared table until cleared. Keep cold dishes in the cooler until the last minute.
+- **11:30** — Vegetables out; warm the pears briefly if you like. If smoked gammon preparation details have since been supplied, prepare and slice it last on its own board with its own knife and tongs. Wash hands and change utensils before returning to shared dishes.
+- **12:15** — Dress the salad with lemon. Put out platters, large-print labels and separate tongs; set the smoked gammon platter apart, and the extras sideboard at the far end. Hold the dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding off the shared table until cleared. Keep cold dishes in the cooler until the last minute.
 - **12:45** — Slice the chicken, pour the gravy into a labelled jug, fill the drinks jugs.
 - **13:00** — Serve: salad first, then the main platters, then the cleared desserts. Hold the dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding until their labels, Host A/dietitian clearance and dietary clearance are supplied. Keep the sitting comfortable in length. You do the clearing.
 
 ## Serving plan (so nothing crosses)
 
-1. One shared table, entirely alcohol-free; only the tongue platter, smoked gammon platter and extras sideboard are "for some". Do not explain the absence of wine — the alcohol-free drinks menu is simply what is being served.
-2. Prep the tongue and smoked gammon last, each on its own separate board with its own knife and tongs; wash hands and change utensils before returning to the shared dishes.
-3. Every platter gets its own serving spoon or tongs and a **large-print** label card — "Shared · safe for all", "Tongue · for 3", "Smoked gammon · not for Host A or Guest B", "Ice-cream bombe · dietary clearance pending", or "Coconut rice pudding · clearance pending".
-4. Set the tongue and smoked gammon platters apart, each with its own label, board, knife and tongs. Never pass shared gravy, or a shared serving spoon, over either platter — the shared dishes stay clean for all ten.
+1. One shared table, entirely alcohol-free; only the smoked gammon platter and extras sideboard are "for some". Do not explain the absence of wine — the alcohol-free drinks menu is simply what is being served.
+2. Prep the smoked gammon last, on its own separate board with its own knife and tongs; wash hands and change utensils before returning to the shared dishes.
+3. Every platter gets its own serving spoon or tongs and a **large-print** label card — "Shared · safe for all", "Smoked gammon · not for Host A or Guest B", "Ice-cream bombe · dietary clearance pending", or "Coconut rice pudding · clearance pending".
+4. Set the smoked gammon platter apart, with its own label, board, knife and tongs. Never pass shared gravy, or a shared serving spoon, over the gammon platter — the shared dishes stay clean for all ten.
 5. Keep mustard, pickles, the sugar bowl, the salt bowl and the sweetened spritzer on the sideboard; the unsweetened jug stays on the table for everyone.
 6. For both hosts (including Host A): put everything within reach, pass platters or plate for them rather than asking them to get up, offer smaller portions, and keep seasoning gentle with salt available at the table.
 7. Hold the optional coconut rice pudding off the shared table until Host A and her oncology dietitian clear the final ingredient list and every packaged label. If cleared, give it its own clearly labelled dish and spoon; do not treat the previous ingredient note as automatic clearance.
@@ -171,5 +163,5 @@ The point of the make-ahead day is that on Christmas morning you only handle the
 
 ## Two quick things to confirm
 
-- **With Host A and her oncology dietitian:** the final ingredient list and every packaged label, including the supplied ice-cream bombe recipe/labels and the optional coconut rice pudding ingredient list and labels. Red meat at the table is settled — the tongue platter stays. Smoked gammon stays off Host A's plate; the ice-cream bombe stays off the shared plan until dairy, sugar, fruit-mince, glacé-cherry and other labels are cleared; and the optional coconut rice pudding stays off every plate until cleared.
+- **With Host A and her oncology dietitian:** the final ingredient list and every packaged label, including the supplied ice-cream bombe recipe/labels and the optional coconut rice pudding ingredient list and labels. Smoked gammon stays off Host A's plate; the ice-cream bombe stays off the shared plan until dairy, sugar, fruit-mince, glacé-cherry and other labels are cleared; and the optional coconut rice pudding stays off every plate until cleared.
 - **With both hosts (including Host A):** any medication-related diet needs (warfarin/vitamin K, low salt, diabetes), any chewing/swallowing or denture considerations, and — discreetly — whether the fully alcohol-free plan suits the guest in recovery. It is the safest default and nobody needs to be singled out.
