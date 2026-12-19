@@ -10,15 +10,15 @@ import pymupdf
 
 
 OUTLINE = [
-    [1, "Introduction", 7],
-    [1, "The Branding Direction", 16],
-    [1, "Product Development", 38],
-    [1, "Wholesaling", 82],
-    [1, "Marketing", 98],
-    [1, "Retailing", 132],
-    [1, "Starting Your Brand", 170],
-    [1, "Form Section", 196],
-    [1, "Reference", 212],
+    [1, "Introduction", 6],
+    [1, "The Branding Direction", 15],
+    [1, "Product Development", 37],
+    [1, "Wholesaling", 81],
+    [1, "Marketing", 97],
+    [1, "Retailing", 131],
+    [1, "Starting Your Brand", 169],
+    [1, "Form Section", 195],
+    [1, "Reference", 211],
 ]
 
 
