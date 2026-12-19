@@ -59,6 +59,16 @@ headings and captions extract cleanly.
 `--link-into` (optional) embeds a `![page N](pages/page-NNN.jpg)` preview under
 each `<!-- page N -->` marker in the OCR markdown (idempotent — safe to re-run).
 
+## PDF metadata and navigation
+
+```bash
+.venv/bin/python fashion-business-manual/enhance_pdf.py \
+  fashion-business-manual/Fashion_Business_Manual_OCR.pdf
+```
+
+This adds the document title, author, subject, keywords, an `en-US` language
+catalog entry, and bookmarks for the manual's main sections.
+
 ## Searchable PDF
 
 ```bash

@@ -61,6 +61,37 @@ def cp1252(text: str) -> str:
     return text.encode("cp1252", "replace").decode("cp1252")
 
 
+def set_pdf_metadata(doc: pymupdf.Document, args: argparse.Namespace) -> None:
+    """Set useful document metadata and a navigation outline."""
+    metadata = doc.metadata or {}
+    metadata.update({
+        "title": args.title,
+        "author": args.author,
+        "subject": args.subject,
+        "keywords": args.keywords,
+        "creator": "GitHub Copilot / RapidOCR",
+    })
+    doc.set_metadata(metadata)
+
+    if args.outline:
+        doc.set_toc([
+            [1, "Introduction", 7],
+            [1, "The Branding Direction", 16],
+            [1, "Product Development", 38],
+            [1, "Wholesaling", 82],
+            [1, "Marketing", 98],
+            [1, "Retailing", 132],
+            [1, "Starting Your Brand", 170],
+            [1, "Form Section", 196],
+            [1, "Reference", 212],
+        ])
+
+    try:
+        doc.xref_set_key(doc.pdf_catalog(), "Lang", f"({args.language})")
+    except AttributeError:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("pdf", type=Path, help="Input scanned/image PDF")
@@ -69,6 +100,20 @@ def main() -> int:
                     help="OCR render zoom factor (default 2.5)")
     ap.add_argument("--pages", default=None,
                     help="Pages to process, e.g. '1-73' (default: all)")
+    ap.add_argument("--title", default="The Fashion Business Manual",
+                    help="PDF document title")
+    ap.add_argument("--author", default="Fashionary",
+                    help="PDF document author")
+    ap.add_argument("--subject",
+                    default="An illustrated guide to building a fashion brand",
+                    help="PDF document subject")
+    ap.add_argument("--keywords",
+                    default="fashion, branding, production, wholesaling, marketing, retailing, business",
+                    help="Comma-separated PDF keywords")
+    ap.add_argument("--language", default="en-US",
+                    help="PDF document language")
+    ap.add_argument("--outline", action=argparse.BooleanOptionalAction, default=True,
+                    help="Add navigation bookmarks (default: enabled)")
     args = ap.parse_args()
 
     if not args.pdf.is_file():
@@ -106,6 +151,7 @@ def main() -> int:
             print(f"[searchable] {i}/{len(pages)} pages  lines={lines_done}  "
                   f"elapsed={dt:.0f}s", flush=True)
 
+    set_pdf_metadata(doc, args)
     doc.save(args.output, garbage=3, deflate=True)
     print(f"[searchable] done in {time.time() - t0:.0f}s -> {args.output} "
           f"({args.output.stat().st_size / 1e6:.1f} MB, {lines_done} text lines)", flush=True)
