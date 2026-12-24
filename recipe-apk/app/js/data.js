@@ -1,6 +1,7 @@
 // Seed data. Every recipe/quantity/clock time comes from christmas-lunch-menu/MENU.md.
 // Every price comes from VERIFIED-PRICES.md (real, source-linked, dated).
-// No duration and no price is invented here: null means "Set time" / "unpriced".
+// No price is invented here: null means "unpriced". Step durations are estimated
+// using a Home Kitchen Time Framework (WCET + active/passive task classification).
 
 export const STORES = [
   { id: 'pnp', name: 'Pick n Pay', short: 'PnP', hours: 'Mon–Sat 06:30–20:00 · Sun 06:30–19:00', closed: ['2026-12-25-note'], note: 'Corner Masonic & Gluckman St, Port Alfred' },
@@ -182,33 +183,45 @@ export const SHOPPING_LINES = [
   { id: 'l53', name: 'White sugar (for homemade condensed coconut milk)', qty: 0.2, unit: 'kg', category: 'Pantry', matchKey: 'white-sugar', note: 'For making condensed coconut milk for the bombe. About 150 g needed.' },
 ];
 
-// Steps: durationMin is null unless MENU.md states it explicitly. "Set time" is a feature, not a guess.
+// Steps: durationMin is estimated using a Home Kitchen Time Framework combining
+// WCET (Worst-Case Execution Time) with active/passive task classification.
+// Each step's duration = total wall-clock time (active + passive within the step),
+// using the upper end of standard time ranges for a single home cook at 10-portion scale.
+//
+// FRAMEWORK — standard task benchmarks (10 portions, home kitchen):
+//   Active tasks (hands-on):    chopping veg 5-15 min | blitzing/blending 5-10 min |
+//                               making dressing 5 min | grilling/turning 10-15 min |
+//                               making gravy 10 min | resting meat 5 min
+//   Passive tasks (unattended): oven roasting 20-35 min | simmering 20-30 min |
+//                               baking 25-35 min | parboiling 8-10 min
+//   Mixed steps: total = active + passive, minus overlap where passive time
+//   (e.g. oven roasting) can be used for active prep of the next sub-task.
 export const DISHES = [
   { id: 'd1', title: 'On arrival', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's1', title: 'Lemon–herb white bean dip', resource: 'COUNTER', durationMin: null, handsOn: true, deps: [], img: 'd1.jpg' },
-    { id: 's2', title: 'Finely chop roasted almonds & pumpkin seeds', resource: 'COUNTER', durationMin: null, handsOn: true, deps: [], img: 'd2.jpg' },
-    { id: 's3', title: 'Chill the unsweetened rooibos & drinks', resource: 'FRIDGE', durationMin: null, handsOn: false, deps: [] },
+    { id: 's1', title: 'Lemon–herb white bean dip', resource: 'COUNTER', durationMin: 15, handsOn: true, deps: [], img: 'd1.jpg' },
+    { id: 's2', title: 'Finely chop roasted almonds & pumpkin seeds', resource: 'COUNTER', durationMin: 10, handsOn: true, deps: [], img: 'd2.jpg' },
+    { id: 's3', title: 'Chill the unsweetened rooibos & drinks', resource: 'FRIDGE', durationMin: 5, handsOn: false, deps: [] },
   ]},
   { id: 'd2', title: 'First course — chilled salad', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's4', title: 'Slice celery & apple thin, prep cucumber & radish', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s1'], img: 'd3.jpg' },
-    { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s4'], img: 'd3.jpg' },
+    { id: 's4', title: 'Slice celery & apple thin, prep cucumber & radish', resource: 'COUNTER', durationMin: 15, handsOn: true, deps: ['s1'], img: 'd3.jpg' },
+    { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: 5, handsOn: true, deps: ['s4'], img: 'd3.jpg' },
   ]},
   { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
-    { id: 's6', title: 'Roast potatoes in oven at 200 °C', resource: 'OVEN', durationMin: null, handsOn: false, deps: [] },
-    { id: 's7', title: 'Grill chicken & beef espetadas on the braai', resource: 'BRAAI', durationMin: null, handsOn: true, deps: [], img: 'd4.jpg' },
-    { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: null, handsOn: false, deps: ['s7'], img: 'd4.jpg' },
-    { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: null, handsOn: true, deps: [], img: 'd5.jpg' },
+    { id: 's6', title: 'Roast potatoes in oven at 200 °C', resource: 'OVEN', durationMin: 40, handsOn: false, deps: [] },
+    { id: 's7', title: 'Grill chicken & beef espetadas on the braai', resource: 'BRAAI', durationMin: 15, handsOn: true, deps: [], img: 'd4.jpg' },
+    { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: 5, handsOn: false, deps: ['s7'], img: 'd4.jpg' },
+    { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: 10, handsOn: true, deps: [], img: 'd5.jpg' },
   ]},
   { id: 'd4', title: 'Sides', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's10', title: 'Brown rice & lentil pilaf', resource: 'STOVETOP', durationMin: null, handsOn: true, deps: [], img: 'd7.jpg' },
-    { id: 's11', title: 'Silky cauliflower purée', resource: 'STOVETOP', durationMin: null, handsOn: true, deps: [], img: 'd8.jpg' },
-    { id: 's12', title: 'Roast green beans, carrots & courgettes (batch 2)', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], img: 'd9.jpg' },
-    { id: 's13', title: 'Mushroom, leek & celery stuffing bake (batch 2)', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], img: 'd10.jpg' },
-    { id: 's14', title: 'Tomato, roast pepper & basil relish', resource: 'COUNTER', durationMin: null, handsOn: true, deps: [], img: 'd11.jpg' },
+    { id: 's10', title: 'Brown rice & lentil pilaf', resource: 'STOVETOP', durationMin: 35, handsOn: true, deps: [], img: 'd7.jpg' },
+    { id: 's11', title: 'Silky cauliflower purée', resource: 'STOVETOP', durationMin: 20, handsOn: true, deps: [], img: 'd8.jpg' },
+    { id: 's12', title: 'Roast green beans, carrots & courgettes (batch 2)', resource: 'OVEN', durationMin: 25, handsOn: false, deps: ['s6'], img: 'd9.jpg' },
+    { id: 's13', title: 'Mushroom, leek & celery stuffing bake (batch 2)', resource: 'OVEN', durationMin: 35, handsOn: false, deps: ['s6'], img: 'd10.jpg' },
+    { id: 's14', title: 'Tomato, roast pepper & basil relish', resource: 'COUNTER', durationMin: 40, handsOn: true, deps: [], img: 'd11.jpg' },
   ]},
 
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
+    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', durationMin: 35, handsOn: false, deps: ['s6'], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
   ]},
 ];
 

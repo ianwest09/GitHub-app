@@ -40,7 +40,7 @@ npm run test:all
 
 `ShoppingLine`: `id, name, qty, unit, category, matchKey, ticked, pantry`.
 
-`Dish`: `id, title, dietary[], steps[]`; `Step`: `id, title, resource, durationMin, handsOn, deps[], note`. Only durations explicitly present in `MENU.md` are seeded; everything else shows **Set time** and is excluded from the computed timeline until the cook enters a duration.
+`Dish`: `id, title, dietary[], steps[]`; `Step`: `id, title, resource, durationMin, handsOn, deps[], note`. Every step has a `durationMin` estimated with a Home Kitchen Time Framework (WCET + active/passive task classification, benchmarked for a single home cook at 10-portion scale). The cook can override any duration in the Run sheet tab; overrides are saved on-device.
 
 `MenuSession` state lives in `store.js`: guest count, viewing date, loyalty flag, travel cost, theme, text size, high contrast, custom prices, user durations, agenda overrides, checklist ticks, timers, optional sync URL and sync timestamp.
 

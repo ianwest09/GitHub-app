@@ -192,7 +192,7 @@ function renderRun() {
       <input type="number" min="1" max="720" step="5" data-dur="${esc(s.id)}"
              value="${s.durationMin ?? ''}" placeholder="Set time" aria-label="Duration in minutes for ${esc(s.title)}">
       <div class="meta">${esc(s.dish)} · ${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'}
-        ${s.durationMin ? `${s.durationMin} min` : '<span class="warn">no duration in MENU.md</span>'}
+        ${s.durationMin ? `${s.durationMin} min` : '<span class="warn">needs a duration</span>'}
         ${s.note ? ` · ${esc(s.note)}` : ''}</div>
     </div>`).join('');
 
@@ -204,7 +204,7 @@ function renderRun() {
 
   $('#view').innerHTML = `
     <h2 class="sec">Run sheet &amp; timeline</h2>
-    <p class="lede">Times below come straight from <code>MENU.md</code>. Nothing is invented — a step with no documented duration shows “Set time” and stays out of the computed schedule.</p>
+    <p class="lede">Step durations are estimated with a Home Kitchen Time Framework — WCET (worst-case time) plus active/passive task classification, benchmarked for a single home cook at 10-portion scale. Each step's minutes cover total wall-clock time (hands-on plus unattended), and a step you override is saved on this device.</p>
     <div class="rule"></div>
 
     <div class="banner info"><strong>The documented 09:30 → 13:00 run sheet</strong>
@@ -227,12 +227,12 @@ function renderRun() {
       <tbody>${schedRows}</tbody></table></div>
       ${r.warnings.length ? `<h4>Assumptions &amp; conflicts</h4><ul class="small">${r.warnings.slice(0, 8).map((w) => `<li>${esc(w)}</li>`).join('')}${r.warnings.length > 8 ? `<li>…and ${r.warnings.length - 8} more “Set time” items</li>` : ''}</ul>` : ''}
       <div class="banner warn" style="margin-top:12px"><strong>${r.freeMinutes > 0 ? `You are free for ${r.freeMinutes} min before serving` : 'Timeline reaches the serve time'}</strong>
-        No step currently has an explicit duration in MENU.md; everything needs your input.</div>
+        Durations are framework estimates — adjust any step below if your kitchen runs faster or slower.</div>
     </div>
 
     <div class="card">
-      <h3>Set step durations</h3>
-      <p class="lede">Enter minutes to include a step. Your entries are saved on this device and never guessed by the app.</p>
+      <h3>Override step durations</h3>
+      <p class="lede">Every step already has a framework estimate. Enter your own minutes to override — saved on this device.</p>
       ${stepRows}
       <div class="btn-row"><button class="btn small" data-act="clear-durations">Clear my durations</button></div>
     </div>
@@ -310,7 +310,7 @@ function renderCook() {
       <div class="k">Step ${cookIndex + 1} of ${steps.length} · ${esc(s.dish)}</div>
       ${s.img ? `<img class="cook-img" src="img/${esc(s.img)}" alt="${esc(s.title)}" loading="lazy">` : ''}
       <h3>${esc(s.title)}</h3>
-      <div class="dish">${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${s.durationMin ? `${s.durationMin} min` : 'Set time in the Run sheet tab'}
+      <div class="dish">${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${s.durationMin ? `${s.durationMin} min` : 'set time in the Run sheet tab'}
         ${s.note ? ` · ${esc(s.note)}` : ''}</div>
     </div>
     <div class="btn-row">

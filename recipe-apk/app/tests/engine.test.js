@@ -208,13 +208,13 @@ test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
   assert.ok(SHOPPING_LINES.every((l) => !RETIRED_SHOPPING_LINE_IDS.includes(l.id)));
 });
 
-test('schedule: missing durations are reported, explicit ones are scheduled', () => {
+test('schedule: all dish steps now have durations and are scheduled', () => {
   const r = schedule(DISHES, 780);
-  // Tongue (the only step with an explicit 240-min duration) has been removed;
-  // all remaining steps need "Set time" input.
-  assert.equal(r.scheduled.length, 0);
-  assert.ok(r.untimed.length > 10);
-  assert.ok(r.warnings.some((w) => /Set time/.test(w)));
+  // All 14 dish steps have explicit durationMin values (Home Kitchen Time Framework),
+  // so nothing should require manual "Set time" input anymore.
+  assert.equal(r.untimed.length, 0);
+  assert.ok(r.scheduled.length > 10);
+  assert.ok(!r.warnings.some((w) => /Set time/.test(w)));
 });
 
 test('schedule: oven double-booking is detected and a resolution offered', () => {
