@@ -80,7 +80,7 @@ export const PRICE_ENTRIES = [
   { id: 'spar-gammon', store: 'spar', matchKey: 'gammon', product: 'Spar Boneless Smoked Gammon per kg', packQty: 1, packUnit: 'kg', priceCents: 8999, unitCents: 8999, validFrom: '2026-11-23', validTo: '2026-12-06', source: 'CATALOGUE', url: SOURCES.sparPortAlfred, promotion: true, loyalty: false, likeForLike: true, note: 'Spar Port Alfred specials, 23 Nov–6 Dec 2026. R89.99/kg. Cured/processed pork — not for Host A or Guest B.' },
   { id: 'pnp-gammon', store: 'pnp', matchKey: 'gammon', product: 'PnP Smoked Boneless Gammon (avg 1.8 kg)', packQty: 1, packUnit: 'kg', priceCents: 8999, unitCents: 8999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/pnpstorefront/pnp/en/All-Products/Meat,-Poultry-&-Seafood/Meat-&-Poultry/Pork/PnP-Smoked-Boneless-Gammon---Avg-Weight-1-8kg/p/000000000000715995_EA', promotion: false, loyalty: true, likeForLike: true, note: 'Pick n Pay online listing. PnP Smoked Boneless Gammon, avg weight 1.8 kg. R89.99/kg (R161.98 per joint). Retrieved 19 Nov 2026 from pnp.co.za. Cured/processed pork — not for Host A or Guest B.' },
   { id: 'wool-coconut-cream', store: 'woolworths', matchKey: 'coconut-cream', product: 'Coconut Cream 400 ml tin', packQty: 1, packUnit: 'tin', priceCents: 3999, unitCents: 3999, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R39.99 per 400 ml tin. Need 600 ml — buy 2 tins (R79.98 total). Full-fat coconut cream, not lite. Dairy-free.' },
-  { id: 'wool-condensed-coconut-milk', store: 'woolworths', matchKey: 'condensed-coconut-milk', product: 'Sweetened Condensed Coconut Milk 320 g (specialty vegan)', packQty: 1, packUnit: 'can', priceCents: 3999, unitCents: 3999, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Specialty dairy-free product. Woolworths may stock in health food section; also try Dis-Chem (Nature\'s Charm brand). Estimated R39.99 per 320 g tin. Need 500–600 g — buy 2 tins. Check label for milk derivatives and cross-contamination.' },
+
   { id: 'wool-frozen-strawberries', store: 'woolworths', matchKey: 'frozen-strawberries', product: 'Frozen Strawberries 350 g', packQty: 0.35, packUnit: 'kg', priceCents: 7999, unitCents: 22854, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolFood, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R79.99 per 350 g = R228.57/kg. Need 300 g — buy 1 pack.' },
   { id: 'wool-coconut-milk', store: 'woolworths', matchKey: 'coconut-milk', product: 'Coconut Milk 400 ml tin', packQty: 0.4, packUnit: 'L', priceCents: 1699, unitCents: 4248, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R16.99 per 400 ml tin. Need 800 ml — buy 2 tins. Check label for no added sugar.' },
   { id: 'wool-dessert-rice', store: 'woolworths', matchKey: 'dessert-rice', product: 'Arborio / Dessert Rice 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 2999, unitCents: 5998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R29.99 per 500 g = R59.98/kg. Need 150 g.' },
@@ -88,6 +88,7 @@ export const PRICE_ENTRIES = [
   { id: 'wool-berries', store: 'woolworths', matchKey: 'berries', product: 'Mixed Berries 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 6999, unitCents: 13998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R69.99 per 500 g punnet. Fresh or frozen mixed berries.' },
   { id: 'wool-toasted-coconut', store: 'woolworths', matchKey: 'toasted-coconut', product: 'Desiccated Coconut 200 g', packQty: 0.2, packUnit: 'kg', priceCents: 2499, unitCents: 12500, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R24.99 per 200 g = R125/kg. Need 100 g. Toast in a dry pan before serving.' },
   { id: 'wool-brown-sugar', store: 'woolworths', matchKey: 'brown-sugar', product: 'Light Brown Sugar 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 1999, unitCents: 4000, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R19.99 per 500 g. For gammon glaze.' },
+  { id: 'wool-white-sugar', store: 'woolworths', matchKey: 'white-sugar', product: 'White Granulated Sugar 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 1799, unitCents: 3600, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R17.99 per 500 g. For making condensed coconut milk for the bombe.' },
 
   // Pick n Pay online store-listing prices, retrieved 19 Nov 2026 from pnp.co.za.
   // Source: PnP online store product pages and catalogue specials (cataloguespecials.co.za).
@@ -120,7 +121,7 @@ export const PRICE_ENTRIES = [
 // Line IDs and step IDs retired with the former rice-based dessert. store.js uses these
 // to migrate saved version-1 state without discarding user settings or other local data.
 export const RETIRED_SHOPPING_LINE_IDS = ['l28', 'l29', 'l30', 'l31', 'l32'];
-export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries', 'fennel'];
+export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries', 'fennel', 'condensed-coconut-milk'];
 export const RETIRED_STEP_IDS = ['s18'];
 
 // Explicit held menu items: a preparation placeholder, a recipe-supplied ice-cream
@@ -173,11 +174,12 @@ export const SHOPPING_LINES = [
   { id: 'l44', name: 'Vanilla pod (for coconut rice pudding)', qty: 1, unit: 'each', category: 'Pantry', matchKey: 'vanilla-pod', note: 'Use pod, not extract — alcohol-free table.' },
   { id: 'l45', name: 'Mixed berries (for coconut rice pudding)', qty: 0.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'berries' },
   { id: 'l46', name: 'Toasted desiccated coconut (for coconut rice pudding)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'toasted-coconut' },
-  { id: 'l47', name: 'Sweetened condensed coconut milk (for coconut bombe)', qty: 1.5, unit: 'can', category: 'Pantry', matchKey: 'condensed-coconut-milk', note: 'Dairy-free alternative to regular condensed milk. Specialty vegan product — check health food section or Dis-Chem. Check label for milk derivatives.' },
+  { id: 'l47', name: 'Coconut milk (3 tins, to make condensed coconut milk for bombe)', qty: 1.2, unit: 'L', category: 'Pantry', matchKey: 'coconut-milk', note: 'Woolworths R16.99/400ml or PnP R21.99/400ml. Simmer with sugar to make condensed coconut milk — see recipe. Full-fat, not lite.' },
   { id: 'l48', name: 'Frozen strawberries (for coconut bombe)', qty: 0.3, unit: 'kg', category: 'Fruit & veg', matchKey: 'frozen-strawberries', note: 'Woolworths 350g R79.99 or PnP 500g R59.99. Thaw slightly, chop before folding in.' },
   { id: 'l49', name: 'Bowl + cling wrap (coconut bombe equipment)', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Medium round glass/stainless-steel bowl, cling wrap. Bring from home.' },
   { id: 'l50', name: 'Brown sugar (for gammon glaze)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'brown-sugar', note: 'For gammon glaze only.' },
   { id: 'l51', name: 'Whole cloves (for gammon)', qty: 1, unit: 'jar', category: 'Pantry', matchKey: 'cloves' },
+  { id: 'l53', name: 'White sugar (for homemade condensed coconut milk)', qty: 0.2, unit: 'kg', category: 'Pantry', matchKey: 'white-sugar', note: 'For making condensed coconut milk for the bombe. About 150 g needed.' },
 ];
 
 // Steps: durationMin is null unless MENU.md states it explicitly. "Set time" is a feature, not a guess.
@@ -214,7 +216,7 @@ export const DISHES = [
 export const RUN_SHEET = [
   { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the coconut bombe ingredient list (dairy-free); do not buy the coconut rice pudding yet; keep smoked gammon quantity/source/label pending; the strawberry & pecan coconut bombe is dairy-free (check labels for Host A); check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
   { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon and clearance-pending coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
-  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; Prepare the dairy-free coconut bombe: whip chilled coconut cream, fold in condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. DO NOT prepare smoked gammon or optional coconut rice pudding — clearance pending. Wash salad leaves; chill drinks.', phase: 'prep' },
+  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; Make the condensed coconut milk: simmer 3 tins coconut milk with 150g sugar and a pinch of salt for 45–60 min until reduced by half, then cool completely. Assemble the dairy-free coconut bombe: whip chilled coconut cream, fold in cooled condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. DO NOT prepare smoked gammon or optional coconut rice pudding — clearance pending. Wash salad leaves; chill drinks.', phase: 'prep' },
   { time: '09:30', task: 'Preheat oven to 200 °C. Potatoes in (oven batch 1). Prepare the braai or heat the grill for the espetadas.', phase: 'day' },
   { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
@@ -456,26 +458,31 @@ export const RECIPES = [
   },
   {
     id: 'r16', name: 'Strawberry & pecan coconut bombe', course: 'Dessert', img: 'd15.jpg',
-    serves: 10, prepMin: 25, cookMin: 0,
+    serves: 10, prepMin: 25, cookMin: 60,
     ingredients: [
       '600 ml full-fat coconut cream (refrigerated overnight)',
-      '500–600 g sweetened condensed coconut milk',
+      '500–600 g homemade condensed coconut milk (made from 3 tins coconut milk + sugar — see method)',
+      '3 tins (1200 ml) full-fat coconut milk (for making the condensed coconut milk)',
+      '150 g white sugar (for the condensed coconut milk)',
       '300 g frozen strawberries (chopped)',
       '100 g pecans (toasted, finely chopped)',
       '1 tsp alcohol-free vanilla',
       'Pinch of salt',
     ],
     method: [
+      'First, make the condensed coconut milk: pour 3 tins (1200 ml) coconut milk into a wide pot. Add 150 g white sugar and a pinch of salt.',
+      'Bring to a gentle simmer over medium heat, stirring until the sugar dissolves completely.',
+      'Reduce heat to low and simmer gently for 45–60 minutes, stirring occasionally, until reduced by about half and thick enough to coat a spoon. It will thicken further as it cools. Makes about 600 ml. Cool completely before using.',
       'Refrigerate the coconut cream overnight so it thickens. Chill your mixing bowl.',
       'Whip the thick coconut cream until fluffy.',
-      'Gradually fold in the condensed coconut milk.',
+      'Gradually fold in the cooled condensed coconut milk.',
       'Add the vanilla and a pinch of salt.',
       'Fold through the chopped strawberries and pecans.',
       'Transfer into a cling-film-lined bowl.',
       'Freeze overnight (at least 6 hours).',
       'To serve, invert onto a plate, peel off the cling film, and decorate with strawberries and toasted pecans.',
     ],
-    notes: 'Dairy-free — suitable for Host A. Use condensed coconut milk (not ordinary coconut milk) for a smoother, sweeter frozen dessert. If anyone has a diagnosed milk allergy, check every ingredient label for milk derivatives and cross-contamination warnings. Alcohol-free — use alcohol-free vanilla.',
+    notes: 'Dairy-free — suitable for Host A. The condensed coconut milk is made at home by simmering coconut milk with sugar until reduced by half (about 45–60 min). Make it the day before and cool completely before folding into the bombe. If anyone has a diagnosed milk allergy, check every ingredient label for milk derivatives and cross-contamination. Alcohol-free — use alcohol-free vanilla.',
   },
   {
     id: 'r17', name: 'Coconut rice pudding', course: 'Dessert', img: 'd17.jpg',

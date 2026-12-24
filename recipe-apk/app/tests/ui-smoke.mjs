@@ -108,7 +108,7 @@ console.log('✓ recipes tab renders all dishes with prep/cook times');
 click('#tabs button[data-tab="shop"]');
 assert.match(view(), /gammon/i);
 assert.match(view(), /coconut cream/i);
-assert.match(view(), /condensed/i);
+assert.match(view(), /white sugar/i);
 assert.match(view(), /strawberries/i);
 assert.match(view(), /coconut/i);
 assert.doesNotMatch(view(), /clearance pending|Preparation pending|recipe pending/i);

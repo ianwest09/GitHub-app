@@ -208,7 +208,7 @@ function renderRun() {
     <div class="rule"></div>
 
     <div class="banner info"><strong>The documented 09:30 → 13:00 run sheet</strong>
-      One cook, one oven in two batches, alcohol-free, smoked gammon on a separate platter; the strawberry & pecan coconut bombe is dairy-free (check labels for Host A), and coconut rice pudding is clearance-pending.</div>
+      One cook, one oven in two batches, alcohol-free, smoked gammon on a separate platter; the strawberry & pecan coconut bombe is dairy-free (make the condensed coconut milk at home — see recipe), and coconut rice pudding is clearance-pending.</div>
     <div class="card"><ul class="tl">${runSheet}</ul></div>
 
     <div class="card"><h3>Menu options / placeholders — not cleared yet</h3>
@@ -646,9 +646,9 @@ function renderMore() {
       <div class="banner bad" style="margin-top:12px"><strong>Excluded from the alcohol-free table</strong>
         PnP Brandy Pudding and PnP Brandy Christmas Fruit Cake are flagged and never suggested. No wine, beer or vanilla extract anywhere.</div>
       <div class="banner info"><strong>Shared table is safe for all ten</strong>
-        No sugar, yeast, wheat, dairy, vinegar, alcohol or charred cooking. Cinnamon-baked pears remain the documented shared-safe dessert; the strawberry & pecan coconut bombe is dairy-free (coconut cream and condensed coconut milk — check labels for milk cross-contamination if Host A has a diagnosed allergy). Optional coconut rice pudding is held back until Host A/dietitian clearance. </div>
+        No sugar, yeast, wheat, dairy, vinegar, alcohol or charred cooking. Cinnamon-baked pears remain the documented shared-safe dessert; the strawberry & pecan coconut bombe is dairy-free (coconut cream and homemade condensed coconut milk (simmered from coconut milk + sugar) — check labels for milk cross-contamination if Host A has a diagnosed allergy). Optional coconut rice pudding is held back until Host A/dietitian clearance. </div>
       <div class="banner warn"><strong>Three menu items are not cleared</strong>
-        Smoked gammon is a separate cured-pork platter with its own board, knife and tongs, not for Host A or Guest B. The strawberry & pecan coconut bombe is dairy-free — made with coconut cream, condensed coconut milk, frozen strawberries and pecans. Check every label for milk derivatives and cross-contamination warnings if anyone has a diagnosed milk allergy. Coconut rice pudding is an optional candidate whose previous ingredient list is for Host A review only; it is not a safety claim and is not served until cleared.</div>
+        Smoked gammon is a separate cured-pork platter with its own board, knife and tongs, not for Host A or Guest B. The strawberry & pecan coconut bombe is dairy-free — made with coconut cream, homemade condensed coconut milk (coconut milk simmered with sugar), frozen strawberries and pecans. Check every label for milk derivatives and cross-contamination warnings if anyone has a diagnosed milk allergy. Coconut rice pudding is an optional candidate whose previous ingredient list is for Host A review only; it is not a safety claim and is not served until cleared.</div>
     </div>
 
     <div class="card"><h3>Menu options / placeholders</h3>
@@ -733,7 +733,7 @@ function printCards() {
     <h2>Large-print dish labels</h2>
     <div class="label">SHARED — SAFE FOR ALL<small>No sugar · no yeast · no wheat · no dairy · no vinegar · alcohol-free</small></div>
     <div class="label">SMOKED GAMMON — NOT FOR HOST A OR GUEST B<small>Own board, own knife, own tongs · quantity/preparation pending</small></div>
-    <div class="label">COCONUT BOMBE — DAIRY-FREE<small>Strawberry & pecan · coconut cream + condensed coconut milk · check labels for milk cross-contamination</small></div>
+    <div class="label">COCONUT BOMBE — DAIRY-FREE<small>Strawberry & pecan · coconut cream + homemade condensed coconut milk · check labels for milk cross-contamination</small></div>
     <div class="label">COCONUT RICE PUDDING — HOST A CLEARANCE PENDING<small>Previous ingredient list for review only · do not serve until cleared</small></div>
     <div class="label">EXTRAS SIDEBOARD<small>For the nine · alcohol-free</small></div>
     <h2>Shopping checklist</h2>

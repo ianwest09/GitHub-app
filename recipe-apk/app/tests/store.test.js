@@ -16,11 +16,11 @@ test('fresh seed contains gammon, ice-cream bombe and coconut rice as active lin
   // Gammon is now an active line with a quantity.
   const gammon = state.lines.find((l) => l.id === 'l40');
   assert.ok(gammon && gammon.qty === 2 && /gammon/i.test(gammon.name));
-  // Coconut bombe ingredients are active (dairy-free version).
+  // Coconut bombe ingredients are active (dairy-free, homemade condensed coconut milk).
   const coconutCream = state.lines.find((l) => l.id === 'l41');
   assert.ok(coconutCream && coconutCream.qty === 2 && /coconut cream/i.test(coconutCream.name));
-  const condensed = state.lines.find((l) => l.id === 'l47');
-  assert.ok(condensed && condensed.qty === 1.5 && /condensed/i.test(condensed.name));
+  const bombeMilk = state.lines.find((l) => l.id === 'l47');
+  assert.ok(bombeMilk && bombeMilk.qty === 1.2 && /coconut milk/i.test(bombeMilk.name));
   const strawberries = state.lines.find((l) => l.id === 'l48');
   assert.ok(strawberries && strawberries.qty === 0.3 && /strawberries/i.test(strawberries.name));
   // Coconut rice pudding ingredients are active.

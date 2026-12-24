@@ -172,13 +172,16 @@ test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
   assert.equal(gr.status, 'compared');
   assert.equal(gr.selected.costCents, 17098); // 2 kg × R89.99 = R179.98, less 5% = R170.98
 
-  // Coconut bombe ingredients are priced (dairy-free version).
+  // Coconut bombe ingredients are priced (dairy-free version, homemade condensed coconut milk).
   const coconutCream = SHOPPING_LINES.find((l) => l.matchKey === 'coconut-cream');
   assert.ok(coconutCream && coconutCream.qty === 2);
   const cr = compareLine(coconutCream, PRICE_ENTRIES, ctx);
   assert.equal(cr.status, 'single');
-  const condensed = SHOPPING_LINES.find((l) => l.matchKey === 'condensed-coconut-milk');
-  assert.ok(condensed && condensed.qty === 1.5);
+  // The condensed coconut milk is now homemade from coconut milk + sugar.
+  const bombeCoconutMilk = SHOPPING_LINES.find((l) => l.id === 'l47');
+  assert.ok(bombeCoconutMilk && bombeCoconutMilk.matchKey === 'coconut-milk' && bombeCoconutMilk.qty === 1.2);
+  const whiteSugar = SHOPPING_LINES.find((l) => l.matchKey === 'white-sugar');
+  assert.ok(whiteSugar && whiteSugar.qty === 0.2);
   const strawberries = SHOPPING_LINES.find((l) => l.matchKey === 'frozen-strawberries');
   assert.ok(strawberries && strawberries.qty === 0.3);
 
