@@ -200,14 +200,14 @@ export const DISHES = [
   { id: 'd1', title: 'On arrival', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's1', title: 'Lemon–herb white bean dip', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'prep', deps: [], img: 'd1.jpg' },
     { id: 's2', title: 'Finely chop roasted almonds & pumpkin seeds', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'prep', deps: [], img: 'd2.jpg' },
-    { id: 's3', title: 'Chill the unsweetened rooibos & drinks', resource: 'FRIDGE', durationMin: 5, handsOn: false, phase: 'prep', deps: [] },
+    { id: 's3', title: 'Chill the unsweetened rooibos & drinks', resource: 'FRIDGE', durationMin: 5, handsOn: false, phase: 'prep', deps: [], img: 'd21.jpg' },
   ]},
   { id: 'd2', title: 'First course — chilled salad', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's4', title: 'Slice celery & apple thin, prep cucumber & radish', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd3.jpg' },
     { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: 5, handsOn: true, phase: 'day', deps: ['s4'], img: 'd3.jpg' },
   ]},
   { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
-    { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', temp: 200, durationMin: 45, handsOn: false, phase: 'day', deps: ['s15'] },
+    { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', temp: 200, durationMin: 45, handsOn: false, phase: 'day', deps: ['s15'], img: 'd6.jpg' },
     { id: 's7', title: 'Grill chicken & beef espetadas in a ridged grill pan', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: ['s16'], img: 'd4.jpg' },
     { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: 5, handsOn: false, phase: 'day', deps: ['s7'], img: 'd4.jpg' },
     { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: 10, handsOn: true, phase: 'day', deps: ['s17'], img: 'd5.jpg' },
@@ -221,12 +221,12 @@ export const DISHES = [
   ]},
 
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's15', title: 'Slice hasselback potatoes accordion-style', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'day', deps: [] },
-    { id: 's16', title: 'Check espetada labels; brush with olive oil & season', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [] },
-    { id: 's17', title: 'Prep gravy — warm stock, make cornflour slurry, chop parsley', resource: 'COUNTER', durationMin: 5, handsOn: true, phase: 'day', deps: [] },
-    { id: 's20', title: 'Trim & slice green beans, carrots & courgettes', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [] },
-    { id: 's21', title: 'Chop & sweat mushrooms, leeks, celery; fold in rice & press into dish', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: [] },
-    { id: 's22', title: 'Plate & present — arrange platters, garnish, large-print labels, fill drinks jugs', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: ['s5', 's6', 's8', 's9', 's12', 's13'] },
+    { id: 's15', title: 'Slice hasselback potatoes accordion-style', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd20.jpg' },
+    { id: 's16', title: 'Check espetada labels; brush with olive oil & season', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
+    { id: 's17', title: 'Prep gravy — warm stock, make cornflour slurry, chop parsley', resource: 'COUNTER', durationMin: 5, handsOn: true, phase: 'day', deps: [], img: 'd5.jpg' },
+    { id: 's20', title: 'Trim & slice green beans, carrots & courgettes', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd9.jpg' },
+    { id: 's21', title: 'Chop & sweat mushrooms, leeks, celery; fold in rice & press into dish', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd10.jpg' },
+    { id: 's22', title: 'Plate & present — arrange platters, garnish, large-print labels, fill drinks jugs', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: ['s5', 's6', 's8', 's9', 's12', 's13'], img: 'd19.jpg' },
     { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', temp: 180, durationMin: 35, handsOn: false, phase: 'prep', deps: [], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
   ]},
 ];
