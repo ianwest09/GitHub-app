@@ -136,7 +136,7 @@ export const MENU_PLACEHOLDERS = [];
 export const SHOPPING_LINES = [
   { id: 'l01', name: 'PnP Braai Chicken Espetada (2 packs, ~1.8 kg)', qty: 1.8, unit: 'kg', category: 'Meat & poultry', matchKey: 'chicken-espetada', flags: ['CHICKEN_ONLY'] },
   { id: 'l52', name: 'PnP Beef Espetada (~1 kg, plain or Pepper & Garlic)', qty: 1, unit: 'kg', category: 'Meat & poultry', matchKey: 'beef-espetada', flags: ['RED_MEAT_OK'], note: 'PnP R179.99/kg. Avoid Tequila & Lemon marinade (alcohol). Not for Guest B (chicken only).' },
-  { id: 'l03', name: 'Baby potatoes', qty: 1.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'potatoes', bundleQ: true },
+  { id: 'l03', name: 'Medium potatoes', qty: 1.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'potatoes', bundleQ: true },
   { id: 'l04', name: 'Brown rice', qty: 0.4, unit: 'kg', category: 'Pantry', matchKey: 'brown-rice' },
   { id: 'l05', name: 'Brown / red lentils', qty: 0.2, unit: 'kg', category: 'Pantry', matchKey: 'lentils' },
   { id: 'l06', name: 'Cornflour (Maizena)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'cornflour' },
@@ -207,7 +207,7 @@ export const DISHES = [
     { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: 5, handsOn: true, deps: ['s4'], img: 'd3.jpg' },
   ]},
   { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
-    { id: 's6', title: 'Roast potatoes in oven at 200 °C', resource: 'OVEN', durationMin: 40, handsOn: false, deps: [] },
+    { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', durationMin: 45, handsOn: false, deps: [] },
     { id: 's7', title: 'Grill chicken & beef espetadas on the braai', resource: 'BRAAI', durationMin: 15, handsOn: true, deps: [], img: 'd4.jpg' },
     { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: 5, handsOn: false, deps: ['s7'], img: 'd4.jpg' },
     { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: 10, handsOn: true, deps: [], img: 'd5.jpg' },
@@ -230,7 +230,7 @@ export const RUN_SHEET = [
   { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the coconut bombe ingredient list (dairy-free); do not buy the coconut rice pudding yet; keep smoked gammon quantity/source/label pending; the strawberry & pecan coconut bombe is dairy-free (check labels for Host A); check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
   { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon and clearance-pending coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
   { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; Make the condensed coconut milk: simmer 3 tins coconut milk with 150g sugar and a pinch of salt for 45–60 min until reduced by half, then cool completely. Assemble the dairy-free coconut bombe: whip chilled coconut cream, fold in cooled condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. DO NOT prepare smoked gammon or optional coconut rice pudding — clearance pending. Wash salad leaves; chill drinks.', phase: 'prep' },
-  { time: '09:30', task: 'Preheat oven to 200 °C. Potatoes in (oven batch 1). Prepare the braai or heat the grill for the espetadas.', phase: 'day' },
+  { time: '09:30', task: 'Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Prepare the braai or heat the grill for the espetadas.', phase: 'day' },
   { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
   { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
@@ -348,18 +348,18 @@ export const RECIPES = [
     notes: 'No pan juices needed — espetadas are grilled, not roasted. Stock-based gravy. No flour, yeast extract, wine or cream.',
   },
   {
-    id: 'r6', name: 'Olive oil & rosemary roast baby potatoes', course: 'Main', img: 'd6.jpg',
-    serves: 10, prepMin: 10, cookMin: 35,
+    id: 'r6', name: 'Olive oil & rosemary hasselback potatoes', course: 'Main', img: 'd6.jpg',
+    serves: 10, prepMin: 15, cookMin: 45,
     ingredients: [
-      '1.5 kg baby potatoes', '3 sprigs rosemary', '~50 ml olive oil',
+      '1.5 kg medium potatoes', '3 sprigs rosemary', '~50 ml olive oil',
       'Sea salt & black pepper',
     ],
     method: [
-      'Heat oven to 200 °C. Halve or quarter the baby potatoes if large; parboil 8 min, drain, shake to roughen edges.',
-      'Toss with olive oil, chopped rosemary, salt and pepper.',
-      'Roast on the lower shelf ~30–35 min, turning once, until crisp outside and soft inside.',
+      'Heat oven to 200 °C. Rest each potato between two chopsticks or wooden-spoon handles and slice crosswise at ~3 mm intervals, cutting almost — but not quite — through so the slices fan open.',
+      'Brush with olive oil; tuck chopped rosemary into the cuts and season with sea salt and black pepper.',
+      'Roast on the lower shelf ~45 min, basting once halfway, until the edges fan out and crisp golden while the centres stay soft.',
     ],
-    notes: 'No butter, no duck fat. Verified cost: R26.25 (PnP bundle) / R29.99 (Woolworths).',
+    notes: 'No butter, no duck fat. Verified cost: R26.25 (PnP bundle) / R29.99 (Woolworths). Hasselback needs medium potatoes — baby potatoes are too small to slice.',
   },
   {
     id: 'r7', name: 'Brown rice & lentil pilaf', course: 'Main', img: 'd7.jpg',
