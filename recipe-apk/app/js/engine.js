@@ -346,11 +346,33 @@ export function schedule(dishes, serveMinutes = 780, opts = {}) {
 
   const handsOnMin = scheduled.filter((s) => s.handsOn).reduce((sum, s) => sum + (s.end - s.start), 0);
 
+  // Oven temperature schedule — when to preheat and when to change temperature.
+  // Groups oven steps by their time windows and emits temperature change points.
+  const ovenSteps = scheduled.filter((s) => s.resource === 'OVEN' && s.temp != null)
+    .sort((a, b) => a.start - b.start);
+  const ovenSchedule = [];
+  for (const s of ovenSteps) {
+    const last = ovenSchedule[ovenSchedule.length - 1];
+    if (!last || last.temp !== s.temp) {
+      ovenSchedule.push({ time: s.start, temp: s.temp, action: last ? 'change' : 'preheat',
+        note: `${last ? 'Change oven to' : 'Preheat oven to'} ${s.temp} \u00b0C` });
+    }
+  }
+
   const warnings = [];
   for (const s of untimed) warnings.push(`"${s.title}" needs a duration before it can be scheduled.`);
   if (cyclic) warnings.push('A dependency cycle was found — check step dependencies.');
   if (scheduled.some((s) => s.end > serveMinutes)) warnings.push('Some steps finish after the target serve time.');
   for (const c of conflicts) warnings.push(`${c.resource} conflict: ${c.a} vs ${c.b} (${c.overlapMinutes} min).`);
+  // Oven temperature mismatch warning when two overlapping oven steps need different temps.
+  for (let i = 0; i < ovenSteps.length; i++)
+    for (let j = i + 1; j < ovenSteps.length; j++) {
+      const a = ovenSteps[i], b = ovenSteps[j];
+      if (a.start < b.end && b.start < a.end && a.temp !== b.temp) {
+        const lo = Math.min(a.temp, b.temp), hi = Math.max(a.temp, b.temp);
+        warnings.push(`Oven temp clash: ${a.title} (${a.temp}\u00b0C) overlaps ${b.title} (${b.temp}\u00b0C) \u2014 ${hi - lo}\u00b0C apart.`);
+      }
+    }
 
   return {
     itinerary: scheduled,
@@ -364,6 +386,88 @@ export function schedule(dishes, serveMinutes = 780, opts = {}) {
     cookFree,
     freeMinutes,
     handsOnMin,
+    ovenSchedule,
   };
+}
+
+/**
+ * Generate an iCalendar (.ics) file from a schedule.
+ * Each itinerary step becomes a VEVENT with a VALARM 5 minutes before.
+ * @param {object} result - return value of schedule()
+ * @param {string} dateStr - YYYY-MM-DD for the cooking day
+ * @returns {string} iCalendar text
+ */
+export function toICS(result, dateStr = '2026-12-25') {
+  const [yy, mm, dd] = dateStr.split('-').map(Number);
+  const pad = (n) => String(n).padStart(2, '0');
+  const toDT = (mins) => {
+    const h = Math.floor(((mins % 1440) + 1440) % 1440 / 60);
+    const m = Math.floor(((mins % 1440) + 1440) % 1440 % 60);
+    return `${yy}${pad(mm)}${pad(dd)}T${pad(h)}${pad(m)}00`;
+  };
+  const stamp = `${yy}${pad(mm)}${pad(dd)}T000000`;
+
+  let lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Christmas Lunch Buffet//Cooking Itinerary//EN',
+    'CALSCALE:GREGORIAN',
+    `X-WR-CALNAME:Christmas Lunch ${dateStr}`,
+  ];
+
+  // Serve event
+  const serveEnd = result.serveMinutes + 60;
+  lines.push('BEGIN:VEVENT');
+  lines.push(`UID:serve-${dateStr}@christmas-lunch`);
+  lines.push(`DTSTAMP:${stamp}`);
+  lines.push(`DTSTART:${toDT(result.serveMinutes)}`);
+  lines.push(`DTEND:${toDT(serveEnd)}`);
+  lines.push('SUMMARY:🍽 Serve lunch');
+  lines.push('DESCRIPTION:Lunch is served!');
+  lines.push('BEGIN:VALARM');
+  lines.push('TRIGGER:-PT5M');
+  lines.push('ACTION:DISPLAY');
+  lines.push('DESCRIPTION:5 minutes until lunch is served');
+  lines.push('END:VALARM');
+  lines.push('END:VEVENT');
+
+  // Oven temperature events
+  for (const o of result.ovenSchedule || []) {
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:oven-${o.time}-${dateStr}@christmas-lunch`);
+    lines.push(`DTSTAMP:${stamp}`);
+    lines.push(`DTSTART:${toDT(o.time)}`);
+    lines.push(`DTEND:${toDT(o.time + 2)}`);
+    lines.push(`SUMMARY:🔥 ${o.note}`);
+    lines.push('BEGIN:VALARM');
+    lines.push('TRIGGER:-PT2M');
+    lines.push('ACTION:DISPLAY');
+    lines.push(`DESCRIPTION:${o.note}`);
+    lines.push('END:VALARM');
+    lines.push('END:VEVENT');
+  }
+
+  // Step events
+  for (const s of result.itinerary) {
+    const icon = s.handsOn ? '👨‍🍳' : '⏳';
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:${s.id}-${dateStr}@christmas-lunch`);
+    lines.push(`DTSTAMP:${stamp}`);
+    lines.push(`DTSTART:${toDT(s.start)}`);
+    lines.push(`DTEND:${toDT(s.end)}`);
+    lines.push(`SUMMARY:${icon} ${s.title}`);
+    const desc = `${s.dish} | ${s.handsOn ? 'hands-on' : 'unattended'} | ${s.resource}${s.temp ? ' @ ' + s.temp + '\u00b0C' : ''} | ${s.durationMin} min`;
+    lines.push(`DESCRIPTION:${desc.replace(/\n/g, '\\n')}`);
+    // Alarm 5 min before each step
+    lines.push('BEGIN:VALARM');
+    lines.push('TRIGGER:-PT5M');
+    lines.push('ACTION:DISPLAY');
+    lines.push(`DESCRIPTION:In 5 min: ${s.title}`);
+    lines.push('END:VALARM');
+    lines.push('END:VEVENT');
+  }
+
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
 }
 

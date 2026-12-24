@@ -76,7 +76,11 @@ assert.match(view(), /No conflicts/);
 assert.match(view(), /hands-on/);
 assert.match(view(), /Day before/);
 assert.match(view(), /Lunch at/);
-console.log('✓ run sheet renders with conflict-free itinerary');
+assert.match(view(), /Oven temperature schedule/);
+assert.match(view(), /\+10 min/);
+assert.match(view(), /Calendar/);
+assert.match(view(), /Read all/);
+console.log('✓ run sheet renders with conflict-free itinerary + temp schedule + buttons');
 
 // Guest count selector is in the top bar and scales recipes.
 assert.ok(document.querySelector('#guest-display'), 'guest display missing');

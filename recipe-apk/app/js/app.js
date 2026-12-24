@@ -185,6 +185,11 @@ function renderRun() {
   const b = basket();
   const m2t = E.minutesToHHMM;
 
+  // Oven temperature schedule lines.
+  const ovenHtml = (r.ovenSchedule || []).length ? (r.ovenSchedule || []).map((o) =>
+    `<li class="oven-temp"><b class="mono">${m2t(o.time)}</b> <span>${esc(o.note)}</span></li>`).join('')
+    : '<li class="muted small">No oven steps.</li>';
+
   // --- Serve time selector ---
   const serveOpts = [660, 690, 720, 750, 780, 810, 840].map((m) =>
     `<option value="${m}"${m === serve ? ' selected' : ''}>${m2t(m)}</option>`).join('');
@@ -217,8 +222,11 @@ function renderRun() {
     return `<li class="tl-task ${s.handsOn ? 'tl-active' : 'tl-passive'}">
       <b class="mono">${m2t(s.start)}–${m2t(s.end)}</b>
       <span><strong>${esc(s.title)}</strong>
-        <div class="small muted">${esc(s.dish)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${esc(s.resource)} · ${s.durationMin} min</div></span>
-      <span class="tl-badge ${s.handsOn ? 'active' : 'passive'}">${s.handsOn ? 'cook' : 'auto'}</span>
+        <div class="small muted">${esc(s.dish)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${esc(s.resource)}${s.temp ? ` · ${s.temp} \u00b0C` : ''} · ${s.durationMin} min</div></span>
+      <span class="tl-actions">
+        <button class="btn tiny" data-act="speak-step" data-step="${esc(s.id)}" aria-label="Speak this step">🔊</button>
+        <span class="tl-badge ${s.handsOn ? 'active' : 'passive'}">${s.handsOn ? 'cook' : 'auto'}</span>
+      </span>
     </li>`;
   }).join('');
 
@@ -248,7 +256,10 @@ function renderRun() {
       <div class="serve-row">
         <label for="serve-time"><strong>Lunch at</strong></label>
         <select id="serve-time" data-serve="time">${serveOpts}</select>
-        <span class="muted small">— the whole timeline recalculates</span>
+        <span class="muted small">— recalculates</span>
+        <button class="btn small" data-act="delay-10" title="Shift everything 10 min later">+10 min</button>
+        <button class="btn small" data-act="export-ics" title="Export to your phone calendar">📅 Calendar</button>
+        <button class="btn small" data-act="speak-itinerary" title="Read the whole itinerary out loud">🔊 Read all</button>
       </div>
     </div>
 
@@ -267,6 +278,12 @@ function renderRun() {
       <div class="banner ${onTime ? 'info' : 'warn'}" style="margin-top:10px">
         <strong>${onTime ? `Everything is ready by ${m2t(serve)}${r.freeMinutes > 0 ? ` with ${r.freeMinutes} min to spare` : ''}` : `Running ${lastEnd - serve} min late — start earlier or shorten steps`}</strong>
       </div>
+    </div>
+
+    <div class="card">
+      <h3>Oven temperature schedule</h3>
+      <p class="lede">When to preheat and when to change the temperature. Two shelves share one temperature.</p>
+      <ul class="oven-list">${ovenHtml}</ul>
     </div>
 
     <div class="card">
@@ -952,6 +969,33 @@ document.addEventListener('click', (e) => {
     case 'add-price': addPriceModal(id); break;
     case 'save-price': savePrice(id); break;
     case 'clear-durations': state.durations = {}; S.save(state); render(); toast('Durations cleared'); break;
+    case 'delay-10': state.serveTime = (state.serveTime ?? 780) + 10; S.save(state); render(); toast('Pushed everything 10 min later'); break;
+    case 'export-ics': {
+      const r = E.schedule(dishes(), state.serveTime ?? 780);
+      const ics = E.toICS(r, '2026-12-25');
+      download('christmas-lunch-itinerary.ics', ics, 'text/calendar');
+      toast('Calendar exported — import into Google/Apple Calendar');
+      break;
+    }
+    case 'speak-itinerary': {
+      const r = E.schedule(dishes(), state.serveTime ?? 780);
+      const m2t = E.minutesToHHMM;
+      let txt = `Cooking itinerary for lunch at ${m2t(r.serveMinutes)}. `;
+      txt += `Start cooking at ${m2t(r.cookingStart)}. `;
+      for (const s of r.itinerary) {
+        txt += `At ${m2t(s.start)}, ${s.title}. `;
+        if (s.temp) txt += `Oven at ${s.temp} degrees. `;
+      }
+      txt += `At ${m2t(r.serveMinutes)}, serve lunch.`;
+      speak(txt);
+      toast('Reading itinerary aloud');
+      break;
+    }
+    case 'speak-step': {
+      const s = allSteps().find((x) => x.id === id);
+      if (s) speak(`${s.title}. ${s.dish}. ${s.handsOn ? 'Hands on.' : 'Unattended.'} ${s.durationMin} minutes.${s.temp ? ` Oven at ${s.temp} degrees.` : ''}`);
+      break;
+    }
     case 'cook-next': cookIndex = Math.min(cookIndex + 1, allSteps().length - 1); render(); break;
     case 'cook-prev': cookIndex = Math.max(0, cookIndex - 1); render(); break;
     case 'cook-say': { const s = allSteps()[cookIndex]; speak(`${s.title}. ${s.dish}.`); break; }

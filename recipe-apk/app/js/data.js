@@ -207,7 +207,7 @@ export const DISHES = [
     { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: 5, handsOn: true, phase: 'day', deps: ['s4'], img: 'd3.jpg' },
   ]},
   { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
-    { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', durationMin: 45, handsOn: false, phase: 'day', deps: [] },
+    { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', temp: 200, durationMin: 45, handsOn: false, phase: 'day', deps: [] },
     { id: 's7', title: 'Grill chicken & beef espetadas in a ridged grill pan', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
     { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: 5, handsOn: false, phase: 'day', deps: ['s7'], img: 'd4.jpg' },
     { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd5.jpg' },
@@ -215,13 +215,13 @@ export const DISHES = [
   { id: 'd4', title: 'Sides', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's10', title: 'Brown rice & lentil pilaf', resource: 'STOVETOP', durationMin: 35, handsOn: true, phase: 'prep', deps: [], img: 'd7.jpg' },
     { id: 's11', title: 'Silky cauliflower purée', resource: 'STOVETOP', durationMin: 20, handsOn: true, phase: 'prep', deps: [], img: 'd8.jpg' },
-    { id: 's12', title: 'Roast green beans, carrots & courgettes (batch 2)', resource: 'OVEN', durationMin: 25, handsOn: false, phase: 'day', deps: ['s6'], img: 'd9.jpg' },
-    { id: 's13', title: 'Mushroom, leek & celery stuffing bake (batch 2)', resource: 'OVEN', durationMin: 35, handsOn: false, phase: 'day', deps: ['s6'], img: 'd10.jpg' },
+    { id: 's12', title: 'Roast green beans, carrots & courgettes (batch 2)', resource: 'OVEN', temp: 200, durationMin: 25, handsOn: false, phase: 'day', deps: ['s6'], img: 'd9.jpg' },
+    { id: 's13', title: 'Mushroom, leek & celery stuffing bake (batch 2)', resource: 'OVEN', temp: 200, durationMin: 35, handsOn: false, phase: 'day', deps: ['s6'], img: 'd10.jpg' },
     { id: 's14', title: 'Tomato, roast pepper & basil relish', resource: 'COUNTER', durationMin: 40, handsOn: true, phase: 'prep', deps: [], img: 'd11.jpg' },
   ]},
 
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', durationMin: 35, handsOn: false, phase: 'prep', deps: [], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
+    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', temp: 180, durationMin: 35, handsOn: false, phase: 'prep', deps: [], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
   ]},
 ];
 

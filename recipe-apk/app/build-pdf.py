@@ -350,16 +350,21 @@ RUN_SHEET = [
 
 # ── cooking itinerary (computed backward from 13:00 by the app's engine) ────
 # One cook (hands-on tasks serialised), oven capacity 2, stovetop capacity 2.
+# Tuple: (start, end, title, resource, handsOn, temp_or_None)
 ITINERARY_DAY = [
-    ("11:40", "12:25", "Roast hasselback potatoes (oven batch 1)", "OVEN", False),
-    ("11:40", "12:15", "FREE — reheat pilaf & cauliflower purée (made ahead), set the table, prep platters, heat the grill pan", "FREE", None),
-    ("12:15", "12:30", "Grill chicken & beef espetadas in a ridged grill pan", "STOVETOP", True),
-    ("12:25", "13:00", "Mushroom, leek & celery stuffing bake (oven batch 2)", "OVEN", False),
-    ("12:30", "12:45", "Slice celery & apple; prep cucumber & radish", "COUNTER", True),
-    ("12:35", "13:00", "Roast green beans, carrots & courgettes (oven batch 2)", "OVEN", False),
-    ("12:45", "12:55", "Lemon & parsley stock-based gravy", "STOVETOP", True),
-    ("12:55", "13:00", "Dress salad with lemon juice & olive oil", "COUNTER", True),
-    ("12:55", "13:00", "Rest espetadas; slide off skewers onto platters", "COUNTER", False),
+    ("11:40", "12:25", "Roast hasselback potatoes (oven batch 1)", "OVEN", False, 200),
+    ("11:40", "12:15", "FREE — reheat pilaf & cauliflower purée (made ahead), set the table, prep platters, heat the grill pan", "FREE", None, None),
+    ("12:15", "12:30", "Grill chicken & beef espetadas in a ridged grill pan", "STOVETOP", True, None),
+    ("12:25", "13:00", "Mushroom, leek & celery stuffing bake (oven batch 2)", "OVEN", False, 200),
+    ("12:30", "12:45", "Slice celery & apple; prep cucumber & radish", "COUNTER", True, None),
+    ("12:35", "13:00", "Roast green beans, carrots & courgettes (oven batch 2)", "OVEN", False, 200),
+    ("12:45", "12:55", "Lemon & parsley stock-based gravy", "STOVETOP", True, None),
+    ("12:55", "13:00", "Dress salad with lemon juice & olive oil", "COUNTER", True, None),
+    ("12:55", "13:00", "Rest espetadas; slide off skewers onto platters", "COUNTER", False, None),
+]
+
+OVEN_SCHEDULE = [
+    ("11:40", "Preheat oven to 200 °C"),
 ]
 
 ITINERARY_PREP = [
@@ -863,7 +868,31 @@ def itinerary_page(pdf):
     pdf.cell(0, 6, "Cooking day — 11:40 to 13:00", align="L")
     y += 8
 
-    for start, end, title, res, active in ITINERARY_DAY:
+    # Oven temperature schedule
+    y += 4
+    pdf.set_font("Serif", "B", 10)
+    pdf.set_text_color(*INK)
+    pdf.set_xy(12, y)
+    pdf.cell(0, 5, "Oven temperature schedule", align="L")
+    y += 6
+    for otime, onote in OVEN_SCHEDULE:
+        if y > 282:
+            pdf.add_page(); pdf.paint_bg(CREAM); y = 26
+        pdf.set_fill_color(*GREEN if 'GREEN' in dir() else OLIVE)
+        pdf.set_fill_color(*OLIVE)
+        pdf.rect(12, y, 34, 6, style="F", round_corners=True, corner_radius=1.5)
+        pdf.set_font("Sans", "B", 7)
+        pdf.set_text_color(*CREAM)
+        pdf.set_xy(12, y + 0.7)
+        pdf.cell(34, 5, otime, align="C")
+        pdf.set_font("Serif", "", 9)
+        pdf.set_text_color(*INK)
+        pdf.set_xy(50, y)
+        pdf.cell(150, 5, onote)
+        y += 7
+
+    y += 6
+    for start, end, title, res, active, temp in ITINERARY_DAY:
         if y > 282:
             pdf.add_page(); pdf.paint_bg(CREAM); y = 26
         is_free = res == "FREE"
@@ -889,7 +918,8 @@ def itinerary_page(pdf):
         pdf.set_text_color(*INK if not is_free else OLIVE)
         tx = 12 + pill_w + 3 + bw + 4
         tw = 210 - tx - 10
-        wrapped = pdf.wrap_text(title, ("Serif", ""), 9, tw)
+        full_title = title + (f"  [{temp} \u00b0C]" if temp else "")
+        wrapped = pdf.wrap_text(full_title, ("Serif", ""), 9, tw)
         for wl in wrapped:
             pdf.set_xy(tx, y)
             pdf.cell(tw, 4.5, wl)

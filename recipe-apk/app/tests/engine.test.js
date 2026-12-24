@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   isExpired, isActive, usable, lineCost, compareLine, optimiseBasket, mergeLines,
-  scaleQty, schedule, hhmmToMinutes, minutesToHHMM, formatZAR, bundleCount,
+  scaleQty, schedule, toICS, hhmmToMinutes, minutesToHHMM, formatZAR, bundleCount,
 } from '../js/engine.js';
 import { PRICE_ENTRIES, SHOPPING_LINES, DISHES, RUN_SHEET, STORES, MENU_PLACEHOLDERS, RETIRED_SHOPPING_LINE_IDS, RECIPES } from '../js/data.js';
 
@@ -261,4 +261,42 @@ test('schedule: dependencies are respected and cycles are reported', () => {
   const a = r.itinerary.find((s) => s.id === 'a');
   const b = r.itinerary.find((s) => s.id === 'b');
   assert.ok(b.start >= a.end);
+});
+
+test('schedule: oven temperature schedule is computed', () => {
+  const r = schedule(DISHES, 780);
+  // All day-of oven steps share 200°C, so there should be a single preheat.
+  assert.ok(r.ovenSchedule.length >= 1);
+  assert.equal(r.ovenSchedule[0].action, 'preheat');
+  assert.equal(r.ovenSchedule[0].temp, 200);
+  // No temperature mismatch warnings since all oven steps are at the same temp.
+  assert.ok(!r.warnings.some((w) => /temp clash/i.test(w)));
+});
+
+test('schedule: oven temp clash is detected when temps differ', () => {
+  const dishes = [{ id: 'x', title: 'Test', steps: [
+    { id: 'a', title: 'Turkey at 170', resource: 'OVEN', temp: 170, durationMin: 120, deps: [] },
+    { id: 'b', title: 'Roasties at 220', resource: 'OVEN', temp: 220, durationMin: 60, deps: [] },
+  ]}];
+  const r = schedule(dishes, 780);
+  // The two oven tasks overlap and have different temps — should warn.
+  assert.ok(r.warnings.some((w) => /temp clash/i.test(w)));
+});
+
+test('toICS: generates a valid iCalendar with events and alarms', () => {
+  const r = schedule(DISHES, 780);
+  const ics = toICS(r, '2026-12-25');
+  // Must be a valid VCALENDAR.
+  assert.match(ics, /BEGIN:VCALENDAR/);
+  assert.match(ics, /END:VCALENDAR/);
+  // Must contain at least the serve event and step events.
+  const eventCount = (ics.match(/BEGIN:VEVENT/g) || []).length;
+  assert.ok(eventCount >= r.itinerary.length + 1, `expected >= ${r.itinerary.length + 1} events, got ${eventCount}`);
+  // Each event must have a VALARM.
+  const alarmCount = (ics.match(/BEGIN:VALARM/g) || []).length;
+  assert.equal(alarmCount, eventCount);
+  // Must have the correct serve time (13:00 = 130000).
+  assert.match(ics, /DTSTART:20261225T130000/);
+  // Must have the preheat event.
+  assert.match(ics, /Preheat oven to 200/);
 });

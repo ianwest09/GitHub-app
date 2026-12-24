@@ -142,6 +142,19 @@ tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 55%,transparen
 .serve-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .serve-row select{min-height:38px;font-size:15px;font-weight:600;padding:5px 10px;border:2px solid var(--gold);border-radius:var(--radius);background:var(--paper)}
 
+/* oven temp schedule */
+.oven-list{list-style:none;margin:0;padding:0}
+.oven-temp{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:10px;align-items:center}
+.oven-temp:first-child{border-top:0}
+.oven-temp .mono{flex:0 0 50px;font:700 12px/1.4 var(--sans);color:var(--berry)}
+.oven-temp span{font-size:13.5px}
+.oven-temp:first-child span{font-weight:700;color:var(--green)}
+
+/* tiny speak button */
+.btn.tiny{padding:4px 8px;font-size:14px;min-height:32px;line-height:1;flex:0 0 auto}
+.tl-actions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.tl-task .tl-badge{flex:0 0 auto}
+
 /* prep checklist */
 .prep-list{list-style:none;margin:0;padding:0}
 .prep-item{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}

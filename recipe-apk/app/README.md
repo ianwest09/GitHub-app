@@ -60,6 +60,12 @@ The `schedule()` function in `engine.js` produces a backward-planned, resource-c
 
 Cook Mode adds named timers, native exact alarms on Android, notifications/TTS, wake lock and a foreground service. Timers persist in `state.timers` and survive a page reload; `BootReceiver` restores native alarms after reboot.
 
+The Run sheet tab also provides:
+- **"+10 min" button** — bumps the serve time by 10 minutes and recalculates the whole timeline. Use it when you're running late; everything shifts back, the meat rests longer.
+- **Calendar export** — `toICS()` generates an `.ics` file with one VEVENT per itinerary step (plus oven preheat and serve events), each with a 5-minute VALARM. Import into Google Calendar, Apple Calendar or Outlook.
+- **Spoken itinerary** — "Read all" speaks the entire timeline via TTS (native on Android, `speechSynthesis` in browser). Each step also has a 🔊 button to speak just that step.
+- **Oven temperature schedule** — oven steps carry a `temp` field (°C). The engine computes a preheat/change schedule and warns when two oven tasks at different temperatures overlap.
+
 ## Cheaper-route logic
 
 - `usable(entry, ctx)` rejects expired rows, excluded alcohol rows, missing prices, loyalty-only rows without a card, unmet bundles and non-like-for-like products.
