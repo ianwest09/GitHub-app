@@ -58,7 +58,7 @@ export const PRICE_ENTRIES = [
   { id: 'wool-leeks', store: 'woolworths', matchKey: 'leeks', product: 'Baby Leeks 2-pack', packQty: 2, packUnit: 'each', priceCents: 2699, unitCents: 1350, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. Baby bag R26.99 for 2.' },
   { id: 'wool-celery', store: 'woolworths', matchKey: 'celery', product: 'Celery 1 head', packQty: 1, packUnit: 'head', priceCents: 2699, unitCents: 2699, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. Baby bag R26.99 each.' },
   { id: 'wool-iceberg', store: 'woolworths', matchKey: 'salad-leaves', product: 'Iceberg Lettuce each', packQty: 1, packUnit: 'head', priceCents: 2199, unitCents: 2199, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R21.99 each.' },
-  { id: 'wool-fennel', store: 'woolworths', matchKey: 'fennel', product: 'Fennel Bulb 350 g', packQty: 1, packUnit: 'bulb', priceCents: 1899, unitCents: 1899, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R18.99 per bulb.' },
+  { id: 'wool-granny-smith-apples', store: 'woolworths', matchKey: 'granny-smith-apples', product: 'Granny Smith Apples 4-pack', packQty: 4, packUnit: 'each', priceCents: 3099, unitCents: 775, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R30.99 for 4-pack. Also 1.5 kg bag R44.99. Tart green apples — avoid sweet red varieties.' },
   { id: 'wool-avocado', store: 'woolworths', matchKey: 'avocado', product: 'Loose Avocado each', packQty: 1, packUnit: 'each', priceCents: 1799, unitCents: 1799, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. ~R17.99 each.' },
   { id: 'wool-radish', store: 'woolworths', matchKey: 'radish', product: 'Celery/Radish Mix baby bag', packQty: 1, packUnit: 'bunch', priceCents: 1500, unitCents: 1500, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. Baby bag ~R26.99 mixed; estimated R15 for radish portion.' },
   { id: 'wool-tomatoes', store: 'woolworths', matchKey: 'tomatoes', product: 'Salad Tomatoes 1.5 kg', packQty: 1.5, packUnit: 'kg', priceCents: 4899, unitCents: 3300, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R48.99 per 1.5 kg = R33/kg (bulk salad tomatoes).' },
@@ -97,6 +97,7 @@ export const PRICE_ENTRIES = [
   { id: 'pnp-cucumber', store: 'pnp', matchKey: 'cucumber', product: 'PnP English Cucumber each', packQty: 1, packUnit: 'each', priceCents: 1699, unitCents: 1699, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: true, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R16.99 each (2 for R30). English cucumber.' },
   { id: 'pnp-tomatoes', store: 'pnp', matchKey: 'tomatoes', product: 'PnP Tomatoes 1.5 kg', packQty: 1.5, packUnit: 'kg', priceCents: 4999, unitCents: 3333, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R49.99 per 1.5 kg = R33.33/kg. Also Salad Tomatoes 750g R26.99.' },
   { id: 'pnp-celery', store: 'pnp', matchKey: 'celery', product: 'PnP Table Celery Bunch', packQty: 1, packUnit: 'head', priceCents: 2999, unitCents: 2999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R29.99 per bunch.' },
+  { id: 'pnp-granny-smith-apples', store: 'pnp', matchKey: 'granny-smith-apples', product: 'PnP Granny Smith Apples 1.5 kg', packQty: 1.5, packUnit: 'kg', priceCents: 3499, unitCents: 2333, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R34.99 per 1.5 kg = R23.33/kg. Cheaper than Woolworths.' },
   { id: 'pnp-peppers', store: 'pnp', matchKey: 'peppers', product: 'PnP Robot Pepper 3 Pack (3 colour)', packQty: 3, packUnit: 'each', priceCents: 4499, unitCents: 1500, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R44.99 for 3 colour peppers. Also Green Peppers 800g R39.99.' },
   { id: 'pnp-frozen-strawberries', store: 'pnp', matchKey: 'frozen-strawberries', product: 'PnP Live Well Frozen Strawberries 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 5999, unitCents: 11998, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/frozen-fruit-556619069', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R59.99 per 500 g = R119.98/kg. Need 300 g — 1 pack is plenty.' },
   { id: 'pnp-coconut-milk', store: 'pnp', matchKey: 'coconut-milk', product: 'Mayfair Coconut Milk 400 ml', packQty: 0.4, packUnit: 'L', priceCents: 2199, unitCents: 5498, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.cataloguespecials.co.za/specials/milk/pick-n-pay', promotion: false, loyalty: false, likeForLike: true, note: 'PnP, 19 Nov 2026. R21.99 per 400ml tin. Need 800ml — buy 2 tins.' },
@@ -119,7 +120,7 @@ export const PRICE_ENTRIES = [
 // Line IDs and step IDs retired with the former rice-based dessert. store.js uses these
 // to migrate saved version-1 state without discarding user settings or other local data.
 export const RETIRED_SHOPPING_LINE_IDS = ['l28', 'l29', 'l30', 'l31', 'l32'];
-export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries'];
+export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries', 'fennel'];
 export const RETIRED_STEP_IDS = ['s18'];
 
 // Explicit held menu items: a preparation placeholder, a recipe-supplied ice-cream
@@ -143,10 +144,10 @@ export const SHOPPING_LINES = [
   { id: 'l10', name: 'Courgettes', qty: 0.4, unit: 'kg', category: 'Fruit & veg', matchKey: 'courgettes' },
   { id: 'l11', name: 'Mushrooms', qty: 0.4, unit: 'kg', category: 'Fruit & veg', matchKey: 'mushrooms' },
   { id: 'l12', name: 'Leeks', qty: 3, unit: 'each', category: 'Fruit & veg', matchKey: 'leeks' },
-  { id: 'l13', name: 'Celery', qty: 1, unit: 'head', category: 'Fruit & veg', matchKey: 'celery' },
+  { id: 'l13', name: 'Celery (2 heads — salad + stuffing bake)', qty: 2, unit: 'head', category: 'Fruit & veg', matchKey: 'celery' },
   { id: 'l14', name: 'Salad leaves', qty: 2, unit: 'head', category: 'Fruit & veg', matchKey: 'salad-leaves' },
   { id: 'l15', name: 'Cucumber', qty: 3, unit: 'each', category: 'Fruit & veg', matchKey: 'cucumber' },
-  { id: 'l16', name: 'Fennel', qty: 2, unit: 'bulb', category: 'Fruit & veg', matchKey: 'fennel' },
+  { id: 'l16', name: 'Granny Smith apples (tart, not sweet red)', qty: 4, unit: 'each', category: 'Fruit & veg', matchKey: 'granny-smith-apples', note: 'Woolworths 4-pack R30.99 or PnP 1.5kg R34.99. Keep refrigerated; add to salad shortly before serving.' },
   { id: 'l17', name: 'Avocado', qty: 3, unit: 'each', category: 'Fruit & veg', matchKey: 'avocado' },
   { id: 'l18', name: 'Radish', qty: 1, unit: 'bunch', category: 'Fruit & veg', matchKey: 'radish' },
   { id: 'l19', name: 'Tomatoes', qty: 0.6, unit: 'kg', category: 'Fruit & veg', matchKey: 'tomatoes', bundleQ: true },
@@ -187,7 +188,7 @@ export const DISHES = [
     { id: 's3', title: 'Chill the unsweetened rooibos & drinks', resource: 'FRIDGE', durationMin: null, handsOn: false, deps: [] },
   ]},
   { id: 'd2', title: 'First course — chilled salad', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's4', title: 'Shred fennel, slice cucumber & radish thin', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s1'], img: 'd3.jpg' },
+    { id: 's4', title: 'Slice celery & apple thin, prep cucumber & radish', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s1'], img: 'd3.jpg' },
     { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: null, handsOn: true, deps: ['s4'], img: 'd3.jpg' },
   ]},
   { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
@@ -247,7 +248,7 @@ export const RECIPES = [
       '500 g cooked white beans (2 tins, drained & rinsed)', '2 lemons (zest + juice)',
       '2 garlic cloves', '~80 ml extra-virgin olive oil',
       'Small bunch flat-leaf parsley', 'Sea salt & black pepper',
-      'Soft vegetable batons (cucumber, carrot, fennel), lettuce cups',
+      'Soft vegetable batons (cucumber, carrot, celery), lettuce cups',
       'Plain rice cakes / 100%-rice crackers (label-checked)',
     ],
     method: [
@@ -274,21 +275,25 @@ export const RECIPES = [
     notes: 'Swap for soft avocado and cucumber cups if preferred.',
   },
   {
-    id: 'r3', name: 'Chilled fennel, cucumber & avocado salad', course: 'First course', img: 'd3.jpg',
+    id: 'r3', name: 'Celery, Granny Smith apple & dill salad', course: 'First course', img: 'd3.jpg',
     serves: 10, prepMin: 25, cookMin: 0,
     ingredients: [
-      '2 bulbs fennel', '3 cucumbers', '3 avocados', '1 bunch radish',
-      '2 heads baby leaves', '1 small bunch dill or parsley',
+      '5–6 celery stalks (preferably inner stalks)', '1–2 Granny Smith apples',
+      '3 cucumbers', '3 avocados', '1 bunch radish',
+      '2 heads baby leaves', '1 small bunch dill',
+      '¼ tsp fennel seeds (if available)',
       '100 g sunflower seeds (toasted, finely ground)', '2 lemons (juice)',
       'Extra-virgin olive oil', 'Black pepper & sea salt',
     ],
     method: [
-      'Finely shred the fennel; slice the cucumber paper-thin; slice the radish thin; dice the avocado.',
+      'Slice the celery very thinly on the diagonal. Cut the Granny Smith apple into fine julienne strips.',
+      'Lightly crush the fennel seeds and incorporate them into the lemon and olive oil dressing.',
+      'Slice the cucumber paper-thin; slice the radish thin; dice the avocado.',
       'Toast sunflower seeds in a dry pan, then grind finely.',
-      'Dress the leaves with lemon juice and olive oil; season. Fold in fennel, cucumber, radish and avocado gently.',
-      'Finish with dill/parsley and ground sunflower seeds. Keep chilled until serving.',
+      'Add the celery and apple to the salad with the cucumber, radish and avocado. Dress with the lemon and olive oil dressing; season.',
+      'Finish with dill and ground sunflower seeds. Keep chilled until serving.',
     ],
-    notes: 'No vinegar, mustard or honey.',
+    notes: 'Keep the apple slightly tart — avoid sweet red apples. Add the apple shortly before serving to preserve its colour and crispness. Keep celery refrigerated until assembly. No vinegar, mustard or honey.',
   },
   {
     id: 'r4', name: 'Pick n Pay chicken espetadas', course: 'Main', img: 'd4.jpg',

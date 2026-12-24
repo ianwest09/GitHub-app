@@ -29,7 +29,7 @@
 
 ## First course — *shared*
 
-- **Chilled fennel, cucumber & avocado salad** — baby leaves, thinly sliced radish, dill or parsley, finely ground toasted sunflower seeds, dressed with lemon juice, extra-virgin olive oil, black pepper and sea salt. Finely shred the fennel and slice the cucumber thin so it is easy to eat. No vinegar, mustard or honey.
+- **Celery, Granny Smith apple & dill salad** — baby leaves, cucumber, radish, avocado, celery stalks (sliced thin on the diagonal), Granny Smith apple (fine julienne — tart, not sweet red), dill, fennel seeds (¼ tsp, lightly crushed in the lemon and olive oil dressing), finely ground toasted sunflower seeds, dressed with lemon juice, extra-virgin olive oil, black pepper and sea salt. Add the apple shortly before serving to preserve its colour and crispness. Keep celery refrigerated until assembly. No vinegar, mustard or honey.
 
 ## The main table — *shared, all ten*
 
@@ -122,7 +122,7 @@ Hot, humid and often windy at Christmas: keep cold dishes in a cooler with ice p
 | Cauliflower | 2 large heads |
 | Green beans, baby carrots, courgettes | 400 g each |
 | Mushrooms, leeks, celery | 400 g / 3 / 1 head |
-| Salad leaves, cucumber, fennel, avocado, radish | 2 heads / 3 / 2 bulbs / 3 / 1 bunch |
+| Salad leaves, cucumber, celery, Granny Smith apples, avocado, radish | 2 heads / 3 / 2 heads / 4 / 3 / 1 bunch |
 | Tomatoes, red peppers, basil | 600 g / 3 / 1 bunch |
 | Cooked white beans, rice cakes/crackers | 500 g (2 tins) / 2 packs |
 | Almonds, pumpkin seeds, sunflower seeds, pecans | 200 g / 150 g / 100 g / 150 g — all finely chopped |
