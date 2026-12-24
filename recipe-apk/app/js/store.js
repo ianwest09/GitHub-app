@@ -57,6 +57,7 @@ export function freshState(lines) {
     lines: reconcileLines([], lines),
     customPrices: [],
     durations: {},
+    stepsDone: {}, // step id -> true when ticked off on the run sheet
     serveTime: 780, // 13:00 in minutes — lunch is served at 1pm
     agendaOverrides: {},
     dismissed: [],

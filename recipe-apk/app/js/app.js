@@ -74,6 +74,46 @@ function dishes() {
 }
 function allSteps() { return dishes().flatMap((d) => d.steps.map((s) => ({ ...s, dish: d.title }))); }
 
+/** Cooking-day steps in chronological order (from the backward-planned engine). */
+function timelineSteps() {
+  const serve = state.serveTime ?? 780;
+  const r = E.schedule(dishes(), serve);
+  // Attach the dish title to each itinerary step.
+  const byId = new Map(allSteps().map((s) => [s.id, s]));
+  return r.itinerary.map((s) => ({ ...s, dish: byId.get(s.id)?.dish || '' }));
+}
+
+/** Minutes-since-midnight for "now" on the cooking day, or null if not today. */
+function nowMinutes() {
+  if (state.today !== '2026-12-25') return null;
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+let runClock = null;
+function ensureRunClock() {
+  if (runClock) return;
+  runClock = setInterval(() => { if (tab === 'run') updateNowMarker(); }, 30000);
+}
+function updateNowMarker() {
+  const now = nowMinutes();
+  $$('.tl-now').forEach((el) => el.classList.remove('tl-now'));
+  if (now == null) return;
+  // Highlight the step that is currently in progress, or the next one if in a gap.
+  const el = $(`[data-now-step]`);
+  if (!el) return;
+  // Find the right step by scanning all data-start / data-end attributes.
+  for (const li of $$('.tl-task')) {
+    const start = Number(li.dataset.start);
+    const end = Number(li.dataset.end);
+    if (now >= start && now < end) { li.classList.add('tl-now'); return; }
+  }
+  // Not in a task — highlight the next upcoming one.
+  for (const li of $$('.tl-task')) {
+    if (Number(li.dataset.start) > now) { li.classList.add('tl-now'); return; }
+  }
+}
+
 function applyTheme() {
   const t = state.theme;
   document.body.dataset.theme = t === 'auto'
@@ -219,7 +259,9 @@ function renderRun() {
       </li>`;
     }
     const s = t.data;
-    return `<li class="tl-task ${s.handsOn ? 'tl-active' : 'tl-passive'}">
+    const done = !!state.stepsDone[s.id];
+    return `<li class="tl-task ${s.handsOn ? 'tl-active' : 'tl-passive'} ${done ? 'tl-done' : ''}" data-start="${s.start}" data-end="${s.end}">
+      <input type="checkbox" data-stepdone="${esc(s.id)}" ${done ? 'checked' : ''} aria-label="Mark ${esc(s.title)} as done" class="tl-check">
       <b class="mono">${m2t(s.start)}–${m2t(s.end)}</b>
       <span><strong>${esc(s.title)}</strong>
         <div class="small muted">${esc(s.dish)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${esc(s.resource)}${s.temp ? ` · ${s.temp} \u00b0C` : ''} · ${s.durationMin} min</div></span>
@@ -229,6 +271,11 @@ function renderRun() {
       </span>
     </li>`;
   }).join('');
+
+  // Progress bar for cooking-day steps.
+  const daySteps = timeline.filter((t) => t.kind === 'task');
+  const doneCount = daySteps.filter((t) => state.stepsDone[t.data.id]).length;
+  const pct = daySteps.length ? Math.round((doneCount / daySteps.length) * 100) : 0;
 
   const runSheet = D.RUN_SHEET.map((e) => `
     <li><b>${esc(e.time)}</b><span>${esc(e.task)}</span><div class="phase">${e.phase === 'prep' ? 'make-ahead' : 'Christmas Day'}</div></li>`).join('');
@@ -274,6 +321,10 @@ function renderRun() {
       ${r.conflicts.length === 0
         ? `<div class="banner info"><strong>No conflicts.</strong> The schedule below tells you exactly what to do, minute by minute, from ${m2t(r.cookingStart)} to ${m2t(serve)}.</div>`
         : `<div class="banner warn"><strong>${r.conflicts.length} conflict(s) detected.</strong> Adjust durations below.</div>`}
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-info"><span>${doneCount} of ${daySteps.length} steps done</span><button class="btn small" data-act="go-cook" title="Step through the cooking timeline one at a time">🍳 Cook mode</button></div>
+        <div class="progress-bar"><i style="width:${pct}%"></i></div>
+      </div>
       <ul class="tl itinerary">${tlHtml}</ul>
       <div class="banner ${onTime ? 'info' : 'warn'}" style="margin-top:10px">
         <strong>${onTime ? `Everything is ready by ${m2t(serve)}${r.freeMinutes > 0 ? ` with ${r.freeMinutes} min to spare` : ''}` : `Running ${lastEnd - serve} min late — start earlier or shorten steps`}</strong>
@@ -302,11 +353,13 @@ function renderRun() {
       <h3>Override step durations</h3>
       <p class="lede">Every step has a framework estimate. Enter your own minutes to override — the timeline above updates instantly. Saved on this device.</p>
       ${stepRows}
-      <div class="btn-row"><button class="btn small" data-act="clear-durations">Clear my durations</button></div>
+      <div class="btn-row"><button class="btn small" data-act="clear-durations">Clear my durations</button><button class="btn small" data-act="clear-done">Clear done ticks</button></div>
     </div>
 
     <div class="banner ${b.complete ? 'info' : 'warn'}"><strong>Cost data is ${Math.round(b.coverage * 100)}% complete</strong>
       ${b.missing.length} lines still need a price. The cost tab shows a partial subtotal only — never a final total.</div>`;
+  ensureRunClock();
+  updateNowMarker();
 }
 
 /* ---------------- COOK MODE ---------------- */
@@ -368,22 +421,28 @@ function releaseWakeLock() {
 }
 
 function renderCook() {
-  const steps = allSteps();
+  const steps = timelineSteps();
   const s = steps[Math.min(cookIndex, steps.length - 1)] || { title: 'No steps', dish: '' };
+  const now = nowMinutes();
+  const nowHint = now != null && s.start != null
+    ? (now >= s.start && now < s.end ? ' (in progress now)' : s.start > now ? ` (starts ${E.minutesToHHMM(s.start)})` : ' (past)')
+    : '';
+  const done = !!state.stepsDone[s.id];
   $('#view').innerHTML = `
     <h2 class="sec">Cook mode</h2>
-    <p class="lede">One step at a time, huge text, read-aloud and multiple named timers. Screen stays on while you are here.</p>
+    <p class="lede">Steps in cooking order — the same timeline as the Run sheet. One at a time, huge text, read-aloud and multiple named timers. Screen stays on while you are here.</p>
     <div class="rule"></div>
     <div class="cook-step">
-      <div class="k">Step ${cookIndex + 1} of ${steps.length} · ${esc(s.dish)}</div>
+      <div class="k">Step ${cookIndex + 1} of ${steps.length} · ${esc(s.dish)}${nowHint}</div>
       ${s.img ? `<img class="cook-img" src="img/${esc(s.img)}" alt="${esc(s.title)}" loading="lazy">` : ''}
       <h3>${esc(s.title)}</h3>
-      <div class="dish">${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${s.durationMin ? `${s.durationMin} min` : 'set time in the Run sheet tab'}
+      <div class="dish">${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${s.durationMin ? `${s.durationMin} min` : 'set time in the Run sheet tab'}${s.start != null ? ` · ${E.minutesToHHMM(s.start)}–${E.minutesToHHMM(s.end)}` : ''}
         ${s.note ? ` · ${esc(s.note)}` : ''}</div>
     </div>
     <div class="btn-row">
       <button class="btn" data-act="cook-prev">← Previous</button>
       <button class="btn primary" data-act="cook-next">Next step →</button>
+      <button class="btn ${done ? '' : 'primary'}" data-act="cook-done">${done ? '✓ Done' : 'Mark done'}</button>
       <button class="btn" data-act="cook-say">🔊 Read aloud</button>
       <button class="btn" data-act="cook-timer">⏱ Timer for this step</button>
     </div>
@@ -391,7 +450,7 @@ function renderCook() {
       <h3>Timers</h3>
       <div class="row">
         <label class="field"><span>Label</span><input id="timer-label" value="${esc(s.title)}"></label>
-        <label class="field"><span>Minutes</span><input id="timer-min" type="number" min="1" max="480" value="10"></label>
+        <label class="field"><span>Minutes</span><input id="timer-min" type="number" min="1" max="480" value="${s.durationMin || 10}"></label>
         <button class="btn primary" data-act="timer-add" style="flex:0 0 auto">Add timer</button>
       </div>
       <div class="timers" id="timers-box"></div>
@@ -957,10 +1016,12 @@ document.addEventListener('click', (e) => {
   switch (act) {
     case 'close-modal': closeModal(); break;
     case 'go-tab': tab = t.dataset.tab; render(); break;
+    case 'go-cook': { cookIndex = 0; tab = 'cook'; render(); break; }
     case 'recipe-open': openRecipe(t.dataset.recipe); break;
     case 'add-price': addPriceModal(id); break;
     case 'save-price': savePrice(id); break;
     case 'clear-durations': state.durations = {}; S.save(state); render(); toast('Durations cleared'); break;
+    case 'clear-done': state.stepsDone = {}; S.save(state); render(); toast('Done ticks cleared'); break;
     case 'delay-10': state.serveTime = (state.serveTime ?? 780) + 10; S.save(state); render(); toast('Pushed everything 10 min later'); break;
     case 'export-ics': {
       const r = E.schedule(dishes(), state.serveTime ?? 780);
@@ -984,14 +1045,19 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'speak-step': {
-      const s = allSteps().find((x) => x.id === id);
+      const s = timelineSteps().find((x) => x.id === id) || allSteps().find((x) => x.id === id);
       if (s) speak(`${s.title}. ${s.dish}. ${s.handsOn ? 'Hands on.' : 'Unattended.'} ${s.durationMin} minutes.${s.temp ? ` Oven at ${s.temp} degrees.` : ''}`);
       break;
     }
-    case 'cook-next': cookIndex = Math.min(cookIndex + 1, allSteps().length - 1); render(); break;
+    case 'cook-next': cookIndex = Math.min(cookIndex + 1, timelineSteps().length - 1); render(); break;
     case 'cook-prev': cookIndex = Math.max(0, cookIndex - 1); render(); break;
-    case 'cook-say': { const s = allSteps()[cookIndex]; speak(`${s.title}. ${s.dish}.`); break; }
-    case 'cook-timer': $('#timer-label').value = allSteps()[cookIndex].title; $('#timer-min').focus(); break;
+    case 'cook-done': {
+      const s = timelineSteps()[cookIndex];
+      if (s) { state.stepsDone[s.id] = !state.stepsDone[s.id]; S.save(state); render(); toast(state.stepsDone[s.id] ? 'Step marked done' : 'Step unmarked'); }
+      break;
+    }
+    case 'cook-say': { const s = timelineSteps()[cookIndex]; speak(`${s.title}. ${s.dish}.`); break; }
+    case 'cook-timer': $('#timer-label').value = timelineSteps()[cookIndex].title; $('#timer-min').focus(); break;
     case 'timer-add': {
       const label = $('#timer-label').value.trim() || 'Timer';
       const min = Math.max(1, Number($('#timer-min').value) || 10);
@@ -1070,6 +1136,11 @@ document.addEventListener('change', (e) => {
   if (el.dataset.serve !== undefined) {
     const v = Number(el.value);
     if (v > 0) state.serveTime = v;
+    S.save(state); render(); return;
+  }
+  if (el.dataset.stepdone !== undefined) {
+    if (el.checked) state.stepsDone[el.dataset.stepdone] = true;
+    else delete state.stepsDone[el.dataset.stepdone];
     S.save(state); render(); return;
   }
   if (el.dataset.tick !== undefined) {
