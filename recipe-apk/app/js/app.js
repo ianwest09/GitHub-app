@@ -294,13 +294,9 @@ function renderRun() {
 
     <div class="card">
       <h3>The documented run sheet</h3>
-      <p class="lede">Human-validated plan: one cook, one oven in two batches, alcohol-free. Smoked gammon on a separate platter; the strawberry &amp; pecan coconut bombe is dairy-free (make the condensed coconut milk at home — see recipe); coconut rice pudding is clearance-pending.</p>
+      <p class="lede">Human-validated plan: one cook, one oven in two batches, alcohol-free. Smoked gammon on a separate platter; the strawberry &amp; pecan coconut bombe is dairy-free (make the condensed coconut milk at home — see recipe); coconut rice pudding is Host A/dietitian cleared.</p>
       <ul class="tl">${runSheet}</ul>
     </div>
-
-    <div class="card"><h3>Menu options / placeholders — not cleared yet</h3>
-      <p class="lede">Held items are not to be bought, prepared or served until preparation details, labels, or Host A/dietitian clearance are supplied.</p>
-      <ul class="tl">${placeholdersHtml()}</ul></div>
 
     <div class="card">
       <h3>Override step durations</h3>

@@ -220,6 +220,11 @@ export const DISHES = [
     { id: 's14', title: 'Tomato, roast pepper & basil relish', resource: 'COUNTER', durationMin: 40, handsOn: true, phase: 'prep', deps: [], img: 'd11.jpg' },
   ]},
 
+  { id: 'd5', title: 'Smoked gammon (separate platter)', dietary: ['SEPARATE_PLATTER', 'NOT_HOST_A_GUEST_B'], steps: [
+    { id: 's23', title: 'Simmer gammon with onion & cloves (75 min)', resource: 'STOVETOP', durationMin: 75, handsOn: false, phase: 'day', deps: [], img: 'd14.jpg' },
+    { id: 's24', title: 'Peel rind, score fat, glaze & bake 15 min', resource: 'OVEN', temp: 200, durationMin: 20, handsOn: true, phase: 'day', deps: ['s23', 's12'], img: 'd14.jpg' },
+    { id: 's25', title: 'Rest 10 min; slice on own board with own knife', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: ['s24'], img: 'd14.jpg' },
+  ] },
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's15', title: 'Slice hasselback potatoes accordion-style', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd20.jpg' },
     { id: 's16', title: 'Check espetada labels; brush with olive oil & season', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
@@ -227,22 +232,23 @@ export const DISHES = [
     { id: 's20', title: 'Trim & slice green beans, carrots & courgettes', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd9.jpg' },
     { id: 's21', title: 'Chop & sweat mushrooms, leeks, celery; fold in rice & press into dish', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd10.jpg' },
     { id: 's22', title: 'Plate & present — arrange platters, garnish, large-print labels, fill drinks jugs', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: ['s5', 's6', 's8', 's9', 's12', 's13'], img: 'd19.jpg' },
-    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', temp: 180, durationMin: 35, handsOn: false, phase: 'prep', deps: [], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
+    { id: 's26', title: 'Coconut rice pudding — simmer rice in coconut milk, cool', resource: 'STOVETOP', durationMin: 30, handsOn: true, phase: 'prep', deps: [], img: 'd17.jpg' },
+    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', temp: 180, durationMin: 35, handsOn: false, phase: 'prep', deps: [], note: 'Shared-safe desserts: cinnamon-baked pears, strawberry & pecan coconut bombe (dairy-free, suitable for Host A), and coconut rice pudding (Host A/dietitian cleared).', img: 'd16.jpg' },
   ]},
 ];
 
 // Explicit clock times from MENU.md's one-cook schedule. No invented durations.
 export const RUN_SHEET = [
-  { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the coconut bombe ingredient list (dairy-free); do not buy the coconut rice pudding yet; keep smoked gammon quantity/source/label pending; the strawberry & pecan coconut bombe is dairy-free (check labels for Host A); check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
-  { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon and clearance-pending coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
-  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; Make the condensed coconut milk: simmer 3 tins coconut milk with 150g sugar and a pinch of salt for 45–60 min until reduced by half, then cool completely. Assemble the dairy-free coconut bombe: whip chilled coconut cream, fold in cooled condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. DO NOT prepare smoked gammon or optional coconut rice pudding — clearance pending. Wash salad leaves; chill drinks.', phase: 'prep' },
+  { time: 'A week ahead', task: 'Buy specialty items. Host A/dietitian clearance supplied — all menu items confirmed, including the smoked gammon and coconut rice pudding. Check both hosts’ diets & the alcohol-free plan. The coconut bombe is dairy-free; the coconut rice pudding is sugar-free and dairy-free.', phase: 'prep' },
+  { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, coconut rice pudding labels, gammon packaging); write large-print cards for the smoked gammon and coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
+  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; make coconut rice pudding (simmer rice in coconut milk with vanilla & cinnamon 25–30 min, cool overnight); Make the condensed coconut milk: simmer 3 tins coconut milk with 150g sugar and a pinch of salt for 45–60 min until reduced by half, then cool completely. Assemble the dairy-free coconut bombe: whip chilled coconut cream, fold in cooled condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. Wash salad leaves; chill drinks.', phase: 'prep' },
   { time: '09:30', task: 'Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Set a ridged grill pan on the stove ready for the espetadas.', phase: 'day' },
   { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
-  { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
+  { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. Slice the rested gammon on its own board/knife/tongs. Wash hands, change utensils before returning to shared dishes.', phase: 'day' },
   { time: '12:15', task: 'Grill chicken espetadas (10–12 min), then beef espetadas (8–10 min) — turn every 2–3 min, no char. Rest 5 min, slide off skewers onto warm platters. Dress salad with lemon. Put out platters, large-print labels, separate tongs for chicken and beef. Set the smoked gammon platter apart; extras sideboard at the far end.', phase: 'day' },
   { time: '12:45', task: 'Arrange espetadas on platters with lemon wedges and rosemary. Pour gravy into a labelled jug, fill the drinks jugs.', phase: 'day' },
-  { time: '13:00', task: 'Serve: salad, then main platters, then cleared desserts. Serve the dairy-free coconut bombe to all (check labels for Host A). Hold clearance-pending coconut rice pudding until Host A/dietitian clearance is supplied. You do the clearing.', phase: 'day' },
+  { time: '13:00', task: 'Serve: salad, then main platters, then desserts. Serve the dairy-free coconut bombe and coconut rice pudding to all (Host A/dietitian cleared). Set the smoked gammon platter apart. You do the clearing.', phase: 'day' },
 ];
 
 export const DIETARY_FLAGS = {

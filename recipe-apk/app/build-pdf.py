@@ -336,16 +336,16 @@ SHOPPING = [
 ]
 
 RUN_SHEET = [
-    ("A week ahead", "Buy specialty items; confirm Host A's list with her dietitian; check both hosts' diets & the alcohol-free plan.", "prep"),
-    ("Two days ahead", "Check every label (pudding, mustard, rice cakes, vanilla, cream, condensed milk, pecans); write large-print cards; pack kit.", "prep"),
-    ("Day before", "Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free pudding; make condensed coconut milk (simmer 3 tins coconut milk + 150g sugar 45–60 min, cool); assemble coconut bombe (whip coconut cream, fold in condensed coconut milk, strawberries & pecans, freeze overnight); wash salad leaves; chill drinks.", "prep"),
+    ("A week ahead", "Buy specialty items. Host A/dietitian clearance supplied — all menu items confirmed, including smoked gammon and coconut rice pudding. Check both hosts' diets & the alcohol-free plan.", "prep"),
+    ("Two days ahead", "Check every label (pudding, mustard, rice cakes, vanilla, cream, condensed milk, pecans, coconut rice pudding labels, gammon packaging); write large-print cards; pack kit.", "prep"),
+    ("Day before", "Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free pudding; make coconut rice pudding (simmer rice in coconut milk with vanilla & cinnamon 25–30 min, cool overnight); make condensed coconut milk (simmer 3 tins coconut milk + 150g sugar 45–60 min, cool); assemble coconut bombe (whip coconut cream, fold in condensed coconut milk, strawberries & pecans, freeze overnight); wash salad leaves; chill drinks.", "prep"),
         ("09:30", "Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Set a ridged grill pan on the stove ready for the espetadas.", "day"),
     ("10:15", "Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.", "day"),
     ("10:45", "Make the stock-based lemon & parsley gravy. Keep warm.", "day"),
     ("11:30", "Vegetables out; warm the pears briefly if you like. Prepare/slice gammon last on its own board/knife/tongs.", "day"),
     ("12:15", "Grill chicken espetadas (10–12 min), then beef espetadas (8–10 min) — turn every 2–3 min, no char. Rest 5 min, slide off skewers onto warm platters. Dress salad with lemon. Put out platters, labels, separate tongs for chicken and beef. Set the gammon platter apart; extras sideboard at the far end.", "day"),
     ("12:45", "Slice chicken, pour gravy into a labelled jug, fill the drinks jugs.", "day"),
-    ("13:00", "Serve: salad, then main platters, then desserts. Keep cold dishes in the cooler.", "day"),
+    ("13:00", "Serve: salad, then main platters, then desserts. Serve dairy-free coconut bombe and coconut rice pudding to all (Host A/dietitian cleared). Set gammon platter apart.", "day"),
 ]
 
 # ── cooking itinerary (computed backward from 13:00 by the app's engine) ────
@@ -370,7 +370,7 @@ ITINERARY_DAY = [
 ]
 
 OVEN_SCHEDULE = [
-    ("11:00", "Preheat oven to 200 °C"),
+    ("10:20", "Preheat oven to 200 °C"),
 ]
 
 ITINERARY_PREP = [
@@ -380,6 +380,7 @@ ITINERARY_PREP = [
     ("35 min", "Brown rice & lentil pilaf (reheat on the day)", "STOVETOP", True),
     ("20 min", "Silky cauliflower purée (reheat on the day)", "STOVETOP", True),
     ("40 min", "Tomato, roast pepper & basil relish", "COUNTER", True),
+    ("30 min", "Coconut rice pudding — simmer rice in coconut milk, cool", "STOVETOP", True),
     ("35 min", "Bake pears with cinnamon until very soft", "OVEN", False),
 ]
 
@@ -826,7 +827,7 @@ def itinerary_page(pdf):
     pdf.set_font("Sans", "", 8.5)
     pdf.set_text_color(*MUTED)
     pdf.set_xy(12, y)
-    pdf.multi_cell(186, 4.2, "Backward-planned from 13:00. One cook — hands-on tasks are serialised so you're never doing two things at once. Oven holds 2 shelves, stove 2 burners. Start cooking at 10:45.", align="L")
+    pdf.multi_cell(186, 4.2, "Backward-planned from 13:00. One cook — hands-on tasks are serialised so you're never doing two things at once. Oven holds 2 shelves, stove 2 burners. Start cooking at 10:05.", align="L")
     y += 14
 
     # Stats row
@@ -871,7 +872,7 @@ def itinerary_page(pdf):
     pdf.set_font("Serif", "B", 11)
     pdf.set_text_color(*INK)
     pdf.set_xy(12, y)
-    pdf.cell(0, 6, "Cooking day — 10:45 to 13:00", align="L")
+    pdf.cell(0, 6, "Cooking day — 10:05 to 13:00", align="L")
     y += 8
 
     # Oven temperature schedule
