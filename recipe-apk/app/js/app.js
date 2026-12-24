@@ -397,7 +397,7 @@ function renderCook() {
       <div class="timers" id="timers-box"></div>
     </div>
     <div class="banner info"><strong>Dietary guardrails</strong>
-      Alcohol-free table for all ten. Smoked gammon has its own board, knife and tongs — prep last, wash hands, change utensils, and never pass shared gravy over its platter. Smoked gammon is not for Host A or Guest B. The strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination). Coconut rice pudding is Host A clearance-pending and not served until cleared.
+      Alcohol-free table for all ten. Smoked gammon has its own board, knife and tongs — prep last, wash hands, change utensils, and never pass shared gravy over its platter. Smoked gammon is not for Host A or Guest B. The strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination). Coconut rice pudding is Host A/dietitian cleared and served to all.
       Nuts and seeds are finely chopped; both hosts in their 80s, including Host A, get boneless chicken and tender vegetables.</div>`;
   paintTimers();
   ensureTimerClock();
@@ -714,14 +714,10 @@ function renderMore() {
       <div class="banner bad" style="margin-top:12px"><strong>Excluded from the alcohol-free table</strong>
         PnP Brandy Pudding and PnP Brandy Christmas Fruit Cake are flagged and never suggested. No wine, beer or vanilla extract anywhere.</div>
       <div class="banner info"><strong>Shared table is safe for all ten</strong>
-        No sugar, yeast, wheat, dairy, vinegar, alcohol or charred cooking. Cinnamon-baked pears remain the documented shared-safe dessert; the strawberry & pecan coconut bombe is dairy-free (coconut cream and homemade condensed coconut milk (simmered from coconut milk + sugar) — check labels for milk cross-contamination if Host A has a diagnosed allergy). Optional coconut rice pudding is held back until Host A/dietitian clearance. </div>
-      <div class="banner warn"><strong>Three menu items are not cleared</strong>
-        Smoked gammon is a separate cured-pork platter with its own board, knife and tongs, not for Host A or Guest B. The strawberry & pecan coconut bombe is dairy-free — made with coconut cream, homemade condensed coconut milk (coconut milk simmered with sugar), frozen strawberries and pecans. Check every label for milk derivatives and cross-contamination warnings if anyone has a diagnosed milk allergy. Coconut rice pudding is an optional candidate whose previous ingredient list is for Host A review only; it is not a safety claim and is not served until cleared.</div>
+        No sugar, yeast, wheat, dairy, vinegar, alcohol or charred cooking. Cinnamon-baked pears remain the documented shared-safe dessert; the strawberry & pecan coconut bombe is dairy-free (coconut cream and homemade condensed coconut milk (simmered from coconut milk + sugar) — check labels for milk cross-contamination if Host A has a diagnosed allergy). Coconut rice pudding is Host A/dietitian cleared and served to all. </div>
+      <div class="banner warn"><strong>Smoked gammon is a separate platter</strong>
+        Smoked gammon is a separate cured-pork platter with its own board, knife and tongs, not for Host A or Guest B. The strawberry & pecan coconut bombe is dairy-free — made with coconut cream, homemade condensed coconut milk (coconut milk simmered with sugar), frozen strawberries and pecans. Check every label for milk derivatives and cross-contamination warnings if anyone has a diagnosed milk allergy.</div>
     </div>
-
-    <div class="card"><h3>Menu options / placeholders</h3>
-      <p class="lede">The coconut bombe is dairy-free and ready to prepare. Coconut rice pudding preparation details, labels and Host A/dietitian clearance are pending where noted. These are guardrails, not medical advice.</p>
-      <ul class="tl">${placeholdersHtml()}</ul></div>
 
     <div class="card"><h3>Settings</h3>
       <div class="grid2">
@@ -802,7 +798,7 @@ function printCards() {
     <div class="label">SHARED — SAFE FOR ALL<small>No sugar · no yeast · no wheat · no dairy · no vinegar · alcohol-free</small></div>
     <div class="label">SMOKED GAMMON — NOT FOR HOST A OR GUEST B<small>Own board, own knife, own tongs · quantity/preparation pending</small></div>
     <div class="label">COCONUT BOMBE — DAIRY-FREE<small>Strawberry & pecan · coconut cream + homemade condensed coconut milk · check labels for milk cross-contamination</small></div>
-    <div class="label">COCONUT RICE PUDDING — HOST A CLEARANCE PENDING<small>Previous ingredient list for review only · do not serve until cleared</small></div>
+    <div class="label">COCONUT RICE PUDDING — DAIRY-FREE · CLEARED<small>No added sugar · Host A/dietitian cleared</small></div>
     <div class="label">EXTRAS SIDEBOARD<small>For the nine · alcohol-free</small></div>
     <h2>Shopping checklist</h2>
     <ul>${state.lines.map((l) => `<li>☐ ${esc(l.name)} — ${qtyText(l)}</li>`).join('')}</ul>`;
