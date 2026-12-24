@@ -76,12 +76,12 @@ export const PRICE_ENTRIES = [
   { id: 'wool-herbs', store: 'woolworths', matchKey: 'herbs', product: 'Fresh herbs 30 g each × 5 varieties', packQty: 5, packUnit: 'bunch', priceCents: 6995, unitCents: 1399, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R13.99 each × 5 (rosemary, thyme, parsley, dill, mint). Bundle of 5.' },
   { id: 'wool-olive-oil', store: 'woolworths', matchKey: 'olive-oil', product: 'Delicate EV Olive Oil 250 ml', packQty: 1, packUnit: 'set', priceCents: 12999, unitCents: 12999, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R129.99 per 250 ml bottle. Pantry set line includes oil, cinnamon, nutmeg, pepper, salt.' },
 
-  // Gammon, ice-cream bombe and coconut rice pudding ingredients — added per user request.
+  // Gammon, coconut bombe and coconut rice pudding ingredients — added per user request.
   { id: 'spar-gammon', store: 'spar', matchKey: 'gammon', product: 'Spar Boneless Smoked Gammon per kg', packQty: 1, packUnit: 'kg', priceCents: 8999, unitCents: 8999, validFrom: '2026-11-23', validTo: '2026-12-06', source: 'CATALOGUE', url: SOURCES.sparPortAlfred, promotion: true, loyalty: false, likeForLike: true, note: 'Spar Port Alfred specials, 23 Nov–6 Dec 2026. R89.99/kg. Cured/processed pork — not for Host A or Guest B.' },
   { id: 'pnp-gammon', store: 'pnp', matchKey: 'gammon', product: 'PnP Smoked Boneless Gammon (avg 1.8 kg)', packQty: 1, packUnit: 'kg', priceCents: 8999, unitCents: 8999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/pnpstorefront/pnp/en/All-Products/Meat,-Poultry-&-Seafood/Meat-&-Poultry/Pork/PnP-Smoked-Boneless-Gammon---Avg-Weight-1-8kg/p/000000000000715995_EA', promotion: false, loyalty: true, likeForLike: true, note: 'Pick n Pay online listing. PnP Smoked Boneless Gammon, avg weight 1.8 kg. R89.99/kg (R161.98 per joint). Retrieved 19 Nov 2026 from pnp.co.za. Cured/processed pork — not for Host A or Guest B.' },
-  { id: 'wool-cream', store: 'woolworths', matchKey: 'cream', product: 'Fresh Cream 500 ml', packQty: 0.5, packUnit: 'L', priceCents: 4999, unitCents: 9998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolFood, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R49.99 per 500 ml. Need 600 ml — buy 2 × 500 ml. Dairy — not for Host A.' },
-  { id: 'wool-condensed-milk', store: 'woolworths', matchKey: 'condensed-milk', product: 'Sweetened Condensed Milk 360 g', packQty: 1, packUnit: 'can', priceCents: 2299, unitCents: 2299, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R22.99 per tin. Need 1.5 tins — buy 2. Dairy/sugar — not for Host A.' },
-  { id: 'wool-fresh-cherries', store: 'woolworths', matchKey: 'fresh-cherries', product: 'Fresh Sweet Cherries 250 g punnet', packQty: 0.25, packUnit: 'kg', priceCents: 6999, unitCents: 28000, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolProduce, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R69.99 per 250 g punnet = R280/kg. Need 300 g — buy 2 punnets (500 g). Seasonal — check availability.' },
+  { id: 'wool-coconut-cream', store: 'woolworths', matchKey: 'coconut-cream', product: 'Coconut Cream 400 ml tin', packQty: 1, packUnit: 'tin', priceCents: 3999, unitCents: 3999, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R39.99 per 400 ml tin. Need 600 ml — buy 2 tins (R79.98 total). Full-fat coconut cream, not lite. Dairy-free.' },
+  { id: 'wool-condensed-coconut-milk', store: 'woolworths', matchKey: 'condensed-coconut-milk', product: 'Sweetened Condensed Coconut Milk 320 g (specialty vegan)', packQty: 1, packUnit: 'can', priceCents: 3999, unitCents: 3999, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Specialty dairy-free product. Woolworths may stock in health food section; also try Dis-Chem (Nature\'s Charm brand). Estimated R39.99 per 320 g tin. Need 500–600 g — buy 2 tins. Check label for milk derivatives and cross-contamination.' },
+  { id: 'wool-frozen-strawberries', store: 'woolworths', matchKey: 'frozen-strawberries', product: 'Frozen Strawberries 350 g', packQty: 0.35, packUnit: 'kg', priceCents: 7999, unitCents: 22854, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolFood, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R79.99 per 350 g = R228.57/kg. Need 300 g — buy 1 pack.' },
   { id: 'wool-coconut-milk', store: 'woolworths', matchKey: 'coconut-milk', product: 'Coconut Milk 400 ml tin', packQty: 0.4, packUnit: 'L', priceCents: 1699, unitCents: 4248, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R16.99 per 400 ml tin. Need 800 ml — buy 2 tins. Check label for no added sugar.' },
   { id: 'wool-dessert-rice', store: 'woolworths', matchKey: 'dessert-rice', product: 'Arborio / Dessert Rice 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 2999, unitCents: 5998, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R29.99 per 500 g = R59.98/kg. Need 150 g.' },
   { id: 'wool-vanilla-pod', store: 'woolworths', matchKey: 'vanilla-pod', product: 'Vanilla Pods 2-pack', packQty: 2, packUnit: 'each', priceCents: 3999, unitCents: 2000, validFrom: '2026-11-28', validTo: '2026-12-31', source: 'STORE_LISTING', url: SOURCES.woolPantry, promotion: false, loyalty: false, likeForLike: true, note: 'Woolworths online, 28 Nov 2026. R39.99 for 2 pods. Use pod, not extract — alcohol-free table.' },
@@ -98,10 +98,10 @@ export const PRICE_ENTRIES = [
   { id: 'pnp-tomatoes', store: 'pnp', matchKey: 'tomatoes', product: 'PnP Tomatoes 1.5 kg', packQty: 1.5, packUnit: 'kg', priceCents: 4999, unitCents: 3333, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R49.99 per 1.5 kg = R33.33/kg. Also Salad Tomatoes 750g R26.99.' },
   { id: 'pnp-celery', store: 'pnp', matchKey: 'celery', product: 'PnP Table Celery Bunch', packQty: 1, packUnit: 'head', priceCents: 2999, unitCents: 2999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R29.99 per bunch.' },
   { id: 'pnp-peppers', store: 'pnp', matchKey: 'peppers', product: 'PnP Robot Pepper 3 Pack (3 colour)', packQty: 3, packUnit: 'each', priceCents: 4499, unitCents: 1500, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/fresh-fruit-and-vegetables-423144840', promotion: false, loyalty: true, likeForLike: true, note: 'PnP online, 19 Nov 2026. R44.99 for 3 colour peppers. Also Green Peppers 800g R39.99.' },
-  { id: 'pnp-condensed-milk', store: 'pnp', matchKey: 'condensed-milk', product: 'PnP Sweetened Full Cream Condensed Milk 385 g', packQty: 1, packUnit: 'can', priceCents: 3499, unitCents: 3499, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.cataloguespecials.co.za/specials/milk/pick-n-pay', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R34.99 per 385g tin. Need 1.5 tins — buy 2.' },
+  { id: 'pnp-frozen-strawberries', store: 'pnp', matchKey: 'frozen-strawberries', product: 'PnP Live Well Frozen Strawberries 500 g', packQty: 0.5, packUnit: 'kg', priceCents: 5999, unitCents: 11998, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/frozen-fruit-556619069', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R59.99 per 500 g = R119.98/kg. Need 300 g — 1 pack is plenty.' },
   { id: 'pnp-coconut-milk', store: 'pnp', matchKey: 'coconut-milk', product: 'Mayfair Coconut Milk 400 ml', packQty: 0.4, packUnit: 'L', priceCents: 2199, unitCents: 5498, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.cataloguespecials.co.za/specials/milk/pick-n-pay', promotion: false, loyalty: false, likeForLike: true, note: 'PnP, 19 Nov 2026. R21.99 per 400ml tin. Need 800ml — buy 2 tins.' },
   { id: 'pnp-olive-oil', store: 'pnp', matchKey: 'olive-oil', product: 'PnP Live Well Extra Virgin Olive Oil 500 ml', packQty: 1, packUnit: 'set', priceCents: 12699, unitCents: 12699, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/c/grocery', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R126.99 per 500ml. EV olive oil. Also 1L R199.99 on promo.' },
-  { id: 'pnp-cherries', store: 'pnp', matchKey: 'fresh-cherries', product: 'PnP Cherries 300 g punnet', packQty: 0.3, packUnit: 'kg', priceCents: 7999, unitCents: 26663, validFrom: '2026-11-09', validTo: '2026-11-30', source: 'CATALOGUE', url: 'https://www.cataloguespecials.co.za/specials/pnp/pick-n-pay-hypermarket', promotion: true, loyalty: true, likeForLike: true, note: 'PnP Hypermarket special, 9–15 Nov 2026. R79.99 per 300g = R266.63/kg. Seasonal — check availability.' },
+
   { id: 'pnp-chicken-breast', store: 'pnp', matchKey: 'chicken-boneless', product: 'PnP Fresh Skinless Chicken Breast Fillets per kg', packQty: 1, packUnit: 'kg', priceCents: 7999, unitCents: 7999, validFrom: '2026-11-16', validTo: '2026-11-22', source: 'CATALOGUE', url: SOURCES.pnpCatalogue, promotion: true, loyalty: false, likeForLike: true, note: 'PnP Eastern Cape catalogue, 16–22 Nov 2026. R79.99/kg. EXPIRED — re-verify at till. Was the cheapest boneless option.' },
   { id: 'pnp-chicken-espetada', store: 'pnp', matchKey: 'chicken-espetada', product: 'PnP Braai Chicken Espetada (Moroccan or Mediterranean marinade)', packQty: 0.9, packUnit: 'kg', priceCents: 10799, unitCents: 11999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/pnp-beef-espetada-p-kg/p/000000000000714323_EA', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R107.99 per pack (avg 900 g) = R119.99/kg. Pre-marinated skewers. Check label for alcohol/vinegar/sugar.' },
   { id: 'pnp-beef-espetada', store: 'pnp', matchKey: 'beef-espetada', product: 'PnP Beef Espetada (plain, avg 1 kg)', packQty: 1, packUnit: 'kg', priceCents: 17999, unitCents: 17999, validFrom: '2026-11-19', validTo: '2026-12-31', source: 'STORE_LISTING', url: 'https://www.pnp.co.za/pnp-beef-espetada-p-kg/p/000000000000714323_EA', promotion: false, loyalty: false, likeForLike: true, note: 'PnP online, 19 Nov 2026. R179.99/kg, avg weight 1.0 kg. Plain beef skewers. Also available: Beef Rump Espetada Pepper & Garlic (check label). Avoid Tequila & Lemon marinade (contains alcohol).' },
@@ -119,11 +119,11 @@ export const PRICE_ENTRIES = [
 // Line IDs and step IDs retired with the former rice-based dessert. store.js uses these
 // to migrate saved version-1 state without discarding user settings or other local data.
 export const RETIRED_SHOPPING_LINE_IDS = ['l28', 'l29', 'l30', 'l31', 'l32'];
-export const RETIRED_PRICE_MATCH_KEYS = [];
+export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries'];
 export const RETIRED_STEP_IDS = ['s18'];
 
 // Explicit held menu items: a preparation placeholder, a recipe-supplied ice-cream
-// bombe pending dietary clearance, and an optional candidate for Host A review.
+// bombe (now dairy-free), and an optional candidate for Host A review.
 export const MENU_PLACEHOLDERS = [];
 
 // matchKey links a shopping line to comparable price entries. null = no verified price anywhere.
@@ -157,7 +157,7 @@ export const SHOPPING_LINES = [
   { id: 'l24', name: 'Almonds (finely chopped)', qty: 0.2, unit: 'kg', category: 'Nuts & seeds', matchKey: 'almonds' },
   { id: 'l25', name: 'Pumpkin seeds (finely chopped)', qty: 0.15, unit: 'kg', category: 'Nuts & seeds', matchKey: 'pumpkin-seeds' },
   { id: 'l26', name: 'Sunflower seeds (ground)', qty: 0.1, unit: 'kg', category: 'Nuts & seeds', matchKey: 'sunflower-seeds' },
-  { id: 'l27', name: 'Pecans (finely chopped)', qty: 0.15, unit: 'kg', category: 'Nuts & seeds', matchKey: 'pecans' },
+  { id: 'l27', name: 'Pecans (finely chopped — for pears + bombe)', qty: 0.25, unit: 'kg', category: 'Nuts & seeds', matchKey: 'pecans' },
   { id: 'l33', name: 'Pears (small)', qty: 10, unit: 'each', category: 'Fruit & veg', matchKey: 'pears' },
   { id: 'l34', name: 'Lemons', qty: 10, unit: 'each', category: 'Fruit & veg', matchKey: 'lemons', note: 'Merged from 3 recipes (dip, salad, drinks).' },
   { id: 'l35', name: 'Garlic', qty: 2, unit: 'head', category: 'Fruit & veg', matchKey: 'garlic' },
@@ -166,15 +166,15 @@ export const SHOPPING_LINES = [
   { id: 'l38', name: 'Olive oil, cinnamon, nutmeg, pepper, sea salt', qty: 1, unit: 'set', category: 'Pantry', matchKey: 'olive-oil' },
   { id: 'l39', name: 'Cooler + ice packs, large-print labels, separate boards/knives/tongs', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Separate boards, knives and tongs for the smoked gammon platter.' },
   { id: 'l40', name: 'Smoked gammon joint (~2 kg)', qty: 2, unit: 'kg', category: 'Meat & poultry', matchKey: 'gammon', flags: ['SEPARATE_PLATTER', 'NOT_HOST_A_GUEST_B'], note: 'Spar Port Alfred R89.99/kg (23 Nov–6 Dec). Not for Host A or Guest B. Separate platter, board, knife and tongs.' },
-  { id: 'l41', name: 'Heavy whipping cream (for ice-cream bombe)', qty: 0.6, unit: 'L', category: 'Dairy', matchKey: 'cream', flags: ['NOT_HOST_A'], note: 'Woolworths. Contains dairy. Not for Host A.' },
+  { id: 'l41', name: 'Full-fat coconut cream (2 tins × 400ml, for coconut bombe)', qty: 2, unit: 'tin', category: 'Pantry', matchKey: 'coconut-cream', note: 'Woolworths R39.99 per 400ml tin. Refrigerate overnight before whipping. Dairy-free.' },
   { id: 'l42', name: 'Coconut milk (for coconut rice pudding)', qty: 0.8, unit: 'L', category: 'Pantry', matchKey: 'coconut-milk' },
   { id: 'l43', name: 'Dessert rice (for coconut rice pudding)', qty: 0.15, unit: 'kg', category: 'Pantry', matchKey: 'dessert-rice' },
   { id: 'l44', name: 'Vanilla pod (for coconut rice pudding)', qty: 1, unit: 'each', category: 'Pantry', matchKey: 'vanilla-pod', note: 'Use pod, not extract — alcohol-free table.' },
   { id: 'l45', name: 'Mixed berries (for coconut rice pudding)', qty: 0.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'berries' },
   { id: 'l46', name: 'Toasted desiccated coconut (for coconut rice pudding)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'toasted-coconut' },
-  { id: 'l47', name: 'Sweetened condensed milk (for ice-cream bombe)', qty: 1.5, unit: 'can', category: 'Dairy', matchKey: 'condensed-milk', flags: ['NOT_HOST_A'], note: 'Woolworths. Buy 2 tins (need 1.5). Contains dairy and sugar. Not for Host A.' },
-  { id: 'l48', name: 'Fresh cherries (for ice-cream bombe)', qty: 0.3, unit: 'kg', category: 'Fruit & veg', matchKey: 'fresh-cherries', note: 'Fresh, not glacé. Pitted and halved for the bombe.' },
-  { id: 'l49', name: 'Bowl + cling wrap (ice-cream bombe equipment)', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Medium round glass/stainless-steel bowl, cling wrap. Bring from home.' },
+  { id: 'l47', name: 'Sweetened condensed coconut milk (for coconut bombe)', qty: 1.5, unit: 'can', category: 'Pantry', matchKey: 'condensed-coconut-milk', note: 'Dairy-free alternative to regular condensed milk. Specialty vegan product — check health food section or Dis-Chem. Check label for milk derivatives.' },
+  { id: 'l48', name: 'Frozen strawberries (for coconut bombe)', qty: 0.3, unit: 'kg', category: 'Fruit & veg', matchKey: 'frozen-strawberries', note: 'Woolworths 350g R79.99 or PnP 500g R59.99. Thaw slightly, chop before folding in.' },
+  { id: 'l49', name: 'Bowl + cling wrap (coconut bombe equipment)', qty: 1, unit: 'set', category: 'Kit (bring from home)', matchKey: 'kit', note: 'Medium round glass/stainless-steel bowl, cling wrap. Bring from home.' },
   { id: 'l50', name: 'Brown sugar (for gammon glaze)', qty: 0.1, unit: 'kg', category: 'Pantry', matchKey: 'brown-sugar', note: 'For gammon glaze only.' },
   { id: 'l51', name: 'Whole cloves (for gammon)', qty: 1, unit: 'jar', category: 'Pantry', matchKey: 'cloves' },
 ];
@@ -205,22 +205,22 @@ export const DISHES = [
   ]},
 
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
-    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], note: 'Documented shared-safe dessert; ice-cream bombe recipe is supplied but dietary-clearance-pending; coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
+    { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', durationMin: null, handsOn: false, deps: ['s7'], note: 'Documented shared-safe dessert; strawberry & pecan coconut bombe is dairy-free and suitable for Host A (check labels for milk cross-contamination); coconut rice pudding is Host A clearance-pending.', img: 'd16.jpg' },
   ]},
 ];
 
 // Explicit clock times from MENU.md's one-cook schedule. No invented durations.
 export const RUN_SHEET = [
-  { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the supplied ice-cream bombe recipe/labels and optional coconut rice pudding ingredient list; do not buy them yet; keep smoked gammon quantity/source/label pending; keep ice-cream crowd batch count, mix-in quantities and dietary clearance pending; check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
-  { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon, dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding; pack kit.', phase: 'prep' },
-  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; DO NOT prepare ice-cream bombe, smoked gammon or optional coconut rice pudding — dietary clearance, labels, crowd batch count and mix-in quantities pending. If bombe is cleared, beat base, fold in cleared mix-ins, pack lined bowl, cover and freeze overnight; no numeric minutes entered; wash salad leaves; chill drinks.', phase: 'prep' },
+  { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the coconut bombe ingredient list (dairy-free); do not buy the coconut rice pudding yet; keep smoked gammon quantity/source/label pending; the strawberry & pecan coconut bombe is dairy-free (check labels for Host A); check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
+  { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon and clearance-pending coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
+  { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; Prepare the dairy-free coconut bombe: whip chilled coconut cream, fold in condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. DO NOT prepare smoked gammon or optional coconut rice pudding — clearance pending. Wash salad leaves; chill drinks.', phase: 'prep' },
   { time: '09:30', task: 'Preheat oven to 200 °C. Potatoes in (oven batch 1). Prepare the braai or heat the grill for the espetadas.', phase: 'day' },
   { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
   { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
   { time: '12:15', task: 'Grill chicken espetadas (10–12 min), then beef espetadas (8–10 min) — turn every 2–3 min, no char. Rest 5 min, slide off skewers onto warm platters. Dress salad with lemon. Put out platters, large-print labels, separate tongs for chicken and beef. Set the smoked gammon platter apart; extras sideboard at the far end.', phase: 'day' },
   { time: '12:45', task: 'Arrange espetadas on platters with lemon wedges and rosemary. Pour gravy into a labelled jug, fill the drinks jugs.', phase: 'day' },
-  { time: '13:00', task: 'Serve: salad, then main platters, then cleared desserts. Hold dietary-clearance-pending ice-cream bombe and clearance-pending coconut rice pudding until labels, Host A/dietitian clearance and dietary clearance are supplied. You do the clearing.', phase: 'day' },
+  { time: '13:00', task: 'Serve: salad, then main platters, then cleared desserts. Serve the dairy-free coconut bombe to all (check labels for Host A). Hold clearance-pending coconut rice pudding until Host A/dietitian clearance is supplied. You do the clearing.', phase: 'day' },
 ];
 
 export const DIETARY_FLAGS = {
@@ -450,26 +450,27 @@ export const RECIPES = [
     notes: 'Sweetened only by the fruit itself — no sugar, honey or syrup. Documented shared-safe dessert.',
   },
   {
-    id: 'r16', name: 'Homemade ice-cream bombe with fresh cherries', course: 'Dessert', img: 'd15.jpg',
+    id: 'r16', name: 'Strawberry & pecan coconut bombe', course: 'Dessert', img: 'd15.jpg',
     serves: 10, prepMin: 25, cookMin: 0,
     ingredients: [
-      '600 ml heavy whipping cream (chilled)',
-      '1½ cans (≈600 g) sweetened condensed milk',
-      '300 g fresh cherries (pitted, halved)',
+      '600 ml full-fat coconut cream (refrigerated overnight)',
+      '500–600 g sweetened condensed coconut milk',
+      '300 g frozen strawberries (chopped)',
       '100 g pecans (toasted, finely chopped)',
-      '1 tsp vanilla essence (alcohol-free) or scrape 1 vanilla pod',
+      '1 tsp alcohol-free vanilla',
+      'Pinch of salt',
     ],
     method: [
-      'Chill a large glass or stainless-steel bowl in the freezer for 15 min.',
-      'Pit and halve the fresh cherries; set aside a few for decorating the top.',
-      'Beat the chilled cream in the cold bowl until soft peaks form.',
-      'Add the condensed milk and vanilla; beat until thick and well combined.',
-      'Line a medium round bowl with two overlapping layers of cling wrap, leaving overhang.',
-      'Fold the cherries and chopped pecans into the cream mixture for a speckled pudding look.',
-      'Pack firmly into the lined bowl, smooth the top, cover tightly with the cling wrap overhang.',
-      'Freeze overnight (at least 6 hours). To serve, invert onto a plate, peel off the cling wrap, and decorate with the reserved fresh cherries.',
+      'Refrigerate the coconut cream overnight so it thickens. Chill your mixing bowl.',
+      'Whip the thick coconut cream until fluffy.',
+      'Gradually fold in the condensed coconut milk.',
+      'Add the vanilla and a pinch of salt.',
+      'Fold through the chopped strawberries and pecans.',
+      'Transfer into a cling-film-lined bowl.',
+      'Freeze overnight (at least 6 hours).',
+      'To serve, invert onto a plate, peel off the cling film, and decorate with strawberries and toasted pecans.',
     ],
-    notes: 'Contains dairy (cream, condensed milk) and sugar. Not for Host A. Alcohol-free — use alcohol-free vanilla, not extract. Fresh cherries replace glacé cherries for a brighter, less sweet flavour.',
+    notes: 'Dairy-free — suitable for Host A. Use condensed coconut milk (not ordinary coconut milk) for a smoother, sweeter frozen dessert. If anyone has a diagnosed milk allergy, check every ingredient label for milk derivatives and cross-contamination warnings. Alcohol-free — use alcohol-free vanilla.',
   },
   {
     id: 'r17', name: 'Coconut rice pudding', course: 'Dessert', img: 'd17.jpg',

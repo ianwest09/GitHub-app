@@ -104,22 +104,22 @@ assert.match(view(), /Serves/);
 assert.match(view(), /espetada/i);
 console.log('✓ recipes tab renders all dishes with prep/cook times');
 
-// Gammon, ice-cream bombe and coconut rice are now active dishes with prices and recipes.
+// Gammon, coconut bombe and coconut rice are now active dishes with prices and recipes.
 click('#tabs button[data-tab="shop"]');
 assert.match(view(), /gammon/i);
-assert.match(view(), /cream/i);
+assert.match(view(), /coconut cream/i);
 assert.match(view(), /condensed/i);
-assert.match(view(), /cherries/i);
+assert.match(view(), /strawberries/i);
 assert.match(view(), /coconut/i);
 assert.doesNotMatch(view(), /clearance pending|Preparation pending|recipe pending/i);
-console.log('✓ gammon, ice-cream bombe, coconut rice now active and priced in shopping');
+console.log('✓ gammon, coconut bombe, coconut rice now active and priced in shopping');
 
 // Recipes tab shows all three with full details.
 click('#tabs button[data-tab="recipes"]');
 assert.match(view(), /Smoked gammon/i);
-assert.match(view(), /ice-cream bombe/i);
+assert.match(view(), /coconut bombe/i);
 assert.match(view(), /Coconut rice pudding/i);
-assert.match(view(), /fresh cherries/i);
+assert.match(view(), /strawberry/i);
 console.log('✓ all three former held dishes now have full recipes');
 
 // Accessibility + optional settings are present and persist.
