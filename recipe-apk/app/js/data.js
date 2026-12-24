@@ -251,6 +251,36 @@ export const RUN_SHEET = [
   { time: '13:00', task: 'Serve: salad, then honey harissa chicken with pilaf, then desserts. Serve the dairy-free coconut bombe and coconut rice pudding to all (Host A/dietitian cleared). Set the smoked gammon platter apart. You do the clearing.', phase: 'day' },
 ];
 
+// Ingredient-level dietary safety matrix for Host A.
+// Each entry maps a keyword (matched case-insensitively in ingredient text) to
+// the Host A restrictions it violates, plus a mitigation note.
+// null restriction = safe (green). 'check' = verify label (amber).
+export const INGREDIENT_MATRIX = {
+  honey: { restrictions: ['NO_SUGAR'], mitigation: 'Omit honey for Host A portion — sweeten with a little extra harissa or lemon.' },
+  sugar: { restrictions: ['NO_SUGAR'], mitigation: 'No added sugar for Host A. Use fruit sweetness instead.' },
+  'brown sugar': { restrictions: ['NO_SUGAR'], mitigation: 'Gammon glaze only — not for Host A.' },
+  'balsamic vinegar': { restrictions: ['NO_VINEGAR'], mitigation: 'Replace with lemon juice for Host A portion.' },
+  vinegar: { restrictions: ['NO_VINEGAR'], mitigation: 'Replace with lemon juice for Host A.' },
+  harissa: { restrictions: ['check'], mitigation: 'Check label for added vinegar or alcohol.' },
+  'vanilla extract': { restrictions: ['ALCOHOL_FREE'], mitigation: 'Use vanilla pod, not extract (alcohol).' },
+  brandy: { restrictions: ['ALCOHOL_FREE'], mitigation: 'Excluded — contains alcohol. Use rooibos or orange juice.' },
+  wine: { restrictions: ['ALCOHOL_FREE'], mitigation: 'No wine anywhere in the menu.' },
+  butter: { restrictions: ['NO_DAIRY'], mitigation: 'Use coconut cream or olive oil instead (dairy-free).' },
+  cream: { restrictions: ['NO_DAIRY'], mitigation: 'Use full-fat coconut cream instead.' },
+  milk: { restrictions: ['NO_DAIRY'], mitigation: 'Use coconut milk instead.' },
+  'condensed milk': { restrictions: ['NO_DAIRY', 'NO_SUGAR'], mitigation: 'Use homemade condensed coconut milk (coconut milk + sugar, or omit sugar for Host A).' },
+  'wheat flour': { restrictions: ['NO_WHEAT', 'NO_YEAST'], mitigation: 'Use gluten-free flour.' },
+  flour: { restrictions: ['NO_WHEAT', 'NO_YEAST'], mitigation: 'Use gluten-free flour (already done for harissa chicken).' },
+  bread: { restrictions: ['NO_WHEAT', 'NO_YEAST'], mitigation: 'Use rice cakes / rice crackers instead.' },
+  'glacé cherries': { restrictions: ['NO_SUGAR'], mitigation: 'Contains added sugar — not for Host A.' },
+  'fruit mince': { restrictions: ['check'], mitigation: 'Check label for alcohol, suet and sugar.' },
+  suet: { restrictions: ['NO_WHEAT', 'NO_DAIRY'], mitigation: 'Use butter-free, wheat-free alternative.' },
+  mustard: { restrictions: ['NO_VINEGAR'], mitigation: 'Most mustard contains vinegar — check label or omit for Host A.' },
+};
+
+// Host A's active dietary restrictions (what the safety matrix checks against).
+export const HOST_A_RESTRICTIONS = ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'];
+
 export const DIETARY_FLAGS = {
   NO_SUGAR: 'No sugar', NO_YEAST: 'No yeast', NO_WHEAT: 'No wheat', NO_DAIRY: 'No dairy',
   NO_VINEGAR: 'No vinegar', ALCOHOL_FREE: 'Alcohol-free', CHICKEN_ONLY: 'Chicken only',

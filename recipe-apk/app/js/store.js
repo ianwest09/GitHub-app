@@ -58,6 +58,7 @@ export function freshState(lines) {
     customPrices: [],
     durations: {},
     stepsDone: {}, // step id -> true when ticked off on the run sheet
+    cookStartedAt: null, // epoch ms when "Start cooking" was tapped
     serveTime: 780, // 13:00 in minutes — lunch is served at 1pm
     agendaOverrides: {},
     dismissed: [],

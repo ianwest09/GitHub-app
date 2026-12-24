@@ -171,6 +171,21 @@ tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 55%,transparen
 .progress-bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
 .progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:width .3s}
 
+/* Gantt chart */
+.gantt-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:8px}
+.gantt{width:100%;min-width:560px;display:block;height:auto}
+.warn-btn{background:var(--gold-soft)!important;border-color:var(--gold)!important;color:#8a6b2e!important}
+
+/* dietary safety matrix */
+.diet-matrix{font-size:11.5px;min-width:560px}
+.diet-matrix th{font-size:9px;white-space:nowrap}
+.diet-matrix td.red{background:var(--berry-soft);color:var(--berry);text-align:center;font-size:14px}
+.diet-matrix td.amber{background:var(--gold-soft);color:#8a6b2e;text-align:center;font-size:14px}
+.diet-matrix td.green{text-align:center;color:var(--muted)}
+.legend{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--muted)}
+.legend .red{color:var(--berry)}
+.legend .amber{color:#8a6b2e}
+
 /* prep checklist */
 .prep-list{list-style:none;margin:0;padding:0}
 .prep-item{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -190,6 +205,11 @@ tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 55%,transparen
 /* cook mode */
 .cook-step{background:var(--green2);color:#fff;border-radius:var(--radius);padding:22px 20px;margin-bottom:14px}
 .cook-img{width:100%;max-height:200px;object-fit:cover;border-radius:calc(var(--radius) - 6px);margin:12px 0 4px;display:block}
+
+/* voice control bar */
+.voice-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.voice-bar.listening{animation:pulse-border 2s infinite}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(161,58,72,.3)}50%{box-shadow:0 0 0 6px rgba(161,58,72,0)}}
 
 /* recipes */
 .recipe-grid{display:grid;grid-template-columns:1fr;gap:12px}
