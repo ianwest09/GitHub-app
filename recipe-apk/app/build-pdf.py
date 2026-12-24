@@ -352,19 +352,25 @@ RUN_SHEET = [
 # One cook (hands-on tasks serialised), oven capacity 2, stovetop capacity 2.
 # Tuple: (start, end, title, resource, handsOn, temp_or_None)
 ITINERARY_DAY = [
-    ("11:40", "12:25", "Roast hasselback potatoes (oven batch 1)", "OVEN", False, 200),
-    ("11:40", "12:15", "FREE — reheat pilaf & cauliflower purée (made ahead), set the table, prep platters, heat the grill pan", "FREE", None, None),
-    ("12:15", "12:30", "Grill chicken & beef espetadas in a ridged grill pan", "STOVETOP", True, None),
-    ("12:25", "13:00", "Mushroom, leek & celery stuffing bake (oven batch 2)", "OVEN", False, 200),
-    ("12:30", "12:45", "Slice celery & apple; prep cucumber & radish", "COUNTER", True, None),
-    ("12:35", "13:00", "Roast green beans, carrots & courgettes (oven batch 2)", "OVEN", False, 200),
-    ("12:45", "12:55", "Lemon & parsley stock-based gravy", "STOVETOP", True, None),
-    ("12:55", "13:00", "Dress salad with lemon juice & olive oil", "COUNTER", True, None),
-    ("12:55", "13:00", "Rest espetadas; slide off skewers onto platters", "COUNTER", False, None),
+    ("10:45", "11:00", "Slice hasselback potatoes accordion-style", "COUNTER", True, None),
+    ("11:00", "11:45", "Roast hasselback potatoes (oven batch 1)", "OVEN", False, 200),
+    ("11:00", "11:20", "FREE — reheat pilaf & cauliflower purée (made ahead), set the table, heat the grill pan", "FREE", None, None),
+    ("11:20", "11:35", "Chop & sweat mushrooms, leeks, celery; fold in rice & press into dish", "STOVETOP", True, None),
+    ("11:35", "11:45", "Trim & slice green beans, carrots & courgettes", "COUNTER", True, None),
+    ("11:45", "12:20", "Mushroom, leek & celery stuffing bake (oven batch 2)", "OVEN", False, 200),
+    ("11:45", "11:50", "Prep gravy — warm stock, make cornflour slurry, chop parsley", "COUNTER", True, None),
+    ("11:50", "12:00", "Check espetada labels; brush with olive oil & season", "COUNTER", True, None),
+    ("11:55", "12:20", "Roast green beans, carrots & courgettes (oven batch 2)", "OVEN", False, 200),
+    ("12:00", "12:10", "Lemon & parsley stock-based gravy", "STOVETOP", True, None),
+    ("12:10", "12:25", "Slice celery & apple; prep cucumber & radish", "COUNTER", True, None),
+    ("12:15", "12:20", "Rest espetadas; slide off skewers onto platters", "COUNTER", False, None),
+    ("12:25", "12:40", "Grill chicken & beef espetadas in a ridged grill pan", "STOVETOP", True, None),
+    ("12:40", "12:45", "Dress salad with lemon juice & olive oil", "COUNTER", True, None),
+    ("12:45", "12:55", "Plate & present — arrange platters, garnish, labels, fill drinks", "COUNTER", True, None),
 ]
 
 OVEN_SCHEDULE = [
-    ("11:40", "Preheat oven to 200 °C"),
+    ("11:00", "Preheat oven to 200 °C"),
 ]
 
 ITINERARY_PREP = [
@@ -820,11 +826,11 @@ def itinerary_page(pdf):
     pdf.set_font("Sans", "", 8.5)
     pdf.set_text_color(*MUTED)
     pdf.set_xy(12, y)
-    pdf.multi_cell(186, 4.2, "Backward-planned from 13:00. One cook — hands-on tasks are serialised so you're never doing two things at once. Oven holds 2 shelves, stove 2 burners. Start cooking at 11:40.", align="L")
+    pdf.multi_cell(186, 4.2, "Backward-planned from 13:00. One cook — hands-on tasks are serialised so you're never doing two things at once. Oven holds 2 shelves, stove 2 burners. Start cooking at 10:45.", align="L")
     y += 14
 
     # Stats row
-    stats = [("11:40", "START"), ("45", "MIN HANDS-ON"), ("35", "MIN BUFFER"), ("0", "CONFLICTS")]
+    stats = [("10:45", "START"), ("110", "MIN HANDS-ON"), ("5", "MIN BUFFER"), ("0", "CONFLICTS")]
     sw = 44
     for i, (val, label) in enumerate(stats):
         sx = 12 + i * (sw + 3)
@@ -865,7 +871,7 @@ def itinerary_page(pdf):
     pdf.set_font("Serif", "B", 11)
     pdf.set_text_color(*INK)
     pdf.set_xy(12, y)
-    pdf.cell(0, 6, "Cooking day — 11:40 to 13:00", align="L")
+    pdf.cell(0, 6, "Cooking day — 10:45 to 13:00", align="L")
     y += 8
 
     # Oven temperature schedule

@@ -207,12 +207,19 @@ function maxConcurrent(intervals, start, end) {
   return mx;
 }
 
-/** Latest finish ≤ desiredFinish where [finish-dur, finish] fits the resource. */
-function latestFeasibleFinish(desiredFinish, dur, intervals, cap) {
+/** Latest finish ≤ desiredFinish where [finish-dur, finish] fits the resource,
+ *  and start ≥ minStart (dependency lower bound). */
+function latestFeasibleFinish(desiredFinish, dur, intervals, cap, minStart = 0) {
   let finish = desiredFinish;
-  for (let iter = 0; iter <= intervals.length + 1; iter++) {
+  for (let iter = 0; iter <= intervals.length + 2; iter++) {
     const start = finish - dur;
-    if (start < 0) return 0;
+    if (start < minStart) {
+      // Can't go earlier — clamp to minStart and check if it fits there.
+      const clampedFinish = minStart + dur;
+      if (maxConcurrent(intervals, minStart, clampedFinish) < cap) return clampedFinish;
+      // Doesn't fit at minStart either — return it; the conflict detector will report it.
+      return clampedFinish;
+    }
     if (maxConcurrent(intervals, start, finish) < cap) return finish;
     // Push earlier — to the start of the earliest conflicting interval.
     const conflict = intervals
@@ -226,6 +233,35 @@ function latestFeasibleFinish(desiredFinish, dur, intervals, cap) {
 
 export function schedule(dishes, serveMinutes = 780, opts = {}) {
   const all = dishes.flatMap((d) => d.steps.map((s) => ({ ...s, dish: d.title })));
+
+  // Iterative scheduling: the first pass may run past the serve time because
+  // the COOK serialization repair pushes overlapping hands-on tasks later.
+  // If so, reduce the effective serve time (pushing all latestStart values
+  // earlier in the backward pass) and retry. The real serve time is kept
+  // for display; the cooking simply starts earlier.
+  let effectiveServe = serveMinutes;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const result = scheduleOnce(all, effectiveServe);
+    const lastEnd = result.itinerary.length
+      ? Math.max(...result.itinerary.map((s) => s.end)) : serveMinutes;
+    if (lastEnd <= serveMinutes || attempt === 9) {
+      result.serveMinutes = serveMinutes;
+      result.cookingStart = result.itinerary.length
+        ? Math.min(...result.itinerary.map((s) => s.start)) : serveMinutes;
+      result.freeMinutes = Math.max(0, serveMinutes - lastEnd);
+      // Recompute warnings against the real serve time.
+      result.warnings = result.warnings.filter((w) => !/after the target serve time/.test(w));
+      if (lastEnd > serveMinutes)
+        result.warnings.push(`Some steps finish ${lastEnd - serveMinutes} min after the target serve time — start earlier or shorten steps.`);
+      return result;
+    }
+    // Push earlier by the overrun + 5 min buffer.
+    effectiveServe = effectiveServe - Math.max(lastEnd - serveMinutes + 5, 10);
+  }
+  return scheduleOnce(all, serveMinutes);
+}
+
+function scheduleOnce(all, serveMinutes) {
   const byId = new Map(all.map((s) => [s.id, s]));
 
   // Split make-ahead (prep) from cook-on-the-day (day).
@@ -271,47 +307,73 @@ export function schedule(dishes, serveMinutes = 780, opts = {}) {
     latestFinish.get(b.id) - latestFinish.get(a.id) ||
     latestStart.get(b.id) - latestStart.get(a.id));
 
+  // Forward placement: process in topological order (deps before dependents)
+  // so we know each dependency's ACTUAL end time. Place each task as late as
+  // possible (≤ latestStart from the backward pass) for food quality, but
+  // when resources conflict, push earlier using the real dep end — not a
+  // conservative backward-pass estimate that creates artificial conflicts.
   const busy = {};                       // resource -> [{start, end}]
-  const startById = new Map();
+  const endById = new Map();
   const scheduled = [];
 
-  for (const s of sorted) {
+  for (const id of order) {
+    const s = byId.get(id);
     const dur = Number(s.durationMin);
     const res = resourcesFor(s);
 
-    // desiredFinish = min(latestFinish, already-scheduled successor starts)
-    let desiredFinish = latestFinish.get(s.id);
-    for (const sid of (successors.get(s.id) || []))
-      if (startById.has(sid)) desiredFinish = Math.min(desiredFinish, startById.get(sid));
+    // Actual dependency end times (deps are already placed).
+    const depEnds = depsOf(s).map((d) => endById.get(d) ?? 0);
+    const depLB = depEnds.length ? Math.max(...depEnds) : 0;
 
-    // Dependency lower bound: cannot start before any dep's latest finish.
-    const depLB = depsOf(s).length ? Math.max(...depsOf(s).map((d) => latestFinish.get(d))) : 0;
+    // Target finish = latestStart + dur (as late as possible for freshness).
+    const targetFinish = (latestStart.get(id) ?? serveMinutes) + dur;
 
-    // Find the latest finish that fits ALL resources simultaneously.
-    let finish = desiredFinish;
+    // Find the latest finish ≤ targetFinish that fits ALL resources,
+    // with start ≥ depLB (actual dep end).
+    let finish = targetFinish;
     let prev;
     do {
       prev = finish;
       for (const r of res) {
-        const f = latestFeasibleFinish(finish, dur, busy[r] || [], RESOURCE_CAP[r]);
+        const f = latestFeasibleFinish(finish, dur, busy[r] || [], RESOURCE_CAP[r], depLB);
         finish = Math.min(finish, f);
       }
     } while (finish < prev);
 
-    let start = finish - dur;
-
-    // Clamp to dependency constraint.
-    if (start < depLB) { start = depLB; finish = start + dur; }
+    const start = finish - dur;
 
     // Record.
     for (const r of res) (busy[r] = busy[r] || []).push({ start, end: finish });
-    startById.set(s.id, start);
+    endById.set(id, finish);
     scheduled.push({ ...s, start, end: finish, handsOn: !!s.handsOn });
   }
 
   scheduled.sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
 
-  // Detect any residual conflicts (the algorithm should have resolved them all).
+  // COOK serialization repair: walk forward through hands-on tasks and push
+  // any that overlap their predecessor to start right after it ends. This
+  // guarantees the cook (capacity 1) is never double-booked. If pushing a
+  // task later makes it finish after serve, that shows as "running late"
+  // rather than a conflict — which is actionable for the cook.
+  const cookTasks = scheduled.filter((s) => s.handsOn).sort((a, b) => a.start - b.start);
+  for (let i = 1; i < cookTasks.length; i++) {
+    const prev = cookTasks[i - 1];
+    const curr = cookTasks[i];
+    if (curr.start < prev.end) {
+      const newStart = prev.end;
+      const dur = curr.end - curr.start;
+      const newEnd = newStart + dur;
+      // Update the task in the scheduled array.
+      const idx = scheduled.findIndex((s) => s.id === curr.id);
+      scheduled[idx] = { ...scheduled[idx], start: newStart, end: newEnd };
+      cookTasks[i] = scheduled[idx];
+      // Update endById for dependents.
+      endById.set(curr.id, newEnd);
+    }
+  }
+  scheduled.sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
+
+  // Detect any residual conflicts (COOK conflicts should now be resolved).
   const conflicts = [];
   for (let i = 0; i < scheduled.length; i++)
     for (let j = i + 1; j < scheduled.length; j++) {
