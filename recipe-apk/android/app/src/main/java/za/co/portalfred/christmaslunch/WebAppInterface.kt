@@ -94,4 +94,10 @@ class WebAppInterface(private val activity: MainActivity) {
         activity.runOnUiThread { activity.importText() }
         return true
     }
+
+    @JavascriptInterface
+    fun shareText(text: String): Boolean {
+        activity.runOnUiThread { activity.shareText(text) }
+        return true
+    }
 }

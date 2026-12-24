@@ -249,6 +249,18 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    fun shareText(text: String) {
+        try {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, text)
+            }
+            startActivity(Intent.createChooser(intent, "Share shopping list"))
+        } catch (e: Exception) {
+            Toast.makeText(this, "Share failed: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     fun speak(text: String) {
         if (tts == null) {
             pendingSpeech = text
