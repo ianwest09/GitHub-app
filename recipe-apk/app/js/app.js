@@ -210,7 +210,7 @@ function renderRun() {
       const mins = t.end - t.start;
       return `<li class="tl-free">
         <b class="mono">${m2t(t.start)}–${m2t(t.end)}</b>
-        <span><em>Free ${mins} min</em> — reheat the pilaf &amp; cauliflower purée (made ahead), set the table, prep platters, light the braai.</span>
+        <span><em>Free ${mins} min</em> — reheat the pilaf &amp; cauliflower purée (made ahead), set the table, prep platters, heat the grill pan.</span>
       </li>`;
     }
     const s = t.data;

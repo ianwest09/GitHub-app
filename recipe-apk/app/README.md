@@ -53,7 +53,7 @@ The `schedule()` function in `engine.js` produces a backward-planned, resource-c
 1. Steps are split by `phase`: `'prep'` (make day before) vs `'day'` (cook on the day). Only day-of steps enter the timeline; prep steps are shown as a day-before checklist.
 2. Topological sort respects `deps` (e.g. slice salad before dressing it).
 3. Backward pass from the serve time computes `latestStart` / `latestFinish` for each step (the latest it can run and still finish on time).
-4. Backward resource-constrained scheduling: steps are placed latest-finishing-first. Each step is pushed as late as possible, then shifted earlier only when a resource is busy. Resources and capacities: **COOK = 1** (one pair of hands — hands-on tasks are serialised so the cook is never double-booked), **OVEN = 2** (two shelves), **STOVETOP = 2** (two burners), **BRAAI = 1**, fridge/freezer/counter unlimited. Passive tasks (oven roasting, resting) overlap freely with active work.
+4. Backward resource-constrained scheduling: steps are placed latest-finishing-first. Each step is pushed as late as possible, then shifted earlier only when a resource is busy. Resources and capacities: **COOK = 1** (one pair of hands — hands-on tasks are serialised so the cook is never double-booked), **OVEN = 2** (two shelves), **STOVETOP = 2** (two burners; the grill pan counts as a burner), fridge/freezer/counter unlimited. Passive tasks (oven roasting, resting) overlap freely with active work.
 5. The result is a conflict-free itinerary with cook free-windows highlighted (for reheating make-ahead items, setting the table, etc.).
 6. The documented `RUN_SHEET` is preserved as an always-available authoritative view.
 7. Portion-count scaling uses `scaleQty(baseQty, 10, guestCount)`.

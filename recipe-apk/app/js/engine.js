@@ -171,15 +171,14 @@ export const scaleQty = (qty, fromGuests, toGuests) => {
  * Resources & capacities:
  *   COOK (virtual)     1  — every hands-on step occupies the cook
  *   OVEN               2  — two shelves
- *   STOVETOP           2  — two active burners
- *   BRAAI              1
+ *   STOVETOP           2  — two burners (grill pan counts as a burner)
  *   FRIDGE/FREEZER     ∞
  *   COUNTER (passive)  ∞
  *
  * Steps with phase: 'prep' are make-ahead (day before) and returned separately.
  */
 const RESOURCE_CAP = {
-  COOK: 1, OVEN: 2, STOVETOP: 2, BRAAI: 1,
+  COOK: 1, OVEN: 2, STOVETOP: 2,
   FRIDGE: Infinity, FREEZER: Infinity, COOLER: Infinity, COUNTER: Infinity,
 };
 

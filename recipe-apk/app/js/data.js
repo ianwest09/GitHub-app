@@ -208,7 +208,7 @@ export const DISHES = [
   ]},
   { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
     { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', durationMin: 45, handsOn: false, phase: 'day', deps: [] },
-    { id: 's7', title: 'Grill chicken & beef espetadas on the braai', resource: 'BRAAI', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
+    { id: 's7', title: 'Grill chicken & beef espetadas in a ridged grill pan', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
     { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: 5, handsOn: false, phase: 'day', deps: ['s7'], img: 'd4.jpg' },
     { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd5.jpg' },
   ]},
@@ -230,7 +230,7 @@ export const RUN_SHEET = [
   { time: 'A week ahead', task: 'Buy specialty items; confirm Host A’s list with her dietitian, including the coconut bombe ingredient list (dairy-free); do not buy the coconut rice pudding yet; keep smoked gammon quantity/source/label pending; the strawberry & pecan coconut bombe is dairy-free (check labels for Host A); check both hosts’ diets (Host A included) & the alcohol-free plan.', phase: 'prep' },
   { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, optional coconut rice pudding labels if cleared, gammon packaging once sourced); write large-print cards for the smoked gammon and clearance-pending coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
   { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; Make the condensed coconut milk: simmer 3 tins coconut milk with 150g sugar and a pinch of salt for 45–60 min until reduced by half, then cool completely. Assemble the dairy-free coconut bombe: whip chilled coconut cream, fold in cooled condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. DO NOT prepare smoked gammon or optional coconut rice pudding — clearance pending. Wash salad leaves; chill drinks.', phase: 'prep' },
-  { time: '09:30', task: 'Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Prepare the braai or heat the grill for the espetadas.', phase: 'day' },
+  { time: '09:30', task: 'Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Set a ridged grill pan on the stove ready for the espetadas.', phase: 'day' },
   { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
   { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. If smoked gammon preparation is supplied, prepare/slice it last on its own board/knife/tongs. Wash hands, change utensils.', phase: 'day' },
@@ -322,7 +322,7 @@ export const RECIPES = [
     ],
     method: [
       'Check the marinade label carefully — avoid any containing alcohol, vinegar or added sugar. The Mediterranean (sundried tomato) or Moroccan (apricot) variants are suitable if the label is clean.',
-      'Light the braai or heat the grill to medium-high. Brush the espetadas lightly with olive oil.',
+      'Heat a ridged grill pan on the stove to medium-high. Brush the espetadas lightly with olive oil.',
       'Grill 10–12 min, turning every 2–3 min, until cooked through and golden — no charred edges (move to a cooler spot if browning too fast).',
       'Rest 5 min. Slide the chicken off the skewers onto a warm platter for easy serving.',
       'Garnish with rosemary sprigs and lemon wedges. Serve with the tomato relish and gravy alongside.',
@@ -542,7 +542,7 @@ export const RECIPES = [
     ],
     method: [
       'Check the label — avoid the Tequila & Lemon marinade (contains alcohol). Plain beef espetada or Pepper & Garlic are alcohol-free.',
-      'Light the braai or heat the grill to medium-high. Brush the espetadas with olive oil and season.',
+      'Heat a ridged grill pan on the stove to medium-high. Brush the espetadas with olive oil and season.',
       'Grill 8–10 min for medium, turning every 2 min, until done to preference — do not char.',
       'Rest 5 min. Slide the beef off the skewers onto a warm platter; slice thinly if the pieces are large.',
       'Serve with lemon wedges, the tomato relish, and the same sides as the chicken espetadas.',
