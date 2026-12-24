@@ -180,8 +180,48 @@ function renderHome() {
 
 /* ---------------- RUN SHEET ---------------- */
 function renderRun() {
-  const r = E.schedule(dishes(), 780);
+  const serve = state.serveTime ?? 780;
+  const r = E.schedule(dishes(), serve);
   const b = basket();
+  const m2t = E.minutesToHHMM;
+
+  // --- Serve time selector ---
+  const serveOpts = [660, 690, 720, 750, 780, 810, 840].map((m) =>
+    `<option value="${m}"${m === serve ? ' selected' : ''}>${m2t(m)}</option>`).join('');
+
+  // --- Day-before prep checklist ---
+  const prepRows = r.prep.map((s) => `
+    <li class="prep-item">
+      <span class="prep-time">${s.durationMin} min</span>
+      <span class="prep-title">${esc(s.title)}</span>
+      <span class="prep-res ${s.handsOn ? 'active' : 'passive'}">${s.handsOn ? 'hands-on' : 'unattended'} · ${esc(s.resource)}</span>
+    </li>`).join('');
+  const prepMin = r.prep.reduce((a, s) => a + Number(s.durationMin), 0);
+
+  // --- Cooking-day itinerary timeline ---
+  // Merge scheduled steps and cook-free windows into one chronological list.
+  const timeline = [];
+  for (const s of r.itinerary) timeline.push({ kind: 'task', start: s.start, end: s.end, data: s });
+  for (const f of r.cookFree) timeline.push({ kind: 'free', start: f.start, end: f.end });
+  timeline.sort((a, b) => a.start - b.start);
+
+  const tlHtml = timeline.map((t) => {
+    if (t.kind === 'free') {
+      const mins = t.end - t.start;
+      return `<li class="tl-free">
+        <b class="mono">${m2t(t.start)}–${m2t(t.end)}</b>
+        <span><em>Free ${mins} min</em> — reheat the pilaf &amp; cauliflower purée (made ahead), set the table, prep platters, light the braai.</span>
+      </li>`;
+    }
+    const s = t.data;
+    return `<li class="tl-task ${s.handsOn ? 'tl-active' : 'tl-passive'}">
+      <b class="mono">${m2t(s.start)}–${m2t(s.end)}</b>
+      <span><strong>${esc(s.title)}</strong>
+        <div class="small muted">${esc(s.dish)} · ${s.handsOn ? 'hands-on' : 'unattended'} · ${esc(s.resource)} · ${s.durationMin} min</div></span>
+      <span class="tl-badge ${s.handsOn ? 'active' : 'passive'}">${s.handsOn ? 'cook' : 'auto'}</span>
+    </li>`;
+  }).join('');
+
   const runSheet = D.RUN_SHEET.map((e) => `
     <li><b>${esc(e.time)}</b><span>${esc(e.task)}</span><div class="phase">${e.phase === 'prep' ? 'make-ahead' : 'Christmas Day'}</div></li>`).join('');
 
@@ -191,48 +231,63 @@ function renderRun() {
       <div class="t">${esc(s.title)}</div>
       <input type="number" min="1" max="720" step="5" data-dur="${esc(s.id)}"
              value="${s.durationMin ?? ''}" placeholder="Set time" aria-label="Duration in minutes for ${esc(s.title)}">
-      <div class="meta">${esc(s.dish)} · ${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'}
+      <div class="meta">${esc(s.dish)} · ${esc(s.resource)} · ${s.handsOn ? 'hands-on' : 'unattended'}${s.phase === 'prep' ? ' · make-ahead' : ''}
         ${s.durationMin ? `${s.durationMin} min` : '<span class="warn">needs a duration</span>'}
         ${s.note ? ` · ${esc(s.note)}` : ''}</div>
     </div>`).join('');
 
-  const schedRows = r.scheduled.length ? r.scheduled.map((s) => `
-    <tr><td class="nowrap mono">${E.minutesToHHMM(s.start)}–${E.minutesToHHMM(s.end)}</td>
-    <td><strong>${esc(s.title)}</strong><div class="small muted">${esc(s.dish)} · ${s.handsOn ? 'hands-on' : 'unattended'}</div></td>
-    <td class="nowrap">${s.durationMin} min</td><td class="nowrap">${esc(s.resource)}</td></tr>`).join('')
-    : '<tr><td colspan="4" class="muted">No steps have a duration yet. Enter minutes above and the schedule appears here.</td></tr>';
+  const lastEnd = r.itinerary.length ? Math.max(...r.itinerary.map((s) => s.end)) : serve;
+  const onTime = lastEnd <= serve;
 
   $('#view').innerHTML = `
     <h2 class="sec">Run sheet &amp; timeline</h2>
-    <p class="lede">Step durations are estimated with a Home Kitchen Time Framework — WCET (worst-case time) plus active/passive task classification, benchmarked for a single home cook at 10-portion scale. Each step's minutes cover total wall-clock time (hands-on plus unattended), and a step you override is saved on this device.</p>
+    <p class="lede">Every cooking step is planned backward from your serve time so lunch is ready on the dot. The cook is modelled as one pair of hands — hands-on tasks are serialised so you're never asked to do two things at once, while the oven and stove run unattended in the background.</p>
     <div class="rule"></div>
 
-    <div class="banner info"><strong>The documented 09:30 → 13:00 run sheet</strong>
-      One cook, one oven in two batches, alcohol-free, smoked gammon on a separate platter; the strawberry & pecan coconut bombe is dairy-free (make the condensed coconut milk at home — see recipe), and coconut rice pudding is clearance-pending.</div>
-    <div class="card"><ul class="tl">${runSheet}</ul></div>
-
-    <div class="card"><h3>Menu options / placeholders — not cleared yet</h3>
-      <p class="lede">Held items are not to be bought, prepared or served until preparation details, labels, or Host A/dietitian clearance are supplied. The coconut bombe is dairy-free and ready to prepare. Coconut rice pudding restores the previous ingredient list for review only.</p>
-      <ul class="tl">${placeholdersHtml()}</ul></div>
-
-    <div class="card">
-      <h3>Computed schedule (serve 13:00)</h3>
-      <p class="lede">Backward pass for latest start, forward pass for earliest feasible start, dependency sort, then resource-conflict detection.</p>
-      <div class="row" style="margin-bottom:10px">
-        <div class="stat"><div class="v">${r.scheduled.length}</div><div class="k">steps scheduled</div></div>
-        <div class="stat"><div class="v">${r.untimed.length}</div><div class="k">“Set time” needed</div></div>
-        <div class="stat"><div class="v">${r.conflicts.length}</div><div class="k">resource conflicts</div></div>
+    <div class="card serve-card">
+      <div class="serve-row">
+        <label for="serve-time"><strong>Lunch at</strong></label>
+        <select id="serve-time" data-serve="time">${serveOpts}</select>
+        <span class="muted small">— the whole timeline recalculates</span>
       </div>
-      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Step</th><th>Duration</th><th>Resource</th></tr></thead>
-      <tbody>${schedRows}</tbody></table></div>
-      ${r.warnings.length ? `<h4>Assumptions &amp; conflicts</h4><ul class="small">${r.warnings.slice(0, 8).map((w) => `<li>${esc(w)}</li>`).join('')}${r.warnings.length > 8 ? `<li>…and ${r.warnings.length - 8} more “Set time” items</li>` : ''}</ul>` : ''}
-      <div class="banner warn" style="margin-top:12px"><strong>${r.freeMinutes > 0 ? `You are free for ${r.freeMinutes} min before serving` : 'Timeline reaches the serve time'}</strong>
-        Durations are framework estimates — adjust any step below if your kitchen runs faster or slower.</div>
     </div>
 
     <div class="card">
+      <h3>Cooking day — ready by ${m2t(serve)}</h3>
+      <div class="row" style="margin-bottom:12px">
+        <div class="stat"><div class="v">${m2t(r.cookingStart)}</div><div class="k">start cooking</div></div>
+        <div class="stat"><div class="v">${r.handsOnMin}</div><div class="k">min hands-on</div></div>
+        <div class="stat"><div class="v">${r.freeMinutes}</div><div class="k">min buffer</div></div>
+        <div class="stat"><div class="v">${r.conflicts.length}</div><div class="k">conflicts</div></div>
+      </div>
+      ${r.conflicts.length === 0
+        ? `<div class="banner info"><strong>No conflicts.</strong> The schedule below tells you exactly what to do, minute by minute, from ${m2t(r.cookingStart)} to ${m2t(serve)}.</div>`
+        : `<div class="banner warn"><strong>${r.conflicts.length} conflict(s) detected.</strong> Adjust durations below.</div>`}
+      <ul class="tl itinerary">${tlHtml}</ul>
+      <div class="banner ${onTime ? 'info' : 'warn'}" style="margin-top:10px">
+        <strong>${onTime ? `Everything is ready by ${m2t(serve)}${r.freeMinutes > 0 ? ` with ${r.freeMinutes} min to spare` : ''}` : `Running ${lastEnd - serve} min late — start earlier or shorten steps`}</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Day before — make ahead (${prepMin} min total)</h3>
+      <p class="lede">These are done in advance so Christmas Day is just assemble-and-serve. Tick them off as you go.</p>
+      <ul class="prep-list">${prepRows}</ul>
+    </div>
+
+    <div class="card">
+      <h3>The documented run sheet</h3>
+      <p class="lede">Human-validated plan: one cook, one oven in two batches, alcohol-free. Smoked gammon on a separate platter; the strawberry &amp; pecan coconut bombe is dairy-free (make the condensed coconut milk at home — see recipe); coconut rice pudding is clearance-pending.</p>
+      <ul class="tl">${runSheet}</ul>
+    </div>
+
+    <div class="card"><h3>Menu options / placeholders — not cleared yet</h3>
+      <p class="lede">Held items are not to be bought, prepared or served until preparation details, labels, or Host A/dietitian clearance are supplied.</p>
+      <ul class="tl">${placeholdersHtml()}</ul></div>
+
+    <div class="card">
       <h3>Override step durations</h3>
-      <p class="lede">Every step already has a framework estimate. Enter your own minutes to override — saved on this device.</p>
+      <p class="lede">Every step has a framework estimate. Enter your own minutes to override — the timeline above updates instantly. Saved on this device.</p>
       ${stepRows}
       <div class="btn-row"><button class="btn small" data-act="clear-durations">Clear my durations</button></div>
     </div>
@@ -974,6 +1029,11 @@ document.addEventListener('change', (e) => {
     const v = Number(el.value);
     if (v > 0) state.durations[el.dataset.dur] = v;
     else delete state.durations[el.dataset.dur];
+    S.save(state); render(); return;
+  }
+  if (el.dataset.serve !== undefined) {
+    const v = Number(el.value);
+    if (v > 0) state.serveTime = v;
     S.save(state); render(); return;
   }
   if (el.dataset.tick !== undefined) {

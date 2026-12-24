@@ -40,20 +40,23 @@ npm run test:all
 
 `ShoppingLine`: `id, name, qty, unit, category, matchKey, ticked, pantry`.
 
-`Dish`: `id, title, dietary[], steps[]`; `Step`: `id, title, resource, durationMin, handsOn, deps[], note`. Every step has a `durationMin` estimated with a Home Kitchen Time Framework (WCET + active/passive task classification, benchmarked for a single home cook at 10-portion scale). The cook can override any duration in the Run sheet tab; overrides are saved on-device.
+`Dish`: `id, title, dietary[], steps[]`; `Step`: `id, title, resource, durationMin, handsOn, phase, deps[], note`. Every step has a `durationMin` estimated with a Home Kitchen Time Framework (WCET + active/passive task classification, benchmarked for a single home cook at 10-portion scale). `phase` is `'prep'` (make day before) or `'day'` (cook on the day). The cook can override any duration or change the serve time in the Run sheet tab; both are saved on-device.
 
-`MenuSession` state lives in `store.js`: guest count, viewing date, loyalty flag, travel cost, theme, text size, high contrast, custom prices, user durations, agenda overrides, checklist ticks, timers, optional sync URL and sync timestamp.
+`MenuSession` state lives in `store.js`: guest count, viewing date, loyalty flag, travel cost, theme, text size, high contrast, custom prices, user durations, serve time, agenda overrides, checklist ticks, timers, optional sync URL and sync timestamp.
 
 The ten portions include both hosts; Host A is one of the hosts. `guestCount` is a portion-count field, not a statement that Host A is a visitor. Held shopping lines use `qty: null` plus `preparationPending`, `dietClearancePending` or `recipeSupplied` flags and display “Preparation pending”, “Dietary clearance pending” or “Host A clearance pending”; optional coconut rice pudding lines use numeric review quantities with `clearancePending: true`. All held lines are excluded from price comparisons and price entry until their preparation details, crowd batch count, mix-in quantities, source, labels and required clearance are supplied. `store.js` migrates saved version-1 state so retired dessert lines, their custom prices and their step durations are removed while user settings and other local data are preserved; held items are appended under fresh line IDs.
 
 ## Scheduling algorithm
 
-1. Merge persisted user durations over seed durations. Unknown durations become warnings and are excluded from arithmetic; they are never guessed.
-2. Flatten dishes into steps and topologically sort `deps` (prep before cook, tongue poach before slicing).
-3. Backward pass from the 13:00 target computes latest start times for known-duration steps.
-4. Forward pass emits one merged ordered timeline, preserving the documented `09:30 → 13:00` run sheet as an always-available authoritative view.
-5. Resource conflicts are detected (one oven, one stovetop, one cook). The two documented oven batches are respected; conflicts are shown as warnings, not silently double-booked.
-6. Portion-count scaling uses `scaleQty(baseQty, 10, guestCount)` and flags cook-time confirmation rather than inventing a new time.
+The `schedule()` function in `engine.js` produces a backward-planned, resource-constrained cooking itinerary that gets everything ready by the serve time (default 13:00, adjustable in the UI).
+
+1. Steps are split by `phase`: `'prep'` (make day before) vs `'day'` (cook on the day). Only day-of steps enter the timeline; prep steps are shown as a day-before checklist.
+2. Topological sort respects `deps` (e.g. slice salad before dressing it).
+3. Backward pass from the serve time computes `latestStart` / `latestFinish` for each step (the latest it can run and still finish on time).
+4. Backward resource-constrained scheduling: steps are placed latest-finishing-first. Each step is pushed as late as possible, then shifted earlier only when a resource is busy. Resources and capacities: **COOK = 1** (one pair of hands — hands-on tasks are serialised so the cook is never double-booked), **OVEN = 2** (two shelves), **STOVETOP = 2** (two burners), **BRAAI = 1**, fridge/freezer/counter unlimited. Passive tasks (oven roasting, resting) overlap freely with active work.
+5. The result is a conflict-free itinerary with cook free-windows highlighted (for reheating make-ahead items, setting the table, etc.).
+6. The documented `RUN_SHEET` is preserved as an always-available authoritative view.
+7. Portion-count scaling uses `scaleQty(baseQty, 10, guestCount)`.
 
 Cook Mode adds named timers, native exact alarms on Android, notifications/TTS, wake lock and a foreground service. Timers persist in `state.timers` and survive a page reload; `BootReceiver` restores native alarms after reboot.
 

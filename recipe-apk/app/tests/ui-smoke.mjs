@@ -70,7 +70,13 @@ click('#tabs button[data-tab="run"]');
 assert.match(view(), /Run sheet &amp; timeline|Run sheet/);
 assert.match(view(), /09:30/);
 assert.match(view(), /Set time/);
-console.log('✓ run sheet renders');
+// The backward-planned itinerary must be conflict-free and show cook tasks.
+assert.match(view(), /Cooking day/);
+assert.match(view(), /No conflicts/);
+assert.match(view(), /hands-on/);
+assert.match(view(), /Day before/);
+assert.match(view(), /Lunch at/);
+console.log('✓ run sheet renders with conflict-free itinerary');
 
 // Guest count selector is in the top bar and scales recipes.
 assert.ok(document.querySelector('#guest-display'), 'guest display missing');

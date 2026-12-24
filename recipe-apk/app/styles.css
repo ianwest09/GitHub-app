@@ -120,6 +120,37 @@ tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 55%,transparen
 .tl b{font:700 11px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--berry);display:block}
 .tl span{font-size:13.5px}
 .tl .phase{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* itinerary timeline */
+.itinerary{border-left-color:var(--green)}
+.tl-task{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.tl-task:before{border-color:var(--green);background:var(--green2)}
+.tl-active:before{border-color:var(--berry);background:#fff}
+.tl-passive:before{border-color:var(--muted);background:var(--paper)}
+.tl-task .mono{flex:0 0 110px;font:700 12px/1.4 var(--sans);color:var(--berry)}
+.tl-task > span:nth-child(2){flex:1 1 200px}
+.tl-badge{flex:0 0 auto;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:4px}
+.tl-badge.active{background:var(--berry);color:#fff}
+.tl-badge.passive{background:var(--line);color:var(--muted)}
+.tl-free:before{content:"";border-color:var(--gold);background:var(--gold2);border-style:dashed}
+.tl-free{background:var(--gold2);border-radius:8px;padding:8px 12px;margin-left:-16px}
+.tl-free .mono{color:var(--gold-dark,var(--gold))}
+.tl-free span{font-size:13px;color:var(--muted)}
+
+/* serve time selector */
+.serve-card{padding:14px 18px}
+.serve-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.serve-row select{min-height:38px;font-size:15px;font-weight:600;padding:5px 10px;border:2px solid var(--gold);border-radius:var(--radius);background:var(--paper)}
+
+/* prep checklist */
+.prep-list{list-style:none;margin:0;padding:0}
+.prep-item{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prep-item:first-child{border-top:0}
+.prep-time{flex:0 0 55px;font:700 12px/1 var(--sans);color:var(--green);background:var(--green2);padding:5px 6px;border-radius:5px;text-align:center}
+.prep-title{flex:1 1 180px;font-weight:600;font-size:13.5px}
+.prep-res{flex:0 0 auto;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prep-res.active{color:var(--berry)}
+
 .step{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .step:first-child{border-top:0}
 .step-img{width:48px;height:48px;object-fit:cover;border-radius:8px;flex:0 0 auto}

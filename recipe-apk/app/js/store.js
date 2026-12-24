@@ -57,6 +57,7 @@ export function freshState(lines) {
     lines: reconcileLines([], lines),
     customPrices: [],
     durations: {},
+    serveTime: 780, // 13:00 in minutes — lunch is served at 1pm
     agendaOverrides: {},
     dismissed: [],
     timers: [],

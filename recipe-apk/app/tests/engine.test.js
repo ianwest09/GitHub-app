@@ -208,25 +208,48 @@ test('gammon, ice-cream bombe and coconut rice are now priced dishes', () => {
   assert.ok(SHOPPING_LINES.every((l) => !RETIRED_SHOPPING_LINE_IDS.includes(l.id)));
 });
 
-test('schedule: all dish steps now have durations and are scheduled', () => {
+test('schedule: day-of itinerary is conflict-free, prep is separated', () => {
   const r = schedule(DISHES, 780);
-  // All 14 dish steps have explicit durationMin values (Home Kitchen Time Framework),
-  // so nothing should require manual "Set time" input anymore.
+  // All day-of steps have durations — nothing requires "Set time".
   assert.equal(r.untimed.length, 0);
-  assert.ok(r.scheduled.length > 10);
-  assert.ok(!r.warnings.some((w) => /Set time/.test(w)));
+  // Day-of steps form the itinerary; make-ahead steps are separated.
+  assert.ok(r.itinerary.length > 5);
+  assert.ok(r.prep.length > 5);
+  // The backward resource-constrained scheduler resolves all conflicts.
+  assert.equal(r.conflicts.length, 0);
+  assert.equal(r.warnings.length, 0);
+  // There is a buffer before serving.
+  assert.ok(r.freeMinutes > 0);
 });
 
-test('schedule: oven double-booking is detected and a resolution offered', () => {
+test('schedule: the cook is never asked to do two hands-on things at once', () => {
+  const r = schedule(DISHES, 780);
+  const handsOn = r.itinerary.filter((s) => s.handsOn);
+  for (let i = 0; i < handsOn.length; i++)
+    for (let j = i + 1; j < handsOn.length; j++) {
+      const a = handsOn[i], b = handsOn[j];
+      assert.ok(a.start >= b.end || b.start >= a.end,
+        `cook clash: ${a.title} overlaps ${b.title}`);
+    }
+});
+
+test('schedule: oven tasks exceeding capacity are serialised, not conflicted', () => {
   const dishes = [{ id: 'x', title: 'Test', steps: [
-    { id: 'a', title: 'Roast chicken', resource: 'OVEN', durationMin: 90, deps: [] },
-    { id: 'b', title: 'Roast vegetables', resource: 'OVEN', durationMin: 60, deps: [] },
+    { id: 'a', title: 'Roast A', resource: 'OVEN', durationMin: 60, deps: [] },
+    { id: 'b', title: 'Roast B', resource: 'OVEN', durationMin: 60, deps: [] },
+    { id: 'c', title: 'Roast C', resource: 'OVEN', durationMin: 60, deps: [] },
   ]}];
   const r = schedule(dishes, 780);
-  assert.equal(r.conflicts.length, 1);
-  assert.equal(r.conflicts[0].resource, 'OVEN');
-  assert.match(r.conflicts[0].suggestion, /Shift/);
-  assert.ok(r.warnings.some((w) => /OVEN conflict/.test(w)));
+  // Oven capacity is 2; three tasks must be serialised so no point has 3 concurrent.
+  assert.equal(r.conflicts.length, 0);
+  for (let i = 0; i < r.itinerary.length; i++)
+    for (let j = i + 1; j < r.itinerary.length; j++)
+      for (let k = j + 1; k < r.itinerary.length; k++) {
+        const a = r.itinerary[i], b = r.itinerary[j], c = r.itinerary[k];
+        const ovS = Math.max(a.start, b.start, c.start);
+        const ovE = Math.min(a.end, b.end, c.end);
+        assert.ok(ovE <= ovS, 'three oven tasks overlap simultaneously');
+      }
 });
 
 test('schedule: dependencies are respected and cycles are reported', () => {
@@ -235,7 +258,7 @@ test('schedule: dependencies are respected and cycles are reported', () => {
     { id: 'b', title: 'Cook', resource: 'STOVETOP', durationMin: 45, deps: ['a'] },
   ]}];
   const r = schedule(dishes, 780);
-  const a = r.scheduled.find((s) => s.id === 'a');
-  const b = r.scheduled.find((s) => s.id === 'b');
+  const a = r.itinerary.find((s) => s.id === 'a');
+  const b = r.itinerary.find((s) => s.id === 'b');
   assert.ok(b.start >= a.end);
 });

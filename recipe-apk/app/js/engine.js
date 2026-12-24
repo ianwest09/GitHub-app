@@ -161,20 +161,85 @@ export const scaleQty = (qty, fromGuests, toGuests) => {
 };
 
 /**
- * Dependency-aware, resource-aware schedule.
- * Backward pass for latest start, forward pass for earliest feasible start.
- * Steps without an explicit duration are excluded and reported, never guessed.
+ * Backward resource-constrained cooking schedule.
+ *
+ * Plans every day-of step backward from the serve time so food is ready exactly
+ * on time. The cook is modelled as a capacity-1 resource (one pair of hands):
+ * hands-on tasks are serialised so the cook is never asked to do two things at
+ * once, while passive tasks (oven roasting, resting) overlap with active work.
+ *
+ * Resources & capacities:
+ *   COOK (virtual)     1  — every hands-on step occupies the cook
+ *   OVEN               2  — two shelves
+ *   STOVETOP           2  — two active burners
+ *   BRAAI              1
+ *   FRIDGE/FREEZER     ∞
+ *   COUNTER (passive)  ∞
+ *
+ * Steps with phase: 'prep' are make-ahead (day before) and returned separately.
  */
+const RESOURCE_CAP = {
+  COOK: 1, OVEN: 2, STOVETOP: 2, BRAAI: 1,
+  FRIDGE: Infinity, FREEZER: Infinity, COOLER: Infinity, COUNTER: Infinity,
+};
+
+function resourcesFor(s) {
+  const res = [];
+  if (s.handsOn) res.push('COOK');
+  const cap = RESOURCE_CAP[s.resource];
+  if (Number.isFinite(cap) && cap < Infinity) res.push(s.resource);
+  return res;
+}
+
+/** Max concurrent busy intervals on a resource during [start, end). */
+function maxConcurrent(intervals, start, end) {
+  const pts = [];
+  for (const iv of intervals) {
+    if (iv.start < end && iv.end > start) {
+      pts.push([iv.start, 1]);
+      pts.push([iv.end, -1]);
+    }
+  }
+  // -1 (end) sorts before +1 (start) at the same point so touching intervals
+  // don't count as overlapping.
+  pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let cur = 0, mx = 0;
+  for (const [, d] of pts) { cur += d; mx = Math.max(mx, cur); }
+  return mx;
+}
+
+/** Latest finish ≤ desiredFinish where [finish-dur, finish] fits the resource. */
+function latestFeasibleFinish(desiredFinish, dur, intervals, cap) {
+  let finish = desiredFinish;
+  for (let iter = 0; iter <= intervals.length + 1; iter++) {
+    const start = finish - dur;
+    if (start < 0) return 0;
+    if (maxConcurrent(intervals, start, finish) < cap) return finish;
+    // Push earlier — to the start of the earliest conflicting interval.
+    const conflict = intervals
+      .filter((iv) => iv.start < finish && iv.end > start)
+      .sort((a, b) => a.start - b.start)[0];
+    if (!conflict) return finish;
+    finish = conflict.start;
+  }
+  return finish;
+}
+
 export function schedule(dishes, serveMinutes = 780, opts = {}) {
   const all = dishes.flatMap((d) => d.steps.map((s) => ({ ...s, dish: d.title })));
   const byId = new Map(all.map((s) => [s.id, s]));
-  const untimed = all.filter((s) => !(Number(s.durationMin) > 0));
-  const timed = all.filter((s) => Number(s.durationMin) > 0);
+
+  // Split make-ahead (prep) from cook-on-the-day (day).
+  const prep = all.filter((s) => s.phase === 'prep');
+  const day = all.filter((s) => s.phase !== 'prep');
+
+  const untimed = day.filter((s) => !(Number(s.durationMin) > 0));
+  const timed = day.filter((s) => Number(s.durationMin) > 0);
   const timedIds = new Set(timed.map((s) => s.id));
 
   const depsOf = (s) => (s.deps || []).filter((d) => timedIds.has(d));
   const successors = new Map(timed.map((s) => [s.id, []]));
-  for (const s of timed) for (const d of depsOf(s)) successors.get(d).push(s.id);
+  for (const s of timed) for (const d of depsOf(s)) (successors.get(d) || []).push(s.id);
 
   // Topological order (Kahn); cycles are reported rather than guessed around.
   const indeg = new Map(timed.map((s) => [s.id, depsOf(s).length]));
@@ -192,48 +257,114 @@ export function schedule(dishes, serveMinutes = 780, opts = {}) {
 
   // Backward pass: latest finish = earliest of successors' latest start, else serve time.
   const latestStart = new Map();
+  const latestFinish = new Map();
   for (const id of [...order].reverse()) {
     const s = byId.get(id);
     const succ = successors.get(id) || [];
-    const latestFinish = succ.length ? Math.min(...succ.map((n) => latestStart.get(n))) : serveMinutes;
-    latestStart.set(id, latestFinish - Number(s.durationMin));
+    const lf = succ.length ? Math.min(...succ.map((n) => latestStart.get(n))) : serveMinutes;
+    latestFinish.set(id, lf);
+    latestStart.set(id, lf - Number(s.durationMin));
   }
 
-  // Forward pass: start = max(dependency finishes, latest start).
+  // Backward resource-constrained scheduling.
+  // Process latest-finishing first (closest to the deadline), then latest-starting.
+  const sorted = [...timed].sort((a, b) =>
+    latestFinish.get(b.id) - latestFinish.get(a.id) ||
+    latestStart.get(b.id) - latestStart.get(a.id));
+
+  const busy = {};                       // resource -> [{start, end}]
+  const startById = new Map();
   const scheduled = [];
-  const endById = new Map();
-  for (const id of order) {
-    const s = byId.get(id);
-    const depEnds = depsOf(s).map((d) => endById.get(d) ?? 0);
-    const earliest = depEnds.length ? Math.max(...depEnds) : 0;
-    const start = Math.max(earliest, latestStart.get(id) ?? 0);
-    const end = start + Number(s.durationMin);
-    endById.set(id, end);
-    scheduled.push({ ...s, start, end, handsOn: !!s.handsOn });
+
+  for (const s of sorted) {
+    const dur = Number(s.durationMin);
+    const res = resourcesFor(s);
+
+    // desiredFinish = min(latestFinish, already-scheduled successor starts)
+    let desiredFinish = latestFinish.get(s.id);
+    for (const sid of (successors.get(s.id) || []))
+      if (startById.has(sid)) desiredFinish = Math.min(desiredFinish, startById.get(sid));
+
+    // Dependency lower bound: cannot start before any dep's latest finish.
+    const depLB = depsOf(s).length ? Math.max(...depsOf(s).map((d) => latestFinish.get(d))) : 0;
+
+    // Find the latest finish that fits ALL resources simultaneously.
+    let finish = desiredFinish;
+    let prev;
+    do {
+      prev = finish;
+      for (const r of res) {
+        const f = latestFeasibleFinish(finish, dur, busy[r] || [], RESOURCE_CAP[r]);
+        finish = Math.min(finish, f);
+      }
+    } while (finish < prev);
+
+    let start = finish - dur;
+
+    // Clamp to dependency constraint.
+    if (start < depLB) { start = depLB; finish = start + dur; }
+
+    // Record.
+    for (const r of res) (busy[r] = busy[r] || []).push({ start, end: finish });
+    startById.set(s.id, start);
+    scheduled.push({ ...s, start, end: finish, handsOn: !!s.handsOn });
   }
+
   scheduled.sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
 
-  // Resource conflicts for exclusive resources.
-  const exclusive = new Set(['OVEN', 'STOVETOP', 'FRIDGE', 'FREEZER', 'COOLER']);
+  // Detect any residual conflicts (the algorithm should have resolved them all).
   const conflicts = [];
-  for (let i = 0; i < scheduled.length; i++) {
+  for (let i = 0; i < scheduled.length; i++)
     for (let j = i + 1; j < scheduled.length; j++) {
       const a = scheduled[i], b = scheduled[j];
-      if (!exclusive.has(a.resource) || a.resource !== b.resource || a.canOverlap || b.canOverlap) continue;
-      if (a.start < b.end && b.start < a.end) {
-        const overlap = Math.min(a.end, b.end) - Math.max(a.start, b.start);
-        conflicts.push({ a: a.title, b: b.title, resource: a.resource, overlapMinutes: overlap,
-          suggestion: `Shift "${b.title}" ${overlap} min earlier or give it its own ${a.resource.toLowerCase()} slot.` });
+      if (a.start >= b.end || b.start >= a.end) continue;
+      if (a.handsOn && b.handsOn) // cook clash
+        conflicts.push({ a: a.title, b: b.title, resource: 'COOK',
+          overlapMinutes: Math.min(a.end, b.end) - Math.max(a.start, b.start) });
+      else if (a.resource === b.resource && Number.isFinite(RESOURCE_CAP[a.resource])) {
+        const cap = RESOURCE_CAP[a.resource];
+        if (maxConcurrent([...(busy[a.resource] || [])], Math.max(a.start, b.start), Math.min(a.end, b.end)) > cap)
+          conflicts.push({ a: a.title, b: b.title, resource: a.resource,
+            overlapMinutes: Math.min(a.end, b.end) - Math.max(a.start, b.start) });
       }
     }
+
+  // Cook busy / free windows.
+  const cookBusy = scheduled
+    .filter((s) => s.handsOn)
+    .sort((a, b) => a.start - b.start)
+    .map((s) => ({ start: s.start, end: s.end, title: s.title }));
+
+  const cookingStart = scheduled.length ? Math.min(...scheduled.map((s) => s.start)) : serveMinutes;
+  const cookFree = [];
+  let cursor = cookingStart;
+  for (const b of cookBusy) {
+    if (b.start > cursor) cookFree.push({ start: cursor, end: b.start });
+    cursor = Math.max(cursor, b.end);
   }
+  if (cursor < serveMinutes) cookFree.push({ start: cursor, end: serveMinutes });
+  const freeMinutes = cookFree.reduce((sum, f) => sum + (f.end - f.start), 0);
+
+  const handsOnMin = scheduled.filter((s) => s.handsOn).reduce((sum, s) => sum + (s.end - s.start), 0);
 
   const warnings = [];
-  for (const s of untimed) warnings.push(`"${s.title}" has no duration in MENU.md — Set time to include it.`);
+  for (const s of untimed) warnings.push(`"${s.title}" needs a duration before it can be scheduled.`);
   if (cyclic) warnings.push('A dependency cycle was found — check step dependencies.');
-  for (const c of conflicts) warnings.push(`${c.resource} conflict: ${c.a} vs ${c.b} (${c.overlapMinutes} min). ${c.suggestion}`);
   if (scheduled.some((s) => s.end > serveMinutes)) warnings.push('Some steps finish after the target serve time.');
+  for (const c of conflicts) warnings.push(`${c.resource} conflict: ${c.a} vs ${c.b} (${c.overlapMinutes} min).`);
 
-  return { scheduled, warnings, conflicts, untimed, serveMinutes,
-    freeMinutes: scheduled.length ? serveMinutes - Math.max(...scheduled.map((s) => s.end)) : 0 };
+  return {
+    itinerary: scheduled,
+    prep,
+    conflicts,
+    warnings,
+    untimed,
+    serveMinutes,
+    cookingStart,
+    cookBusy,
+    cookFree,
+    freeMinutes,
+    handsOnMin,
+  };
 }
+

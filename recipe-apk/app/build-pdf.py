@@ -348,6 +348,30 @@ RUN_SHEET = [
     ("13:00", "Serve: salad, then main platters, then desserts. Keep cold dishes in the cooler.", "day"),
 ]
 
+# ── cooking itinerary (computed backward from 13:00 by the app's engine) ────
+# One cook (hands-on tasks serialised), oven capacity 2, stovetop capacity 2.
+ITINERARY_DAY = [
+    ("11:40", "12:25", "Roast hasselback potatoes (oven batch 1)", "OVEN", False),
+    ("11:40", "12:15", "FREE — reheat pilaf & cauliflower purée (made ahead), set the table, prep platters, light the braai", "FREE", None),
+    ("12:15", "12:30", "Grill chicken & beef espetadas on the braai", "BRAAI", True),
+    ("12:25", "13:00", "Mushroom, leek & celery stuffing bake (oven batch 2)", "OVEN", False),
+    ("12:30", "12:45", "Slice celery & apple; prep cucumber & radish", "COUNTER", True),
+    ("12:35", "13:00", "Roast green beans, carrots & courgettes (oven batch 2)", "OVEN", False),
+    ("12:45", "12:55", "Lemon & parsley stock-based gravy", "STOVETOP", True),
+    ("12:55", "13:00", "Dress salad with lemon juice & olive oil", "COUNTER", True),
+    ("12:55", "13:00", "Rest espetadas; slide off skewers onto platters", "COUNTER", False),
+]
+
+ITINERARY_PREP = [
+    ("15 min", "Lemon–herb white bean dip", "COUNTER", True),
+    ("10 min", "Finely chop roasted almonds & pumpkin seeds", "COUNTER", True),
+    ("5 min", "Chill the unsweetened rooibos & drinks", "FRIDGE", False),
+    ("35 min", "Brown rice & lentil pilaf (reheat on the day)", "STOVETOP", True),
+    ("20 min", "Silky cauliflower purée (reheat on the day)", "STOVETOP", True),
+    ("40 min", "Tomato, roast pepper & basil relish", "COUNTER", True),
+    ("35 min", "Bake pears with cinnamon until very soft", "OVEN", False),
+]
+
 # ── PDF class ───────────────────────────────────────────────────────────────
 class AppPDF(FPDF):
     def __init__(self):
@@ -776,6 +800,103 @@ def shopping_page(pdf):
 
 
 # ── run sheet page ───────────────────────────────────────────────────────────
+def itinerary_page(pdf):
+    pdf.add_page()
+    pdf.paint_bg(CREAM)
+    pdf.set_fill_color(*BROWN)
+    pdf.rect(0, 0, 210, 16, style="F")
+    pdf.set_font("Serif", "B", 13)
+    pdf.set_text_color(*CREAM)
+    pdf.set_xy(12, 4)
+    pdf.cell(0, 8, "Cooking Itinerary — ready by 13:00", align="L")
+
+    y = 24
+    # Subtitle
+    pdf.set_font("Sans", "", 8.5)
+    pdf.set_text_color(*MUTED)
+    pdf.set_xy(12, y)
+    pdf.multi_cell(186, 4.2, "Backward-planned from 13:00. One cook — hands-on tasks are serialised so you're never doing two things at once. Oven holds 2 shelves, stove 2 burners. Start cooking at 11:40.", align="L")
+    y += 14
+
+    # Stats row
+    stats = [("11:40", "START"), ("45", "MIN HANDS-ON"), ("35", "MIN BUFFER"), ("0", "CONFLICTS")]
+    sw = 44
+    for i, (val, label) in enumerate(stats):
+        sx = 12 + i * (sw + 3)
+        pdf.set_fill_color(*OLIVE)
+        pdf.rect(sx, y, sw, 12, style="F", round_corners=True, corner_radius=2)
+        pdf.set_font("Serif", "B", 12)
+        pdf.set_text_color(*CREAM)
+        pdf.set_xy(sx, y + 1)
+        pdf.cell(sw, 6, val, align="C")
+        pdf.set_font("Sans", "", 6.5)
+        pdf.set_xy(sx, y + 7)
+        pdf.cell(sw, 4, label, align="C")
+    y += 18
+
+    # Day-before prep
+    pdf.set_font("Serif", "B", 11)
+    pdf.set_text_color(*INK)
+    pdf.set_xy(12, y)
+    pdf.cell(0, 6, "Day before — make ahead", align="L")
+    y += 8
+    for dur, title, res, active in ITINERARY_PREP:
+        if y > 280:
+            pdf.add_page(); pdf.paint_bg(CREAM); y = 26
+        pdf.set_fill_color(*OLIVE)
+        pdf.rect(12, y, 22, 6, style="F", round_corners=True, corner_radius=1.5)
+        pdf.set_font("Sans", "B", 7)
+        pdf.set_text_color(*CREAM)
+        pdf.set_xy(12, y + 0.5)
+        pdf.cell(22, 5, dur, align="C")
+        pdf.set_font("Serif", "", 9)
+        pdf.set_text_color(*INK)
+        pdf.set_xy(38, y)
+        pdf.multi_cell(160, 4.5, f"{title}  [{res}, {'hands-on' if active else 'unattended'}]", align="L")
+        y += 7.5
+
+    y += 6
+    # Cooking day timeline
+    pdf.set_font("Serif", "B", 11)
+    pdf.set_text_color(*INK)
+    pdf.set_xy(12, y)
+    pdf.cell(0, 6, "Cooking day — 11:40 to 13:00", align="L")
+    y += 8
+
+    for start, end, title, res, active in ITINERARY_DAY:
+        if y > 282:
+            pdf.add_page(); pdf.paint_bg(CREAM); y = 26
+        is_free = res == "FREE"
+        pill_w = 46
+        pill_bg = GOLD if is_free else (BURGUNDY if active else OLIVE)
+        pdf.set_fill_color(*pill_bg)
+        pdf.rect(12, y, pill_w, 6.5, style="F", round_corners=True, corner_radius=1.5)
+        pdf.set_font("Sans", "B", 7)
+        pdf.set_text_color(*CREAM)
+        pdf.set_xy(12, y + 0.7)
+        pdf.cell(pill_w, 5, f"{start}–{end}", align="C")
+        # badge
+        badge = "FREE" if is_free else ("COOK" if active else "AUTO")
+        bw = 16
+        pdf.set_fill_color(*BURGUNDY if active else (GOLD if is_free else MUTED))
+        pdf.rect(12 + pill_w + 3, y, bw, 6.5, style="F", round_corners=True, corner_radius=1.5)
+        pdf.set_font("Sans", "B", 6)
+        pdf.set_text_color(*CREAM)
+        pdf.set_xy(12 + pill_w + 3, y + 0.7)
+        pdf.cell(bw, 5, badge, align="C")
+        # title
+        pdf.set_font("Serif", "" if not is_free else "B", 9)
+        pdf.set_text_color(*INK if not is_free else OLIVE)
+        tx = 12 + pill_w + 3 + bw + 4
+        tw = 210 - tx - 10
+        wrapped = pdf.wrap_text(title, ("Serif", ""), 9, tw)
+        for wl in wrapped:
+            pdf.set_xy(tx, y)
+            pdf.cell(tw, 4.5, wl)
+            y += 4.5
+        y += 4
+
+
 def runsheet_page(pdf):
     pdf.add_page()
     pdf.paint_bg(CREAM)
@@ -828,6 +949,7 @@ def main():
     menu_page(pdf)
     recipe_pages(pdf)
     shopping_page(pdf)
+    itinerary_page(pdf)
     runsheet_page(pdf)
 
     out = os.path.join(HERE, "christmas-lunch-buffet.pdf")
