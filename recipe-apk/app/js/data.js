@@ -122,7 +122,7 @@ export const PRICE_ENTRIES = [
 // Line IDs and step IDs retired with the former rice-based dessert. store.js uses these
 // to migrate saved version-1 state without discarding user settings or other local data.
 export const RETIRED_SHOPPING_LINE_IDS = ['l28', 'l29', 'l30', 'l31', 'l32'];
-export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries', 'fennel', 'condensed-coconut-milk'];
+export const RETIRED_PRICE_MATCH_KEYS = ['cream', 'condensed-milk', 'fresh-cherries', 'fennel', 'condensed-coconut-milk', 'chicken-espetada', 'beef-espetada'];
 export const RETIRED_STEP_IDS = ['s18'];
 
 // Explicit held menu items: a preparation placeholder, a recipe-supplied ice-cream
@@ -134,8 +134,7 @@ export const MENU_PLACEHOLDERS = [];
 // lines show source details in notes but stay held from shopping and price entry.
 // clearancePending lines show previous quantities for review but stay held too.
 export const SHOPPING_LINES = [
-  { id: 'l01', name: 'PnP Braai Chicken Espetada (2 packs, ~1.8 kg)', qty: 1.8, unit: 'kg', category: 'Meat & poultry', matchKey: 'chicken-espetada', flags: ['CHICKEN_ONLY'] },
-  { id: 'l52', name: 'PnP Beef Espetada (~1 kg, plain or Pepper & Garlic)', qty: 1, unit: 'kg', category: 'Meat & poultry', matchKey: 'beef-espetada', flags: ['RED_MEAT_OK'], note: 'PnP R179.99/kg. Avoid Tequila & Lemon marinade (alcohol). Not for Guest B (chicken only).' },
+  { id: 'l01', name: 'Boneless chicken breasts or thighs, cubed', qty: 1.5, unit: 'kg', category: 'Meat & poultry', matchKey: 'chicken-boneless', flags: ['CHICKEN_ONLY'] },
   { id: 'l03', name: 'Medium potatoes', qty: 1.5, unit: 'kg', category: 'Fruit & veg', matchKey: 'potatoes', bundleQ: true },
   { id: 'l04', name: 'Brown rice', qty: 0.4, unit: 'kg', category: 'Pantry', matchKey: 'brown-rice' },
   { id: 'l05', name: 'Brown / red lentils', qty: 0.2, unit: 'kg', category: 'Pantry', matchKey: 'lentils' },
@@ -206,10 +205,10 @@ export const DISHES = [
     { id: 's4', title: 'Slice celery & apple thin, prep cucumber & radish', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd3.jpg' },
     { id: 's5', title: 'Dress with lemon juice & olive oil', resource: 'COUNTER', durationMin: 5, handsOn: true, phase: 'day', deps: ['s4'], img: 'd3.jpg' },
   ]},
-  { id: 'd3', title: 'Espetadas & gravy', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
+  { id: 'd3', title: 'Honey harissa chicken & gravy', dietary: ['NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'ALCOHOL_FREE', 'CHICKEN_ONLY'], steps: [
     { id: 's6', title: 'Roast hasselback potatoes in oven at 200 °C', resource: 'OVEN', temp: 200, durationMin: 45, handsOn: false, phase: 'day', deps: ['s15'], img: 'd6.jpg' },
-    { id: 's7', title: 'Grill chicken & beef espetadas in a ridged grill pan', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: ['s16'], img: 'd4.jpg' },
-    { id: 's8', title: 'Rest espetadas; slide off skewers onto platters', resource: 'COUNTER', durationMin: 5, handsOn: false, phase: 'day', deps: ['s7'], img: 'd4.jpg' },
+    { id: 's7', title: 'Bake honey harissa chicken in oven at 200 °C', resource: 'OVEN', temp: 200, durationMin: 20, handsOn: false, phase: 'day', deps: ['s16', 's12'], img: 'd4.jpg' },
+    { id: 's8', title: 'Make harissa-honey sauce on stovetop; toss baked chicken in sauce', resource: 'STOVETOP', durationMin: 10, handsOn: true, phase: 'day', deps: ['s7'], img: 'd4.jpg' },
     { id: 's9', title: 'Lemon & parsley stock-based gravy with cornflour slurry', resource: 'STOVETOP', durationMin: 10, handsOn: true, phase: 'day', deps: ['s17'], img: 'd5.jpg' },
   ]},
   { id: 'd4', title: 'Sides', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
@@ -222,16 +221,17 @@ export const DISHES = [
 
   { id: 'd5', title: 'Smoked gammon (separate platter)', dietary: ['SEPARATE_PLATTER', 'NOT_HOST_A_GUEST_B'], steps: [
     { id: 's23', title: 'Simmer gammon with onion & cloves (75 min)', resource: 'STOVETOP', durationMin: 75, handsOn: false, phase: 'day', deps: [], img: 'd14.jpg' },
-    { id: 's24', title: 'Peel rind, score fat, glaze & bake 15 min', resource: 'OVEN', temp: 200, durationMin: 20, handsOn: true, phase: 'day', deps: ['s23', 's12'], img: 'd14.jpg' },
+    { id: 's24', title: 'Peel rind, score fat, glaze & bake 15 min', resource: 'OVEN', temp: 200, durationMin: 20, handsOn: true, phase: 'day', deps: ['s23', 's12', 's7'], img: 'd14.jpg' },
     { id: 's25', title: 'Rest 10 min; slice on own board with own knife', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: ['s24'], img: 'd14.jpg' },
   ] },
   { id: 'd6', title: 'Dessert — cinnamon-baked pears (shared-safe)', dietary: ['NO_SUGAR', 'NO_YEAST', 'NO_WHEAT', 'NO_DAIRY', 'NO_VINEGAR', 'ALCOHOL_FREE'], steps: [
     { id: 's15', title: 'Slice hasselback potatoes accordion-style', resource: 'COUNTER', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd20.jpg' },
-    { id: 's16', title: 'Check espetada labels; brush with olive oil & season', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
+    { id: 's16', title: 'Cube chicken; toss with smoked paprika, garlic powder, onion powder & GF flour', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd4.jpg' },
     { id: 's17', title: 'Prep gravy — warm stock, make cornflour slurry, chop parsley', resource: 'COUNTER', durationMin: 5, handsOn: true, phase: 'day', deps: [], img: 'd5.jpg' },
     { id: 's20', title: 'Trim & slice green beans, carrots & courgettes', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: [], img: 'd9.jpg' },
     { id: 's21', title: 'Chop & sweat mushrooms, leeks, celery; fold in rice & press into dish', resource: 'STOVETOP', durationMin: 15, handsOn: true, phase: 'day', deps: [], img: 'd10.jpg' },
     { id: 's22', title: 'Plate & present — arrange platters, garnish, large-print labels, fill drinks jugs', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'day', deps: ['s5', 's6', 's8', 's9', 's12', 's13'], img: 'd19.jpg' },
+    { id: 's27', title: 'Make tahini ranch dressing (tahini, lemon, herbs) — keep chilled', resource: 'COUNTER', durationMin: 10, handsOn: true, phase: 'prep', deps: [], img: 'd4.jpg' },
     { id: 's26', title: 'Coconut rice pudding — simmer rice in coconut milk, cool', resource: 'STOVETOP', durationMin: 30, handsOn: true, phase: 'prep', deps: [], img: 'd17.jpg' },
     { id: 's19', title: 'Bake pears with cinnamon until very soft', resource: 'OVEN', temp: 180, durationMin: 35, handsOn: false, phase: 'prep', deps: [], note: 'Shared-safe desserts: cinnamon-baked pears, strawberry & pecan coconut bombe (dairy-free, suitable for Host A), and coconut rice pudding (Host A/dietitian cleared).', img: 'd16.jpg' },
   ]},
@@ -242,13 +242,13 @@ export const RUN_SHEET = [
   { time: 'A week ahead', task: 'Buy specialty items. Host A/dietitian clearance supplied — all menu items confirmed, including the smoked gammon and coconut rice pudding. Check both hosts’ diets & the alcohol-free plan. The coconut bombe is dairy-free; the coconut rice pudding is sugar-free and dairy-free.', phase: 'prep' },
   { time: 'Two days ahead', task: 'Check every label (pudding, mustard, rice cakes, vanilla flavouring, mixers, ice-cream base and mix-ins, especially fruit mince, glacé cherries, cream, condensed milk and pecans, coconut rice pudding labels, gammon packaging); write large-print cards for the smoked gammon and coconut rice pudding; check bombe labels for milk cross-contamination; pack kit.', phase: 'prep' },
   { time: 'Day before', task: 'Make stocks; dip & relish; chop nuts; bake pears; make alcohol-free suet-free pudding; make coconut rice pudding (simmer rice in coconut milk with vanilla & cinnamon 25–30 min, cool overnight); Make the condensed coconut milk: simmer 3 tins coconut milk with 150g sugar and a pinch of salt for 45–60 min until reduced by half, then cool completely. Assemble the dairy-free coconut bombe: whip chilled coconut cream, fold in cooled condensed coconut milk, strawberries and pecans, pack lined bowl, cover and freeze overnight. Wash salad leaves; chill drinks.', phase: 'prep' },
-  { time: '09:30', task: 'Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Set a ridged grill pan on the stove ready for the espetadas.', phase: 'day' },
+  { time: '09:30', task: 'Preheat oven to 200 °C. Slice the hasselback potatoes and put them in (oven batch 1). Cube and coat the chicken for baking later.', phase: 'day' },
   { time: '10:15', task: 'Potatoes out. Vegetables + stuffing bake in (oven batch 2). Reheat pilaf & cauliflower purée.', phase: 'day' },
   { time: '10:45', task: 'Make the stock-based lemon & parsley gravy. Keep warm.', phase: 'day' },
   { time: '11:30', task: 'Vegetables out; warm the pears briefly if you like. Slice the rested gammon on its own board/knife/tongs. Wash hands, change utensils before returning to shared dishes.', phase: 'day' },
-  { time: '12:15', task: 'Grill chicken espetadas (10–12 min), then beef espetadas (8–10 min) — turn every 2–3 min, no char. Rest 5 min, slide off skewers onto warm platters. Dress salad with lemon. Put out platters, large-print labels, separate tongs for chicken and beef. Set the smoked gammon platter apart; extras sideboard at the far end.', phase: 'day' },
-  { time: '12:45', task: 'Arrange espetadas on platters with lemon wedges and rosemary. Pour gravy into a labelled jug, fill the drinks jugs.', phase: 'day' },
-  { time: '13:00', task: 'Serve: salad, then main platters, then desserts. Serve the dairy-free coconut bombe and coconut rice pudding to all (Host A/dietitian cleared). Set the smoked gammon platter apart. You do the clearing.', phase: 'day' },
+  { time: '12:15', task: 'Bake honey harissa chicken 15–20 min at 200 °C. While it bakes, simmer the harissa-honey sauce on the stovetop. Toss the hot chicken in the sauce. Dress salad with lemon. Put out platters with large-print labels. Set the smoked gammon platter apart; extras sideboard at the far end.', phase: 'day' },
+  { time: '12:45', task: 'Arrange honey harissa chicken on a warm platter with sesame seeds and sliced spring onions. Pour gravy into a labelled jug, fill the drinks jugs. Drizzle tahini ranch alongside.', phase: 'day' },
+  { time: '13:00', task: 'Serve: salad, then honey harissa chicken with pilaf, then desserts. Serve the dairy-free coconut bombe and coconut rice pudding to all (Host A/dietitian cleared). Set the smoked gammon platter apart. You do the clearing.', phase: 'day' },
 ];
 
 export const DIETARY_FLAGS = {
@@ -323,23 +323,25 @@ export const RECIPES = [
     notes: 'Keep the apple slightly tart — avoid sweet red apples. Add the apple shortly before serving to preserve its colour and crispness. Keep celery refrigerated until assembly. No vinegar, mustard or honey.',
   },
   {
-    id: 'r4', name: 'Pick n Pay chicken espetadas', course: 'Main', img: 'd4.jpg',
-    serves: 10, prepMin: 10, cookMin: 12,
+    id: 'r4', name: 'Sticky honey harissa chicken', course: 'Main', img: 'd4.jpg',
+    serves: 10, prepMin: 20, cookMin: 20,
     ingredients: [
-      '2 packs PnP Braai Chicken Espetada (~900 g each = ~1.8 kg total)',
-      '~40 ml olive oil (for basting)',
-      '2 lemons (cut into wedges for serving)',
-      '2 sprigs rosemary (for garnish)',
-      'Sea salt & black pepper',
+      '1.5 kg boneless chicken breasts or thighs, cut into cubes',
+      '2 tsp smoked paprika', '2 tsp onion powder', '2 tsp garlic powder',
+      'Sea salt & black pepper', '~50 g gluten-free flour', '~30 ml olive oil',
+      '4 cloves garlic, chopped', '~70 ml harissa sauce or paste',
+      '15 ml balsamic vinegar (use lemon juice for Host A portion)',
+      '50 ml honey (omit for Host A portion — NO_SUGAR)',
+      'Sesame seeds & sliced spring onions (garnish)',
     ],
     method: [
-      'Check the marinade label carefully — avoid any containing alcohol, vinegar or added sugar. The Mediterranean (sundried tomato) or Moroccan (apricot) variants are suitable if the label is clean.',
-      'Heat a ridged grill pan on the stove to medium-high. Brush the espetadas lightly with olive oil.',
-      'Grill 10–12 min, turning every 2–3 min, until cooked through and golden — no charred edges (move to a cooler spot if browning too fast).',
-      'Rest 5 min. Slide the chicken off the skewers onto a warm platter for easy serving.',
-      'Garnish with rosemary sprigs and lemon wedges. Serve with the tomato relish and gravy alongside.',
+      'Preheat the oven to 200 °C. Toss the cubed chicken with smoked paprika, onion powder, garlic powder, salt and pepper. Add the GF flour and toss to coat. Drizzle with olive oil and toss again.',
+      'Spread the chicken evenly on a lined baking sheet. Bake 15–20 min until crisp and cooked through.',
+      'While the chicken bakes, heat olive oil in a skillet. Add the chopped garlic and cook 1 min. Stir in the harissa, balsamic vinegar (or lemon juice for Host A) and honey (omit for Host A). Simmer 2–3 min until glossy and slightly thickened. Season with salt.',
+      'As soon as the chicken comes out, pour the warm sauce over it and toss to coat.',
+      'Transfer to a warm platter. Scatter with sesame seeds and sliced spring onions. Serve with the brown rice pilaf and tahini ranch alongside.',
     ],
-    notes: 'Pre-marinated skewers from Pick n Pay, R119.99/kg. No butter, no sugar glaze, no wine. Check marinade label for alcohol/vinegar/sugar — Host A friendly only if label is clean. Remove from skewers before serving so both hosts can eat easily.',
+    notes: 'Adapted from Half Baked Harvest. Dairy-free (olive oil instead of butter) and wheat-free (GF flour). NOTE: contains honey (sugar) and balsamic vinegar — not for Host A as-is. Make a separate Host A portion: omit honey, replace balsamic vinegar with lemon juice. Check harissa label for vinegar/alcohol. Alcohol-free.',
   },
   {
     id: 'r5', name: 'Lemon & parsley gravy', course: 'Main', img: 'd5.jpg',
@@ -355,9 +357,9 @@ export const RECIPES = [
       'Pour in hot homemade stock (no cubes); bring to a gentle simmer.',
       'Simmer and reduce by a third; add lemon juice and zest.',
       'Slake cornflour with cold water; whisk in slowly until thickened to coating consistency.',
-      'Finish with chopped parsley; pour into a labelled jug. Serve alongside the espetadas.',
+      'Finish with chopped parsley; pour into a labelled jug. Serve alongside the honey harissa chicken.',
     ],
-    notes: 'No pan juices needed — espetadas are grilled, not roasted. Stock-based gravy. No flour, yeast extract, wine or cream.',
+    notes: 'No pan juices needed — the chicken is baked, not roasted. Stock-based gravy. No flour, yeast extract, wine or cream.',
   },
   {
     id: 'r6', name: 'Olive oil & rosemary hasselback potatoes', course: 'Main', img: 'd6.jpg',
@@ -543,22 +545,5 @@ export const RECIPES = [
     ],
     notes: 'If homemade: replace all alcohol with strong rooibos or orange juice, use butter (not suet).',
   },
-  {
-    id: 'r19', name: 'Pick n Pay beef espetadas', course: 'Main', img: 'd12.jpg',
-    serves: 9, prepMin: 5, cookMin: 10,
-    ingredients: [
-      '1 pack PnP Beef Espetada (~1 kg, plain or Pepper & Garlic — NOT Tequila & Lemon)',
-      '~30 ml olive oil (for basting)',
-      'Sea salt & black pepper',
-      'Lemon wedges for serving',
-    ],
-    method: [
-      'Check the label — avoid the Tequila & Lemon marinade (contains alcohol). Plain beef espetada or Pepper & Garlic are alcohol-free.',
-      'Heat a ridged grill pan on the stove to medium-high. Brush the espetadas with olive oil and season.',
-      'Grill 8–10 min for medium, turning every 2 min, until done to preference — do not char.',
-      'Rest 5 min. Slide the beef off the skewers onto a warm platter; slice thinly if the pieces are large.',
-      'Serve with lemon wedges, the tomato relish, and the same sides as the chicken espetadas.',
-    ],
-    notes: 'PnP Beef Espetada R179.99/kg. Red meat — not for Guest B (chicken only). Avoid Tequila & Lemon marinade (alcohol). Separate tongs from the chicken espetadas.',
-  },
+
 ];
